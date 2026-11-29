@@ -1,24 +1,59 @@
+/* =========================================================================
+   MOTORFLEX — PAINEL DA EMPRESA
+
+   PARTE 1 DE 2
+   Variáveis, estilos básicos, cabeçalho, menu, perfil e estatísticas.
+   ========================================================================= */
+
+
+/* =========================================================================
+   1. VARIÁVEIS DO TEMA
+   Centralizam as cores, os tamanhos e os efeitos compartilhados.
+   ========================================================================= */
+
 :root {
+    /* Cores principais da identidade MotorFlex. */
     --red: #f20d24;
     --red-dark: #bc0718;
     --red-soft: rgba(242, 13, 36, 0.12);
     --green: #34d399;
+
+    /* Fundo da página e níveis de superfície dos componentes. */
     --bg: #08090c;
     --surface: #111319;
     --surface-2: #171a22;
     --surface-3: #1d202a;
+
+    /* Cores dos textos principais e secundários. */
     --text: #f7f7fa;
     --muted: #969cab;
+
+    /* Bordas discretas e bordas com maior destaque. */
     --border: rgba(255, 255, 255, 0.09);
     --border-strong: rgba(255, 255, 255, 0.16);
+
+    /* Sombra utilizada nos elementos elevados. */
     --shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+
+    /* Arredondamentos dos componentes. */
     --radius-lg: 24px;
     --radius-md: 18px;
     --radius-sm: 12px;
+
+    /* Duração e curva das transições. */
     --transition: 180ms ease;
+
+    /* Ajusta os controles nativos do navegador ao tema escuro. */
     color-scheme: dark;
 }
 
+
+/* =========================================================================
+   2. ESTILOS BÁSICOS
+   ========================================================================= */
+
+/* Inclui bordas e preenchimento nas dimensões declaradas
+   e remove os espaçamentos padrão do navegador. */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -29,6 +64,7 @@ html {
     scroll-behavior: smooth;
 }
 
+/* Tipografia e iluminação decorativa do fundo da página. */
 body {
     min-height: 100vh;
     overflow-x: hidden;
@@ -57,10 +93,14 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/* Classe controlada pelo JavaScript para bloquear a rolagem
+   enquanto uma janela sobreposta estiver aberta. */
 body.sem-scroll {
     overflow: hidden;
 }
 
+/* Preserva o comportamento do atributo hidden,
+   mesmo diante de outras regras de display. */
 [hidden] {
     display: none !important;
 }
@@ -70,6 +110,7 @@ a {
     text-decoration: none;
 }
 
+/* Faz os controles utilizarem a mesma tipografia da página. */
 button,
 input {
     font: inherit;
@@ -79,6 +120,7 @@ button {
     color: inherit;
 }
 
+/* Destaca os elementos durante a navegação pelo teclado. */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible {
@@ -86,6 +128,13 @@ input:focus-visible {
     outline-offset: 3px;
 }
 
+
+/* -------------------------------------------------------------------------
+   LINK PARA PULAR A NAVEGAÇÃO
+   Permite acessar diretamente o conteúdo principal pelo teclado.
+   ------------------------------------------------------------------------- */
+
+/* Fica fora da área visível até receber foco. */
 .skip-link {
     position: fixed;
     top: 10px;
@@ -103,10 +152,13 @@ input:focus-visible {
     transform: translateY(0);
 }
 
-/* ==========================================================
-   CABEÇALHO
-   ========================================================== */
 
+/* =========================================================================
+   3. CABEÇALHO
+   ========================================================================= */
+
+/* Permanece no topo durante a rolagem.
+   A transparência permite perceber o desfoque do fundo. */
 .topbar {
     position: sticky;
     top: 0;
@@ -117,6 +169,7 @@ input:focus-visible {
     backdrop-filter: blur(18px);
 }
 
+/* Centraliza o conteúdo e limita sua largura. */
 .topbar-inner {
     width: min(1180px, calc(100% - 40px));
     height: 100%;
@@ -127,6 +180,7 @@ input:focus-visible {
     gap: 32px;
 }
 
+/* Impede que a marca seja comprimida pela navegação. */
 .logo {
     flex-shrink: 0;
     font-size: 1.55rem;
@@ -134,6 +188,7 @@ input:focus-visible {
     letter-spacing: -0.055em;
 }
 
+/* Destaca o trecho da marca envolvido por span. */
 .logo span {
     color: var(--red);
 }
@@ -144,6 +199,8 @@ input:focus-visible {
     gap: 28px;
 }
 
+/* Aplica o estilo apenas aos links diretamente no menu,
+   sem atingir as opções do menu suspenso. */
 .nav-menu > a {
     color: var(--muted);
     font-size: 0.9rem;
@@ -155,14 +212,17 @@ input:focus-visible {
     color: var(--text);
 }
 
-/* ==========================================================
-   MENU DE CONFIGURAÇÕES
-   ========================================================== */
 
+/* =========================================================================
+   4. MENU DE CONFIGURAÇÕES
+   ========================================================================= */
+
+/* Referência para o posicionamento do menu suspenso. */
 .dropdown {
     position: relative;
 }
 
+/* Botão que abre as configurações da conta. */
 .btn-config {
     min-height: 42px;
     padding: 0 16px;
@@ -180,6 +240,8 @@ input:focus-visible {
         background var(--transition);
 }
 
+/* Mantém o destaque enquanto o menu estiver aberto.
+   aria-expanded deve ser atualizado pelo JavaScript. */
 .btn-config:hover,
 .btn-config[aria-expanded="true"] {
     border-color: rgba(242, 13, 36, 0.58);
@@ -191,10 +253,13 @@ input:focus-visible {
     transition: transform var(--transition);
 }
 
+/* Gira o ícone quando o botão indica o estado expandido. */
 .btn-config[aria-expanded="true"] i {
     transform: rotate(180deg);
 }
 
+/* Inicialmente oculto.
+   A posição é calculada a partir do elemento .dropdown. */
 .dropdown-menu {
     position: absolute;
     top: calc(100% + 12px);
@@ -208,11 +273,13 @@ input:focus-visible {
     box-shadow: var(--shadow);
 }
 
+/* Classe adicionada pelo JavaScript para abrir o menu. */
 .dropdown-menu.mostrar {
     display: block;
     animation: menu-in 160ms ease-out;
 }
 
+/* Opções do menu com ícone e descrição alinhados. */
 .dropdown-menu a {
     min-height: 48px;
     padding: 0 16px;
@@ -227,10 +294,12 @@ input:focus-visible {
         color var(--transition);
 }
 
+/* Remove a divisória da última opção. */
 .dropdown-menu a:last-child {
     border-bottom: 0;
 }
 
+/* Reserva a mesma largura para os ícones das opções. */
 .dropdown-menu a i {
     width: 18px;
     color: var(--muted);
@@ -241,18 +310,21 @@ input:focus-visible {
     background: var(--surface-3);
 }
 
+/* Destaca a ação de sair da conta. */
 .dropdown-menu .sair-item,
 .dropdown-menu .sair-item i {
     color: #ff5666;
 }
 
+/* Essas opções serão exibidas no breakpoint de celular. */
 .so-mobile {
     display: none !important;
 }
 
-/* ==========================================================
-   CONTEÚDO PRINCIPAL
-   ========================================================== */
+
+/* =========================================================================
+   5. CONTEÚDO PRINCIPAL
+   ========================================================================= */
 
 .dashboard {
     width: min(1180px, calc(100% - 40px));
@@ -260,10 +332,13 @@ input:focus-visible {
     padding: 36px 0 72px;
 }
 
-/* ==========================================================
-   APRESENTAÇÃO DA EMPRESA
-   ========================================================== */
 
+/* =========================================================================
+   6. APRESENTAÇÃO DA EMPRESA
+   ========================================================================= */
+
+/* Agrupa a identificação da empresa e suas ações principais.
+   isolation cria um contexto de empilhamento para a decoração. */
 .hero {
     position: relative;
     isolation: isolate;
@@ -286,6 +361,7 @@ input:focus-visible {
     box-shadow: var(--shadow);
 }
 
+/* Iluminação vermelha decorativa atrás do conteúdo. */
 .hero::before {
     content: "";
     position: absolute;
@@ -303,6 +379,7 @@ input:focus-visible {
         );
 }
 
+/* Faixa vertical na borda esquerda do card. */
 .hero::after {
     content: "";
     position: absolute;
@@ -315,6 +392,8 @@ input:focus-visible {
         );
 }
 
+/* Alinha a foto com os dados da empresa.
+   min-width: 0 permite que os textos se ajustem ao espaço. */
 .hero-profile {
     min-width: 0;
     display: flex;
@@ -322,10 +401,13 @@ input:focus-visible {
     gap: 28px;
 }
 
-/* ==========================================================
-   AVATAR
-   ========================================================== */
 
+/* =========================================================================
+   7. AVATAR DA EMPRESA
+   ========================================================================= */
+
+/* Mantém as dimensões do avatar e serve de referência
+   para os botões de trocar e remover a foto. */
 .avatar-wrapper {
     position: relative;
     width: 116px;
@@ -333,6 +415,8 @@ input:focus-visible {
     flex: 0 0 116px;
 }
 
+/* Pode apresentar iniciais quando não há imagem.
+   overflow recorta a foto conforme o arredondamento. */
 .avatar {
     position: relative;
     width: 100%;
@@ -356,6 +440,7 @@ input:focus-visible {
         rgba(242, 13, 36, 0.18);
 }
 
+/* Preenche o avatar sem distorcer a foto. */
 .avatar img {
     position: absolute;
     inset: 0;
@@ -364,6 +449,8 @@ input:focus-visible {
     object-fit: cover;
 }
 
+/* Base dos controles de troca e remoção.
+   A funcionalidade depende dos eventos no JavaScript. */
 .btn-avatar {
     position: absolute;
     z-index: 4;
@@ -387,6 +474,7 @@ input:focus-visible {
     transform: translateY(-2px);
 }
 
+/* Controle de troca posicionado à direita do avatar. */
 .btn-trocar {
     right: -8px;
     background: var(--red);
@@ -396,6 +484,7 @@ input:focus-visible {
     background: var(--red-dark);
 }
 
+/* Controle de remoção posicionado à esquerda. */
 .btn-remover {
     left: -8px;
     background: #30333d;
@@ -405,6 +494,13 @@ input:focus-visible {
     background: #414550;
 }
 
+
+/* -------------------------------------------------------------------------
+   ESTADO DE ENVIO DA FOTO
+   O JavaScript adiciona .enviando ao .avatar-wrapper.
+   ------------------------------------------------------------------------- */
+
+/* Escurece a imagem durante a operação. */
 .avatar-wrapper.enviando .avatar::after {
     content: "";
     position: absolute;
@@ -413,6 +509,7 @@ input:focus-visible {
     background: rgba(5, 5, 7, 0.72);
 }
 
+/* Indicador circular de carregamento acima do escurecimento. */
 .avatar-wrapper.enviando .avatar::before {
     content: "";
     position: absolute;
@@ -425,19 +522,23 @@ input:focus-visible {
     animation: spin 700ms linear infinite;
 }
 
+/* Impede cliques do ponteiro nos controles durante o envio. */
 .avatar-wrapper.enviando .btn-avatar {
     pointer-events: none;
     opacity: 0.45;
 }
 
-/* ==========================================================
-   INFORMAÇÕES DA EMPRESA
-   ========================================================== */
+
+/* =========================================================================
+   8. INFORMAÇÕES DA EMPRESA
+   ========================================================================= */
 
 .hero-copy {
     min-width: 0;
 }
 
+/* Identificadores pequenos usados no perfil, nas seções
+   e nos modais, mantendo o mesmo padrão visual. */
 .eyebrow,
 .section-kicker,
 .modal-label {
@@ -451,6 +552,8 @@ input:focus-visible {
     text-transform: uppercase;
 }
 
+/* O título varia entre os limites definidos por clamp.
+   Nomes extensos podem quebrar para evitar transbordamento. */
 .hero h1 {
     margin-top: 5px;
     overflow-wrap: anywhere;
@@ -463,6 +566,7 @@ input:focus-visible {
     letter-spacing: -0.055em;
 }
 
+/* Descrição diretamente dentro do bloco de informações. */
 .hero-copy > p {
     max-width: 590px;
     margin-top: 10px;
@@ -470,6 +574,7 @@ input:focus-visible {
     font-size: 0.96rem;
 }
 
+/* Texto de situação da conta com indicador ao lado. */
 .status-conta {
     margin-top: 16px;
     display: inline-flex;
@@ -480,6 +585,7 @@ input:focus-visible {
     font-weight: 700;
 }
 
+/* Ponto verde com halo externo. */
 .status-dot {
     width: 8px;
     height: 8px;
@@ -490,10 +596,12 @@ input:focus-visible {
         rgba(52, 211, 153, 0.1);
 }
 
-/* ==========================================================
-   BOTÕES PRINCIPAIS
-   ========================================================== */
 
+/* =========================================================================
+   9. BOTÕES PRINCIPAIS
+   ========================================================================= */
+
+/* No desktop, as ações ficam empilhadas à direita do perfil. */
 .hero-actions {
     flex: 0 0 auto;
     display: flex;
@@ -501,6 +609,7 @@ input:focus-visible {
     gap: 10px;
 }
 
+/* Dimensões e alinhamento compartilhados. */
 .btn-primary,
 .btn-secondary {
     min-width: 190px;
@@ -519,6 +628,7 @@ input:focus-visible {
         border-color var(--transition);
 }
 
+/* Ação com maior destaque. */
 .btn-primary {
     background: var(--red);
     box-shadow:
@@ -531,6 +641,7 @@ input:focus-visible {
     transform: translateY(-2px);
 }
 
+/* Ação complementar com borda e fundo discreto. */
 .btn-secondary {
     border: 1px solid var(--border-strong);
     background: rgba(255, 255, 255, 0.04);
@@ -541,10 +652,12 @@ input:focus-visible {
     background: rgba(255, 255, 255, 0.075);
 }
 
-/* ==========================================================
-   RESUMO E ESTATÍSTICAS
-   ========================================================== */
 
+/* =========================================================================
+   10. RESUMO E ESTATÍSTICAS
+   ========================================================================= */
+
+/* Distribui os indicadores em três colunas no desktop. */
 .stats {
     margin-top: 18px;
     display: grid;
@@ -552,6 +665,7 @@ input:focus-visible {
     gap: 14px;
 }
 
+/* Card individual com ícone e conteúdo numérico. */
 .stat-card {
     min-width: 0;
     padding: 22px;
@@ -573,6 +687,7 @@ input:focus-visible {
     background: var(--surface-2);
 }
 
+/* O tamanho fixo impede que o ícone seja comprimido. */
 .stat-icon {
     width: 50px;
     height: 50px;
@@ -592,6 +707,7 @@ input:focus-visible {
     min-width: 0;
 }
 
+/* Nome do indicador. */
 .stat-label {
     display: block;
     color: var(--muted);
@@ -599,6 +715,8 @@ input:focus-visible {
     font-weight: 700;
 }
 
+/* Número principal.
+   A unidade ch reserva espaço proporcional à largura de um dígito. */
 .stat-card strong {
     display: block;
     min-width: 2.5ch;
@@ -608,6 +726,7 @@ input:focus-visible {
     letter-spacing: -0.04em;
 }
 
+/* Informação complementar, abreviada quando não houver espaço. */
 .stat-card small {
     display: block;
     overflow: hidden;
@@ -617,6 +736,8 @@ input:focus-visible {
     white-space: nowrap;
 }
 
+/* Substitui visualmente o número por uma faixa animada
+   enquanto .stats recebe a classe .carregando. */
 .stats.carregando strong {
     width: 64px;
     height: 30px;
@@ -635,14 +756,24 @@ input:focus-visible {
         linear infinite;
 }
 
-/* ==========================================================
-   FERRAMENTAS E ATALHOS
-   ========================================================== */
+/* =========================================================================
+   FIM DA PARTE 1 DE 2
 
+   A parte 2 continua com ferramentas, atalhos, avisos,
+   modais, recorte da foto, animações e responsividade.
+   ========================================================================= */
+
+/* =========================================================================
+   11. FERRAMENTAS E ATALHOS
+   Acessos às principais funcionalidades do painel da empresa.
+   ========================================================================= */
+
+/* Separa as ferramentas dos indicadores exibidos acima. */
 .management {
     margin-top: 44px;
 }
 
+/* Organiza o título da seção e eventuais ações laterais. */
 .section-heading {
     margin-bottom: 18px;
     display: flex;
@@ -650,6 +781,8 @@ input:focus-visible {
     justify-content: space-between;
 }
 
+/* Ajusta o título conforme a largura da tela,
+   respeitando os limites mínimo e máximo. */
 .section-heading h2 {
     margin-top: 4px;
     font-size: clamp(
@@ -660,6 +793,8 @@ input:focus-visible {
     letter-spacing: -0.04em;
 }
 
+/* Distribui os atalhos em duas colunas iguais.
+   minmax evita que textos longos aumentem a largura da grade. */
 .action-grid {
     display: grid;
     grid-template-columns:
@@ -670,6 +805,7 @@ input:focus-visible {
     gap: 14px;
 }
 
+/* Cada card possui três áreas: ícone, descrição e indicação de acesso. */
 .action-card {
     position: relative;
     min-height: 154px;
@@ -691,6 +827,7 @@ input:focus-visible {
         background var(--transition);
 }
 
+/* Destaca o card quando o ponteiro passa sobre ele. */
 .action-card:hover {
     transform: translateY(-4px);
     border-color:
@@ -698,6 +835,7 @@ input:focus-visible {
     background: var(--surface-2);
 }
 
+/* Variação para uma funcionalidade que merece maior destaque. */
 .action-card.featured {
     background:
         linear-gradient(
@@ -708,6 +846,7 @@ input:focus-visible {
         var(--surface);
 }
 
+/* Área reservada ao ícone da funcionalidade. */
 .action-icon {
     width: 52px;
     height: 52px;
@@ -727,16 +866,19 @@ input:focus-visible {
     color: white;
 }
 
+/* Permite que a descrição se ajuste ao espaço disponível. */
 .action-copy {
     min-width: 0;
 }
 
+/* Nome da funcionalidade. */
 .action-copy strong {
     display: block;
     margin-bottom: 5px;
     font-size: 1rem;
 }
 
+/* Explicação breve da ação. */
 .action-copy small {
     display: block;
     max-width: 340px;
@@ -744,6 +886,7 @@ input:focus-visible {
     font-size: 0.8rem;
 }
 
+/* Indicação visual de acesso, alinhada à base do card. */
 .action-link {
     align-self: end;
     color: #ff5a69;
@@ -752,10 +895,14 @@ input:focus-visible {
     text-transform: uppercase;
 }
 
-/* ==========================================================
-   AVISOS
-   ========================================================== */
 
+/* =========================================================================
+   12. AVISOS TEMPORÁRIOS
+   Notificações de sucesso ou erro controladas pelo JavaScript.
+   ========================================================================= */
+
+/* Posiciona as notificações acima do conteúdo e dos modais.
+   A largura se adapta a telas pequenas. */
 .toast-area {
     position: fixed;
     right: 22px;
@@ -770,6 +917,8 @@ input:focus-visible {
     gap: 10px;
 }
 
+/* Estado inicial da notificação.
+   As cores verdes representam uma operação bem-sucedida. */
 .toast {
     padding: 14px 16px;
     display: flex;
@@ -791,6 +940,7 @@ input:focus-visible {
         transform var(--transition);
 }
 
+/* Variação utilizada para informar falhas. */
 .toast--erro {
     border-color:
         rgba(242, 13, 36, 0.32);
@@ -798,15 +948,21 @@ input:focus-visible {
     color: #ffc1c8;
 }
 
+/* Classe adicionada pelo JavaScript para exibir o aviso. */
 .toast.visivel {
     opacity: 1;
     transform: translateY(0);
 }
 
-/* ==========================================================
-   MODAIS
-   ========================================================== */
 
+/* =========================================================================
+   13. MODAIS
+   Janelas de confirmação e outras ações sobrepostas à página.
+   ========================================================================= */
+
+/* Cobre a tela e centraliza o modal.
+   A abertura e o fechamento podem ser controlados pelo atributo hidden,
+   cuja regra está definida na parte 1. */
 .modal-overlay {
     position: fixed;
     inset: 0;
@@ -819,6 +975,8 @@ input:focus-visible {
     animation: fade-in 160ms ease-out;
 }
 
+/* Limita a altura da janela e permite rolagem interna
+   quando seu conteúdo ultrapassa o espaço disponível. */
 .modal {
     width: min(430px, 100%);
     max-height: calc(100vh - 40px);
@@ -834,6 +992,7 @@ input:focus-visible {
     animation: modal-in 180ms ease-out;
 }
 
+/* Ícone de destaque acima do título do modal. */
 .modal-icon {
     width: 58px;
     height: 58px;
@@ -853,12 +1012,14 @@ input:focus-visible {
     letter-spacing: -0.03em;
 }
 
+/* Aplica o estilo apenas aos parágrafos diretamente no modal. */
 .modal > p {
     margin-top: 8px;
     color: var(--muted);
     font-size: 0.9rem;
 }
 
+/* Distribui as ações em duas colunas iguais. */
 .modal-actions {
     margin-top: 24px;
     display: grid;
@@ -866,6 +1027,7 @@ input:focus-visible {
     gap: 10px;
 }
 
+/* Base compartilhada pelos botões dos modais. */
 .btn-modal {
     min-height: 46px;
     padding: 0 16px;
@@ -880,20 +1042,24 @@ input:focus-visible {
         opacity var(--transition);
 }
 
+/* Estado aplicado durante uma operação em andamento. */
 .btn-modal:disabled {
     cursor: wait;
     opacity: 0.55;
 }
 
+/* Ação secundária, como cancelar ou voltar. */
 .btn-neutral {
     border-color: var(--border-strong);
     background: var(--surface-3);
 }
 
+/* Evita aplicar o efeito de hover em botões desativados. */
 .btn-neutral:hover:not(:disabled) {
     background: #292d37;
 }
 
+/* Ação de confirmação com destaque vermelho. */
 .btn-danger {
     background: var(--red);
 }
@@ -902,15 +1068,19 @@ input:focus-visible {
     background: var(--red-dark);
 }
 
-/* ==========================================================
-   MODAL DE RECORTE
-   ========================================================== */
 
+/* =========================================================================
+   14. MODAL DE RECORTE DA FOTO
+   ========================================================================= */
+
+/* Amplia a janela para acomodar a ferramenta de recorte. */
 .modal-crop {
     width: min(600px, 100%);
     text-align: left;
 }
 
+/* Reserva uma área proporcional à altura da tela,
+   limitada a 390px para o recorte da imagem. */
 .crop-area {
     height: min(390px, 52vh);
     margin-top: 18px;
@@ -920,32 +1090,40 @@ input:focus-visible {
     background: #050608;
 }
 
+/* Mantém a imagem dentro da largura disponível. */
 .crop-area img {
     display: block;
     max-width: 100%;
 }
 
+/* Texto auxiliar abaixo do recorte.
+   As prioridades sobrescrevem os estilos gerais dos parágrafos. */
 .crop-help {
     margin-top: 12px !important;
     font-size: 0.8rem !important;
 }
 
-/* ==========================================================
-   ANIMAÇÕES
-   ========================================================== */
 
+/* =========================================================================
+   15. ANIMAÇÕES
+   ========================================================================= */
+
+/* Rotação contínua do indicador de envio da foto. */
 @keyframes spin {
     to {
         transform: rotate(360deg);
     }
 }
 
+/* Deslocamento do gradiente durante o carregamento dos números. */
 @keyframes shimmer {
     to {
         background-position: -220% 0;
     }
 }
 
+/* Entrada do menu suspenso.
+   O estado final usa a posição e a opacidade normais do elemento. */
 @keyframes menu-in {
     from {
         opacity: 0;
@@ -953,12 +1131,14 @@ input:focus-visible {
     }
 }
 
+/* Entrada gradual do fundo sobreposto dos modais. */
 @keyframes fade-in {
     from {
         opacity: 0;
     }
 }
 
+/* Entrada do modal com deslocamento vertical e leve ampliação. */
 @keyframes modal-in {
     from {
         opacity: 0;
@@ -968,16 +1148,20 @@ input:focus-visible {
     }
 }
 
-/* ==========================================================
-   TABLET
-   ========================================================== */
+
+/* =========================================================================
+   16. RESPONSIVIDADE — TABLET
+   Ajustes para telas de até 900px.
+   ========================================================================= */
 
 @media (max-width: 900px) {
+    /* Posiciona as ações abaixo das informações da empresa. */
     .hero {
         align-items: flex-start;
         flex-direction: column;
     }
 
+    /* Os botões passam a dividir a mesma linha. */
     .hero-actions {
         width: 100%;
         flex-direction: row;
@@ -989,24 +1173,30 @@ input:focus-visible {
         flex: 1;
     }
 
+    /* Exibe um indicador por linha. */
     .stats {
         grid-template-columns: 1fr;
     }
 
+    /* Permite quebrar a descrição dos indicadores. */
     .stat-card small {
         white-space: normal;
     }
 
+    /* Empilha os atalhos das ferramentas. */
     .action-grid {
         grid-template-columns: 1fr;
     }
 }
 
-/* ==========================================================
-   CELULAR
-   ========================================================== */
+
+/* =========================================================================
+   17. RESPONSIVIDADE — CELULAR
+   Ajustes para telas de até 700px.
+   ========================================================================= */
 
 @media (max-width: 700px) {
+    /* Reduz as margens laterais do cabeçalho e do conteúdo. */
     .topbar-inner,
     .dashboard {
         width: min(
@@ -1019,14 +1209,17 @@ input:focus-visible {
         gap: 10px;
     }
 
+    /* Oculta os links diretos do cabeçalho. */
     .nav-menu > a {
         display: none;
     }
 
+    /* Exibe no menu suspenso as opções reservadas ao celular. */
     .so-mobile {
         display: flex !important;
     }
 
+    /* Mantém somente o ícone no botão de configurações. */
     .btn-config span {
         display: none;
     }
@@ -1042,18 +1235,21 @@ input:focus-visible {
         padding-top: 22px;
     }
 
+    /* Remove a altura mínima para acompanhar o conteúdo. */
     .hero {
         min-height: auto;
         padding: 26px 20px;
         gap: 28px;
     }
 
+    /* Mantém foto e informações lado a lado nesta largura. */
     .hero-profile {
         width: 100%;
         align-items: flex-start;
         gap: 20px;
     }
 
+    /* Reduz o avatar e os controles da foto. */
     .avatar-wrapper {
         width: 88px;
         height: 88px;
@@ -1075,6 +1271,7 @@ input:focus-visible {
         font-size: 0.86rem;
     }
 
+    /* Empilha as ações principais no celular. */
     .hero-actions {
         flex-direction: column;
     }
@@ -1083,6 +1280,8 @@ input:focus-visible {
         margin-top: 34px;
     }
 
+    /* Mantém apenas ícone e descrição nos cards.
+       A indicação de acesso é ocultada abaixo. */
     .action-card {
         min-height: 0;
         padding: 20px;
@@ -1100,12 +1299,20 @@ input:focus-visible {
         display: none;
     }
 
+    /* Reduz o preenchimento para aproveitar a largura da tela. */
     .modal {
         padding: 24px 20px;
     }
 }
 
+
+/* =========================================================================
+   18. RESPONSIVIDADE — CELULARES MENORES
+   Ajustes adicionais para telas de até 460px.
+   ========================================================================= */
+
 @media (max-width: 460px) {
+    /* Posiciona a foto acima das informações da empresa. */
     .hero-profile {
         flex-direction: column;
     }
@@ -1114,22 +1321,32 @@ input:focus-visible {
         padding: 18px;
     }
 
+    /* Exibe os botões do modal um abaixo do outro. */
     .modal-actions {
         grid-template-columns: 1fr;
     }
 }
 
-/* ==========================================================
-   ACESSIBILIDADE
-   ========================================================== */
+
+/* =========================================================================
+   19. ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   Respeita a preferência de acessibilidade do dispositivo.
+   ========================================================================= */
 
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
+        /* Evita a rolagem suave e reduz os efeitos animados,
+           incluindo os aplicados aos pseudo-elementos. */
         scroll-behavior: auto !important;
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }
 }
+
+/* =========================================================================
+   FIM DA PARTE 2 DE 2 — CSS COMPLETO
+   ========================================================================= */
+

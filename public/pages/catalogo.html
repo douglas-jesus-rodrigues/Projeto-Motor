@@ -1,31 +1,56 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais. -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Catálogo de veículos MotorFlex.">
+
+    <!-- Ajusta o conteúdo à largura da tela do dispositivo. -->
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <!-- Descrição resumida da página para mecanismos de busca. -->
+    <meta
+        name="description"
+        content="Catálogo de veículos MotorFlex."
+    >
 
     <title>Catálogo | MotorFlex</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Antecipa as conexões utilizadas pelas fontes. -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
 
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <!-- Barlow Condensed para títulos e Inter para os demais textos.
+         A aplicação das fontes é definida no catalogo.css. -->
     <link
         href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
         rel="stylesheet"
     >
 
+    <!-- Biblioteca de ícones utilizada nos botões e nas seções. -->
     <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     >
 
+    <!-- Ícone da aba do navegador. -->
     <link
         rel="shortcut icon"
         href="/imagens/favicon.ico"
         type="image/x-icon"
     >
 
+    <!-- Aparência, organização e responsividade do catálogo. -->
     <link
         rel="stylesheet"
         href="/css/catalogo.css"
@@ -33,6 +58,15 @@
 </head>
 
 <body>
+    <!-- ==========================================================
+         1. AVISOS PARA TECNOLOGIAS ASSISTIVAS
+
+         O JavaScript pode atualizar este elemento para anunciar
+         alterações na busca sem deslocar o foco do usuário.
+
+         A classe sr-only deve ocultá-lo apenas visualmente.
+         ========================================================== -->
+
     <div
         id="liveRegion"
         class="sr-only"
@@ -40,8 +74,15 @@
         aria-live="polite"
     ></div>
 
+
+    <!-- ==========================================================
+         2. CABEÇALHO E NAVEGAÇÃO
+         ========================================================== -->
+
     <header class="site-header">
         <div class="header-inner">
+
+            <!-- Marca com acesso à página inicial. -->
             <a
                 href="/pages/index.html"
                 class="brand"
@@ -50,6 +91,10 @@
                 <span>Motor</span><strong>Flex</strong>
             </a>
 
+            <!-- Os atributos data-tab identificam as seções.
+                 O catalogo.js deve controlar a troca de abas,
+                 impedir a navegação padrão de href="#"
+                 e atualizar o estado da opção selecionada. -->
             <nav
                 class="main-nav"
                 aria-label="Navegação do catálogo"
@@ -88,6 +133,7 @@
                 </a>
             </nav>
 
+            <!-- Ações independentes da troca de abas. -->
             <div class="header-actions">
                 <a
                     href="/pages/index.html"
@@ -102,6 +148,9 @@
                     <span>Início</span>
                 </a>
 
+                <!-- O destino inicial é o login.
+                     O JavaScript pode ajustar o link conforme
+                     a autenticação e o tipo de usuário. -->
                 <a
                     id="btnPainel"
                     href="/pages/login.html"
@@ -118,15 +167,27 @@
         </div>
     </header>
 
+
+    <!-- ==========================================================
+         3. CONTEÚDO PRINCIPAL
+         Agrupa catálogo, anúncio, avaliação e financiamento.
+         ========================================================== -->
+
     <main>
-        <!-- =====================================
-             CATÁLOGO
-        ====================================== -->
+
+        <!-- ======================================================
+             4. ABA DO CATÁLOGO
+             A classe active identifica a seção inicial.
+             ====================================================== -->
+
         <section
             id="tab-catalogo"
             class="page-tab active"
         >
+            <!-- Apresentação compacta com busca e veículo em destaque. -->
             <section class="catalog-hero">
+
+                <!-- Iluminação decorativa definida pelo CSS. -->
                 <div
                     class="hero-glow"
                     aria-hidden="true"
@@ -134,7 +195,10 @@
 
                 <div class="hero-content">
                     <span class="eyebrow">
-                        <i class="fa-solid fa-car-side"></i>
+                        <i
+                            class="fa-solid fa-car-side"
+                            aria-hidden="true"
+                        ></i>
                         Catálogo de veículos
                     </span>
 
@@ -143,6 +207,8 @@
                         <em>veículo.</em>
                     </h1>
 
+                    <!-- A região search identifica a ferramenta de busca.
+                         O processamento do texto depende do JavaScript. -->
                     <div
                         class="hero-search"
                         role="search"
@@ -152,6 +218,7 @@
                             aria-hidden="true"
                         ></i>
 
+                        <!-- Rótulo acessível sem ocupar espaço visual. -->
                         <label
                             for="filtroBusca"
                             class="sr-only"
@@ -175,6 +242,8 @@
                         </button>
                     </div>
 
+                    <!-- Cada data-busca-rapida disponibiliza um termo
+                         para o evento de clique implementado no JS. -->
                     <div
                         class="quick-filters"
                         aria-label="Filtros rápidos"
@@ -211,17 +280,22 @@
                     </div>
                 </div>
 
+                <!-- Conteúdo complementar à busca principal. -->
                 <aside
                     class="hero-feature"
                     aria-label="Veículo em destaque"
                 >
                     <div class="feature-topline">
                         <span>
-                            <i class="fa-solid fa-star"></i>
+                            <i
+                                class="fa-solid fa-star"
+                                aria-hidden="true"
+                            ></i>
                             Veículo em destaque
                         </span>
                     </div>
 
+                    <!-- Preenchido dinamicamente pelo catalogo.js. -->
                     <div
                         id="featuredCar"
                         class="featured-car"
@@ -230,11 +304,19 @@
                 </aside>
             </section>
 
+
+            <!-- ==================================================
+                 5. CONTROLES DOS RESULTADOS
+                 ================================================== -->
+
             <section
                 class="catalog-toolbar"
                 aria-label="Ferramentas do catálogo"
             >
                 <div class="toolbar-summary">
+
+                    <!-- Controla a abertura do painel em telas menores.
+                         O JS deve atualizar aria-expanded ao alternar. -->
                     <button
                         type="button"
                         id="btnAbrirFiltros"
@@ -242,9 +324,15 @@
                         aria-expanded="false"
                         aria-controls="painelFiltros"
                     >
-                        <i class="fa-solid fa-sliders"></i>
+                        <i
+                            class="fa-solid fa-sliders"
+                            aria-hidden="true"
+                        ></i>
+
                         Filtros
 
+                        <!-- Contador de filtros ativos.
+                             O atributo hidden é controlado pelo JS. -->
                         <span
                             id="filterBadge"
                             class="filter-badge"
@@ -255,10 +343,12 @@
                     </button>
 
                     <div>
+                        <!-- Atualizado com a quantidade de resultados. -->
                         <strong id="resultCount">
                             Carregando veículos...
                         </strong>
 
+                        <!-- Resumo contextual da pesquisa atual. -->
                         <span id="searchContext">
                             Ordene ou filtre os resultados
                         </span>
@@ -273,6 +363,8 @@
                         Ordenar resultados
                     </label>
 
+                    <!-- Os valores das opções são usados pelo JS
+                         para selecionar a regra de ordenação. -->
                     <select
                         id="filtroOrdenacao"
                         class="sort-select"
@@ -298,6 +390,8 @@
                         </option>
                     </select>
 
+                    <!-- O JS alterna a organização visual dos cards
+                         e deve atualizar aria-pressed nos dois botões. -->
                     <div
                         class="view-switch"
                         aria-label="Modo de visualização"
@@ -309,7 +403,10 @@
                             aria-label="Visualização em grade"
                             aria-pressed="true"
                         >
-                            <i class="fa-solid fa-grip"></i>
+                            <i
+                                class="fa-solid fa-grip"
+                                aria-hidden="true"
+                            ></i>
                         </button>
 
                         <button
@@ -318,19 +415,32 @@
                             aria-label="Visualização em lista"
                             aria-pressed="false"
                         >
-                            <i class="fa-solid fa-list"></i>
+                            <i
+                                class="fa-solid fa-list"
+                                aria-hidden="true"
+                            ></i>
                         </button>
                     </div>
                 </div>
             </section>
 
+            <!-- Recebe as etiquetas dos filtros aplicados.
+                 A remoção de cada filtro depende do JavaScript. -->
             <div
                 id="chipsFiltros"
                 class="active-filters"
                 aria-live="polite"
             ></div>
 
+
+            <!-- ==================================================
+                 6. FILTROS AVANÇADOS E LISTAGEM
+                 ================================================== -->
+
             <div class="catalog-shell">
+
+                <!-- Painel lateral no desktop e painel móvel
+                     conforme as regras do catalogo.css. -->
                 <aside
                     id="painelFiltros"
                     class="filters-panel"
@@ -351,11 +461,20 @@
                             class="close-filters"
                             aria-label="Fechar filtros"
                         >
-                            <i class="fa-solid fa-xmark"></i>
+                            <i
+                                class="fa-solid fa-xmark"
+                                aria-hidden="true"
+                            ></i>
                         </button>
                     </div>
 
+                    <!-- A aplicação dos filtros depende do evento submit.
+                         A relação entre mínimos e máximos deve ser validada
+                         pelo JavaScript e, quando aplicável, pela API. -->
                     <form id="formFiltro">
+
+                        <!-- Intervalo de preço.
+                             step define os incrementos do controle numérico. -->
                         <div class="filter-group">
                             <span class="filter-label">
                                 Faixa de preço
@@ -390,6 +509,8 @@
                             </div>
                         </div>
 
+                        <!-- Intervalo de anos.
+                             Mantidos os limites do arquivo original. -->
                         <div class="filter-group">
                             <span class="filter-label">
                                 Ano
@@ -424,6 +545,7 @@
                             </div>
                         </div>
 
+                        <!-- Valor vazio representa ausência de restrição. -->
                         <div class="filter-group">
                             <label
                                 class="filter-label"
@@ -443,6 +565,7 @@
                             </select>
                         </div>
 
+                        <!-- Tipos de transmissão utilizados na busca. -->
                         <div class="filter-group">
                             <label
                                 class="filter-label"
@@ -462,6 +585,7 @@
                             </select>
                         </div>
 
+                        <!-- Categorias de carroceria. -->
                         <div class="filter-group">
                             <label
                                 class="filter-label"
@@ -487,10 +611,17 @@
                                 id="btnFiltrar"
                                 class="btn-primary"
                             >
-                                <i class="fa-solid fa-check"></i>
+                                <i
+                                    class="fa-solid fa-check"
+                                    aria-hidden="true"
+                                ></i>
+
                                 Aplicar filtros
                             </button>
 
+                            <!-- Restaura os controles do formulário.
+                                 O JS também deve limpar o estado da busca
+                                 e atualizar os resultados apresentados. -->
                             <button
                                 type="reset"
                                 id="btnLimparFiltros"
@@ -502,7 +633,16 @@
                     </form>
                 </aside>
 
+
+                <!-- ==============================================
+                     RESULTADOS DA PESQUISA
+                     ============================================== -->
+
                 <section class="results-area">
+
+                    <!-- Cards gerados pelo JavaScript.
+                         aria-busy deve passar para false ao terminar
+                         o carregamento ou quando ocorrer uma falha. -->
                     <div
                         id="carsGrid"
                         class="cars-grid"
@@ -510,6 +650,8 @@
                         aria-busy="true"
                     ></div>
 
+                    <!-- Exibido somente quando houver mais resultados
+                         disponíveis para carregar ou apresentar. -->
                     <button
                         type="button"
                         id="btnMostrarMais"
@@ -517,9 +659,14 @@
                         hidden
                     >
                         Mostrar mais veículos
-                        <i class="fa-solid fa-arrow-down"></i>
+
+                        <i
+                            class="fa-solid fa-arrow-down"
+                            aria-hidden="true"
+                        ></i>
                     </button>
 
+                    <!-- Seleção complementar de anúncios por preço. -->
                     <section class="deals-section">
                         <div class="section-heading">
                             <div>
@@ -535,6 +682,7 @@
                             </span>
                         </div>
 
+                        <!-- Preenchido pelo catalogo.js. -->
                         <div
                             id="topDeals"
                             class="top-deals"
@@ -543,6 +691,8 @@
                 </section>
             </div>
 
+            <!-- Fundo sobreposto associado aos filtros no celular.
+                 O JavaScript deve controlar sua exibição. -->
             <div
                 id="filterOverlay"
                 class="filter-overlay"
@@ -550,17 +700,27 @@
             ></div>
         </section>
 
-        <!-- =====================================
-             CADASTRAR VEÍCULO
-        ====================================== -->
+                <!-- ======================================================
+             7. ABA DE CADASTRO DE VEÍCULO
+
+             A exibição desta seção é controlada pela navegação
+             e pelas classes utilizadas no catalogo.js.
+             ====================================================== -->
+
         <section
             id="tab-cadastrar"
             class="page-tab inner-page"
         >
             <div class="form-card">
+
+                <!-- Título e orientação de preenchimento. -->
                 <div class="form-intro">
                     <span class="eyebrow">
-                        <i class="fa-solid fa-plus"></i>
+                        <i
+                            class="fa-solid fa-plus"
+                            aria-hidden="true"
+                        ></i>
+
                         Novo anúncio
                     </span>
 
@@ -572,14 +732,36 @@
                     </p>
                 </div>
 
+
+                <!-- ==================================================
+                     FORMULÁRIO DO ANÚNCIO
+
+                     enctype permite o envio de arquivos em uma
+                     submissão multipart ou por meio de FormData.
+
+                     novalidate desativa a validação automática
+                     no envio. O JavaScript deve validar os campos
+                     e apresentar os erros nos elementos correspondentes.
+
+                     O servidor também precisa validar os dados,
+                     a autenticação e a permissão para anunciar.
+                     ================================================== -->
+
                 <form
                     id="formAnuncio"
                     enctype="multipart/form-data"
                     novalidate
                 >
                     <div class="form-grid">
+
+                        <!-- ==========================================
+                             IDENTIFICAÇÃO DO VEÍCULO
+                             ========================================== -->
+
                         <div class="field">
-                            <label for="marca">Marca *</label>
+                            <label for="marca">
+                                Marca *
+                            </label>
 
                             <input
                                 type="text"
@@ -587,17 +769,22 @@
                                 name="marca"
                                 placeholder="Ex: Honda"
                                 maxlength="40"
+                                aria-describedby="erroMarca"
                                 required
                             >
 
+                            <!-- O JavaScript insere aqui o erro do campo. -->
                             <small
                                 id="erroMarca"
                                 class="field-error"
+                                aria-live="polite"
                             ></small>
                         </div>
 
                         <div class="field">
-                            <label for="modelo">Modelo *</label>
+                            <label for="modelo">
+                                Modelo *
+                            </label>
 
                             <input
                                 type="text"
@@ -605,17 +792,22 @@
                                 name="modelo"
                                 placeholder="Ex: Civic"
                                 maxlength="40"
+                                aria-describedby="erroModelo"
                                 required
                             >
 
                             <small
                                 id="erroModelo"
                                 class="field-error"
+                                aria-live="polite"
                             ></small>
                         </div>
 
+                        <!-- Versão comercial ou configuração do modelo. -->
                         <div class="field">
-                            <label for="versao">Versão</label>
+                            <label for="versao">
+                                Versão
+                            </label>
 
                             <input
                                 type="text"
@@ -626,9 +818,18 @@
                             >
                         </div>
 
-                        <div class="field">
-                            <label for="preco">Preço *</label>
 
+                        <!-- ==========================================
+                             PREÇO DO ANÚNCIO
+                             ========================================== -->
+
+                        <div class="field">
+                            <label for="preco">
+                                Preço *
+                            </label>
+
+                            <!-- Agrupa o símbolo da moeda e o campo.
+                                 A formatação monetária depende do JS. -->
                             <div class="money-field">
                                 <span>R$</span>
 
@@ -639,6 +840,7 @@
                                     placeholder="0"
                                     inputmode="numeric"
                                     maxlength="10"
+                                    aria-describedby="erroPreco"
                                     required
                                 >
                             </div>
@@ -646,8 +848,20 @@
                             <small
                                 id="erroPreco"
                                 class="field-error"
+                                aria-live="polite"
                             ></small>
                         </div>
+
+
+                        <!-- ==========================================
+                             ANOS DO VEÍCULO
+
+                             Os atributos name seguem os nomes
+                             utilizados no envio dos dados.
+
+                             Os limites do arquivo original
+                             foram preservados.
+                             ========================================== -->
 
                         <div class="field">
                             <label for="anoFabricacao">
@@ -661,12 +875,14 @@
                                 placeholder="2022"
                                 min="1950"
                                 max="2035"
+                                aria-describedby="erroAnoFabricacao"
                                 required
                             >
 
                             <small
                                 id="erroAnoFabricacao"
                                 class="field-error"
+                                aria-live="polite"
                             ></small>
                         </div>
 
@@ -682,14 +898,21 @@
                                 placeholder="2023"
                                 min="1950"
                                 max="2035"
+                                aria-describedby="erroAnoModelo"
                                 required
                             >
 
                             <small
                                 id="erroAnoModelo"
                                 class="field-error"
+                                aria-live="polite"
                             ></small>
                         </div>
+
+
+                        <!-- ==========================================
+                             CARACTERÍSTICAS DO VEÍCULO
+                             ========================================== -->
 
                         <div class="field">
                             <label for="quilometragem">
@@ -706,6 +929,8 @@
                             >
                         </div>
 
+                        <!-- Sem atributo value, cada opção utiliza
+                             seu próprio texto como valor de envio. -->
                         <div class="field">
                             <label for="combustivel">
                                 Combustível
@@ -725,7 +950,9 @@
                         </div>
 
                         <div class="field">
-                            <label for="cambio">Câmbio</label>
+                            <label for="cambio">
+                                Câmbio
+                            </label>
 
                             <select
                                 id="cambio"
@@ -738,7 +965,9 @@
                         </div>
 
                         <div class="field">
-                            <label for="cor">Cor</label>
+                            <label for="cor">
+                                Cor
+                            </label>
 
                             <input
                                 type="text"
@@ -750,7 +979,9 @@
                         </div>
 
                         <div class="field">
-                            <label for="portas">Portas</label>
+                            <label for="portas">
+                                Portas
+                            </label>
 
                             <input
                                 type="number"
@@ -780,6 +1011,14 @@
                             </select>
                         </div>
 
+
+                        <!-- ==========================================
+                             DESCRIÇÃO
+
+                             A classe field-wide permite ocupar
+                             toda a largura definida pela grade no CSS.
+                             ========================================== -->
+
                         <div class="field field-wide">
                             <label for="descricao">
                                 Descrição
@@ -794,45 +1033,77 @@
                             ></textarea>
                         </div>
 
+
+                        <!-- ==========================================
+                             FOTO PRINCIPAL
+
+                             accept orienta a seleção de arquivos.
+                             A validação real do formato e do tamanho
+                             precisa acontecer também no servidor.
+                             ========================================== -->
+
                         <div class="field field-wide">
-                            <label id="labelFoto">
+                            <label
+                                id="labelFoto"
+                                for="imagem"
+                            >
                                 Foto principal
                             </label>
 
                             <div class="upload-box">
+
+                                <!-- Rótulo personalizado que aciona
+                                     o seletor de arquivos associado. -->
                                 <label
                                     for="imagem"
                                     class="upload-trigger"
                                 >
-                                    <i class="fa-regular fa-image"></i>
+                                    <i
+                                        class="fa-regular fa-image"
+                                        aria-hidden="true"
+                                    ></i>
 
+                                    <!-- Atualizado pelo JavaScript com
+                                         o nome do arquivo selecionado. -->
                                     <span id="nomeArquivoSelecionado">
                                         Selecionar imagem
                                     </span>
 
+                                    <!-- Mantido o mecanismo original
+                                         de seleção com input oculto. -->
                                     <input
                                         type="file"
                                         id="imagem"
                                         name="imagem"
                                         accept="image/png,image/jpeg,image/webp"
+                                        aria-describedby="erroImagem"
                                         hidden
                                     >
                                 </label>
 
+                                <!-- O JavaScript deve definir src
+                                     e remover hidden após a seleção.
+                                     O src vazio foi omitido para evitar
+                                     um endereço de imagem inválido. -->
                                 <img
                                     id="miniaturaPreview"
-                                    src=""
                                     alt=""
                                     hidden
                                 >
 
+                                <!-- Liberado pelo JavaScript quando
+                                     houver uma imagem disponível. -->
                                 <button
                                     type="button"
                                     id="btnVerFoto"
                                     class="preview-button"
                                     disabled
                                 >
-                                    <i class="fa-regular fa-eye"></i>
+                                    <i
+                                        class="fa-regular fa-eye"
+                                        aria-hidden="true"
+                                    ></i>
+
                                     Visualizar
                                 </button>
                             </div>
@@ -840,9 +1111,21 @@
                             <small
                                 id="erroImagem"
                                 class="field-error"
+                                aria-live="polite"
                             ></small>
                         </div>
                     </div>
+
+
+                    <!-- ==========================================
+                         PUBLICAÇÃO DO ANÚNCIO
+
+                         O JavaScript deve validar os dados, montar
+                         a requisição e tratar a resposta da API.
+
+                         Desativar o botão durante o envio ajuda
+                         a evitar solicitações repetidas.
+                         ========================================== -->
 
                     <button
                         type="submit"
@@ -855,14 +1138,20 @@
             </div>
         </section>
 
-        <!-- =====================================
-             AVALIAÇÃO
-        ====================================== -->
+                <!-- ======================================================
+             8. ABA DE AVALIAÇÃO DO VEÍCULO
+
+             A troca para esta seção depende da navegação
+             implementada no catalogo.js.
+             ====================================================== -->
+
         <section
             id="tab-vender"
             class="page-tab inner-page"
         >
             <div class="service-layout">
+
+                <!-- Apresentação do serviço. -->
                 <div class="service-copy">
                     <span class="eyebrow">
                         Avaliação profissional
@@ -876,12 +1165,24 @@
                     </p>
                 </div>
 
+
+                <!-- novalidate permite que o JavaScript controle
+                     a apresentação das mensagens de validação.
+
+                     A existência do formulário não garante o envio:
+                     o catalogo.js precisa implementar a requisição
+                     e o servidor deve validar os dados recebidos. -->
                 <form
                     id="formAvaliacao"
                     class="service-form"
                     novalidate
                 >
                     <div class="form-grid">
+
+                        <!-- ======================================
+                             DADOS PARA CONTATO
+                             ====================================== -->
+
                         <div class="field">
                             <label for="avaNome">
                                 Nome completo *
@@ -891,15 +1192,20 @@
                                 type="text"
                                 id="avaNome"
                                 maxlength="80"
+                                autocomplete="name"
+                                aria-describedby="erroAvaNome"
                                 required
                             >
 
                             <small
                                 id="erroAvaNome"
                                 class="field-error"
+                                aria-live="polite"
                             ></small>
                         </div>
 
+                        <!-- A máscara do telefone e a validação
+                             do número dependem do JavaScript. -->
                         <div class="field">
                             <label for="avaTelefone">
                                 WhatsApp *
@@ -910,29 +1216,45 @@
                                 id="avaTelefone"
                                 placeholder="(00) 00000-0000"
                                 maxlength="15"
+                                autocomplete="tel"
+                                aria-describedby="erroAvaTelefone"
                                 required
                             >
 
                             <small
                                 id="erroAvaTelefone"
                                 class="field-error"
+                                aria-live="polite"
                             ></small>
                         </div>
 
+
+                        <!-- ======================================
+                             IDENTIFICAÇÃO E CONDIÇÃO DO VEÍCULO
+                             ====================================== -->
+
+                        <!-- O JavaScript deve validar os formatos
+                             de placa aceitos pelo sistema. -->
                         <div class="field">
-                            <label for="avaPlaca">Placa *</label>
+                            <label for="avaPlaca">
+                                Placa *
+                            </label>
 
                             <input
                                 type="text"
                                 id="avaPlaca"
                                 placeholder="ABC1D23"
                                 maxlength="7"
+                                autocapitalize="characters"
+                                spellcheck="false"
+                                aria-describedby="erroAvaPlaca"
                                 required
                             >
 
                             <small
                                 id="erroAvaPlaca"
                                 class="field-error"
+                                aria-live="polite"
                             ></small>
                         </div>
 
@@ -946,15 +1268,19 @@
                                 id="avaKm"
                                 min="0"
                                 max="2000000"
+                                aria-describedby="erroAvaKm"
                                 required
                             >
 
                             <small
                                 id="erroAvaKm"
                                 class="field-error"
+                                aria-live="polite"
                             ></small>
                         </div>
 
+                        <!-- Sem value explícito, o texto da opção
+                             representa o valor selecionado. -->
                         <div class="field">
                             <label for="avaEstado">
                                 Conservação
@@ -967,6 +1293,8 @@
                             </select>
                         </div>
 
+                        <!-- Valor informado pelo proprietário;
+                             não representa uma avaliação concluída. -->
                         <div class="field">
                             <label for="avaPretensao">
                                 Valor pretendido
@@ -980,6 +1308,7 @@
                             >
                         </div>
 
+                        <!-- Informações complementares sobre o veículo. -->
                         <div class="field field-wide">
                             <label for="avaObservacoes">
                                 Observações
@@ -993,6 +1322,9 @@
                         </div>
                     </div>
 
+                    <!-- Dispara o evento submit do formulário.
+                         O JavaScript deve informar o resultado real
+                         da solicitação recebida pela API. -->
                     <button
                         type="submit"
                         class="btn-primary submit-button"
@@ -1003,14 +1335,20 @@
             </div>
         </section>
 
-        <!-- =====================================
-             FINANCIAMENTO
-        ====================================== -->
+
+        <!-- ======================================================
+             9. ABA DE SIMULAÇÃO DE FINANCIAMENTO
+
+             Os valores e as taxas originais foram preservados.
+             O cálculo depende da implementação no catalogo.js.
+             ====================================================== -->
+
         <section
             id="tab-financiamento"
             class="page-tab inner-page"
         >
             <div class="service-layout finance-layout">
+
                 <div class="service-copy">
                     <span class="eyebrow">
                         Financiamento
@@ -1024,6 +1362,7 @@
                     </p>
                 </div>
 
+                <!-- Agrupa o formulário e o resultado da simulação. -->
                 <div>
                     <form
                         id="formFinanciamento"
@@ -1031,6 +1370,8 @@
                         novalidate
                     >
                         <div class="form-grid">
+
+                            <!-- Preço total do veículo. -->
                             <div class="field">
                                 <label for="finValor">
                                     Valor do veículo *
@@ -1041,10 +1382,13 @@
                                     id="finValor"
                                     min="1"
                                     max="10000000"
+                                    aria-describedby="erroFinanciamento"
                                     required
                                 >
                             </div>
 
+                            <!-- O JavaScript deve verificar se a entrada
+                                 é compatível com o valor do veículo. -->
                             <div class="field">
                                 <label for="finEntrada">
                                     Entrada
@@ -1055,9 +1399,12 @@
                                     id="finEntrada"
                                     min="0"
                                     max="10000000"
+                                    aria-describedby="erroFinanciamento"
                                 >
                             </div>
 
+                            <!-- value representa a quantidade de parcelas.
+                                 A opção inicial continua sendo 48. -->
                             <div class="field">
                                 <label for="finParcelas">
                                     Prazo
@@ -1089,6 +1436,11 @@
                                 </select>
                             </div>
 
+                            <!-- Os identificadores das opções devem
+                                 corresponder às taxas usadas no JS.
+
+                                 As taxas apresentadas são parâmetros
+                                 da simulação, não uma aprovação de crédito. -->
                             <div class="field">
                                 <label for="finScore">
                                     Perfil de crédito
@@ -1113,11 +1465,16 @@
                             </div>
                         </div>
 
+                        <!-- Recebe erros de preenchimento ou cálculo. -->
                         <small
                             id="erroFinanciamento"
                             class="field-error"
+                            aria-live="polite"
                         ></small>
 
+                        <!-- Mantido type="button" do arquivo original.
+                             O cálculo depende do evento associado
+                             ao ID btnSimular no JavaScript. -->
                         <button
                             type="button"
                             id="btnSimular"
@@ -1127,6 +1484,15 @@
                         </button>
                     </form>
 
+
+                    <!-- ==========================================
+                         RESULTADO DA SIMULAÇÃO
+
+                         Inicialmente oculto.
+                         O JavaScript deve preencher os valores
+                         e remover hidden após um cálculo válido.
+                         ========================================== -->
+
                     <div
                         id="resultadoSimulacao"
                         class="finance-result"
@@ -1135,6 +1501,7 @@
                     >
                         <div>
                             <span>Financiado</span>
+
                             <strong id="resFinanciado">
                                 R$ 0
                             </strong>
@@ -1142,6 +1509,7 @@
 
                         <div>
                             <span>Parcela estimada</span>
+
                             <strong id="resParcela">
                                 R$ 0 /mês
                             </strong>
@@ -1149,6 +1517,7 @@
 
                         <div>
                             <span>Custo total</span>
+
                             <strong id="resTotal">
                                 R$ 0
                             </strong>
@@ -1156,6 +1525,7 @@
 
                         <div>
                             <span>Taxa aplicada</span>
+
                             <strong id="resTaxa">
                                 0% a.m.
                             </strong>
@@ -1165,6 +1535,23 @@
             </div>
         </section>
     </main>
+
+
+    <!-- ==========================================================
+         10. MODAL DE PRÉ-VISUALIZAÇÃO DA FOTO
+
+         role="dialog" identifica a janela.
+         aria-modal informa que ela representa uma interação modal.
+         aria-labelledby associa a janela ao título visível.
+
+         O JavaScript deve:
+         - definir a imagem antes de abrir;
+         - remover e restaurar hidden;
+         - mover o foco para a janela;
+         - manter o foco dentro dela enquanto estiver aberta;
+         - permitir fechar com Escape;
+         - devolver o foco ao controle que a abriu.
+         ========================================================== -->
 
     <div
         id="modalVisualizarFoto"
@@ -1185,23 +1572,47 @@
                     id="btnFecharModal"
                     aria-label="Fechar"
                 >
-                    <i class="fa-solid fa-xmark"></i>
+                    <i
+                        class="fa-solid fa-xmark"
+                        aria-hidden="true"
+                    ></i>
                 </button>
             </div>
 
+            <!-- O JavaScript deve atribuir src antes da exibição.
+                 O atributo vazio foi omitido para evitar
+                 um endereço inválido de imagem. -->
             <img
                 id="imgPreviewModal"
-                src=""
                 alt="Foto selecionada"
             >
         </div>
     </div>
+
+
+    <!-- ==========================================================
+         11. NOTIFICAÇÕES
+
+         Recebe os avisos criados pelo catalogo.js.
+         Mantido aria-live="assertive" do arquivo original.
+         Esse modo anuncia alterações com prioridade.
+         ========================================================== -->
 
     <div
         id="toastContainer"
         class="toast-container"
         aria-live="assertive"
     ></div>
+
+
+    <!-- ==========================================================
+         12. JAVASCRIPT DA PÁGINA
+
+         Carregado ao final para encontrar os elementos já criados.
+
+         Os eventos de busca, filtros, ordenação, formulários,
+         visualização da foto e simulação dependem deste arquivo.
+         ========================================================== -->
 
     <script src="/js/catalogo.js"></script>
 </body>

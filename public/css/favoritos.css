@@ -1,256 +1,1419 @@
 /* ==========================================================
-   MotorFlex — Meus Favoritos
-   0 Tokens      1 Base         2 Header      3 Hero + resumo
-   4 Aviso       5 Ferramentas  6 Botões      7 Grid + cards
-   8 Estados     9 Modal        10 Toast      11 Responsivo
-   12 Acessibilidade
+   MOTORFLEX — MEUS FAVORITOS
+   PARTE 1 DE 2
+
+   Comentários explicativos adicionados.
+   Estilos e comportamentos originais preservados.
    ========================================================== */
 
-/* 0. TOKENS */
-:root{
-    --primary:#e50914; --primary-hover:#b80710; --primary-soft:rgba(229,9,20,.12);
-    --bg:#08080a; --surface:#121216; --surface-2:#1a1a20; --surface-3:#24242c;
-    --text:#fff; --text-muted:#a0a0b0; --text-dim:#6f6f7d;
-    --border:rgba(255,255,255,.1); --border-strong:rgba(255,255,255,.2);
-    --ok:#3ddc84; --warn:#facc15; --off:#94a3b8;
-    --radius:16px; --radius-sm:10px;
-    --ease:.25s cubic-bezier(.4,0,.2,1);
-    color-scheme:dark;
+
+/* ==========================================================
+   1. VARIÁVEIS DO TEMA
+   ========================================================== */
+
+:root {
+    /* Cor principal, variação de hover e fundo vermelho suave. */
+    --primary: #e50914;
+    --primary-hover: #b80710;
+    --primary-soft: rgba(229,9,20,.12);
+
+    /* Fundo da página e superfícies dos componentes. */
+    --bg: #08080a;
+    --surface: #121216;
+    --surface-2: #1a1a20;
+    --surface-3: #24242c;
+
+    /* Texto principal, secundário e discreto. */
+    --text: #fff;
+    --text-muted: #a0a0b0;
+    --text-dim: #6f6f7d;
+
+    /* Bordas com intensidade normal e reforçada. */
+    --border: rgba(255,255,255,.1);
+    --border-strong: rgba(255,255,255,.2);
+
+    /* Cores de confirmação, aviso e indisponibilidade. */
+    --ok: #3ddc84;
+    --warn: #facc15;
+    --off: #94a3b8;
+
+    /* Arredondamentos reutilizados na página. */
+    --radius: 16px;
+    --radius-sm: 10px;
+
+    /* Duração e curva das transições. */
+    --ease: .25s cubic-bezier(.4,0,.2,1);
+
+    /* Adapta os controles nativos compatíveis ao tema escuro. */
+    color-scheme: dark;
 }
 
-/* 1. BASE */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
-html{scrollbar-color:var(--surface-3) var(--bg)}
-body{
-    min-height:100vh;color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;
-    font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
-    background:radial-gradient(ellipse 60% 40% at 50% -10%,rgba(229,9,20,.12),transparent 70%),var(--bg);
-}
-a{color:inherit;text-decoration:none}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
-img{display:block;max-width:100%}
 
-.sprite{position:absolute;width:0;height:0;overflow:hidden}
-.ic{flex:none;width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ic--fill{fill:currentColor}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.pular{position:absolute;left:12px;top:-60px;z-index:2000;padding:10px 16px;border-radius:var(--radius-sm);background:var(--primary);color:#fff;font-weight:700;transition:top .2s}
-.pular:focus{top:12px}
+/* ==========================================================
+   2. CONFIGURAÇÕES BÁSICAS
+   ========================================================== */
 
-/* 2. HEADER */
-.header{
-    position:sticky;top:0;z-index:100;height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px;
-    padding:0 max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left));
-    background:rgba(8,8,10,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--border);
-}
-.logo{border-radius:var(--radius-sm)}
-.logo h1{font-size:1.5rem;font-weight:800;letter-spacing:-.5px}
-.logo span{color:var(--primary)}
-.nav-menu{display:flex;align-items:center;gap:8px}
-.nav-link{
-    display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:50px;
-    font-size:.9rem;font-weight:600;color:var(--text-muted);border:1px solid transparent;
-    transition:color var(--ease),background var(--ease),border-color var(--ease);
-}
-.nav-link:hover{color:var(--text);background:rgba(255,255,255,.06)}
-#voltar{border-color:var(--border-strong);color:var(--text)}
-#voltar:hover{border-color:var(--primary)}
-
-/* 3. LAYOUT + HERO */
-.container{max-width:1200px;margin:0 auto;padding:36px 20px 72px}
-.hero{
-    position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
-    margin-bottom:22px;padding:28px 32px;
-    background:linear-gradient(135deg,var(--surface),var(--surface-2));
-    border:1px solid var(--border);border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.4);
-}
-.hero::before{content:'';position:absolute;inset:0 auto 0 0;width:4px;background:var(--primary)}
-.hero::after{content:'';position:absolute;right:-90px;top:-90px;width:280px;height:280px;pointer-events:none;background:radial-gradient(circle,rgba(229,9,20,.16),transparent 70%)}
-.hero__texto{position:relative;z-index:1;min-width:0}
-.hero h2{display:flex;align-items:center;gap:12px;margin-bottom:6px;font-size:1.8rem;font-weight:800;letter-spacing:-.5px}
-.hero h2 .ic{color:var(--primary)}
-.hero p{color:var(--text-muted)}
-
-.stats{position:relative;z-index:1;display:flex;gap:12px;flex-wrap:wrap;list-style:none}
-.stat{min-width:120px;padding:12px 18px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px}
-.stat strong{display:block;font-size:1.25rem;font-weight:800;line-height:1.2;white-space:nowrap}
-.stat span{color:var(--text-muted);font-size:.78rem}
-
-/* 4. AVISO */
-.aviso{
-    display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;padding:14px 18px;
-    background:rgba(250,204,21,.07);border:1px solid rgba(250,204,21,.3);border-radius:12px;
-}
-.aviso .ic{color:var(--warn);font-size:1.3rem}
-.aviso p{flex:1;min-width:200px;font-size:.92rem;color:#e8e2c0}
-
-/* 5. FERRAMENTAS */
-.toolbar{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
-.busca{
-    flex:1 1 260px;display:flex;align-items:center;gap:10px;padding:0 16px;min-height:46px;color:var(--text-dim);
-    background:var(--surface);border:1px solid var(--border);border-radius:12px;transition:border-color .2s,box-shadow .2s;
-}
-.busca:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px rgba(229,9,20,.15)}
-.busca input{flex:1;min-width:0;padding:12px 0;background:none;border:0;outline:0;color:#fff;-webkit-appearance:none;appearance:none}
-.busca input::-webkit-search-cancel-button{display:none}
-.busca input::placeholder{color:var(--text-dim)}
-
-select{
-    min-height:46px;padding:0 38px 0 14px;color:#fff;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238f8f8f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
-    border:1px solid var(--border);border-radius:12px;-webkit-appearance:none;appearance:none;transition:border-color .2s;
-}
-select:hover,select:focus{border-color:var(--primary);outline:0}
-select option{background:var(--surface);color:#fff}
-
-.resultado{min-height:1.5em;margin:0 2px 14px;color:var(--text-muted);font-size:.88rem}
-
-/* 6. BOTÕES */
-.btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;
-    font-weight:700;font-size:.9rem;border-radius:var(--radius-sm);border:1px solid transparent;white-space:nowrap;
-    transition:background var(--ease),border-color var(--ease),color var(--ease),transform var(--ease);
-}
-.btn:disabled{opacity:.6;cursor:wait}
-.btn--sm{min-height:36px;padding:0 14px;font-size:.82rem}
-.btn--primario{color:#fff;background:var(--primary);box-shadow:0 4px 12px rgba(229,9,20,.3)}
-.btn--primario:hover{background:var(--primary-hover)}
-.btn--cinza{color:#fff;background:#222;border-color:#333}
-.btn--cinza:hover{background:#2c2c2c}
-.btn--ghost{color:var(--text);background:rgba(255,255,255,.04);border-color:var(--border-strong)}
-.btn--ghost:hover{border-color:var(--primary)}
-.btn--perigo{color:#ff6b6b;background:transparent;border-color:rgba(229,9,20,.45)}
-.btn--perigo:hover{color:#fff;background:var(--primary);border-color:var(--primary)}
-
-/* 7. GRID + CARDS */
-.grid-veiculos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
-
-.card{
-    position:relative;display:flex;flex-direction:column;overflow:hidden;
-    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
-    box-shadow:0 4px 14px rgba(0,0,0,.4);transition:transform var(--ease),border-color var(--ease),box-shadow var(--ease);
-    animation:entra .35s ease both;
-}
-.card__foto{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--surface-2)}
-.card__foto::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 42%)}
-.card__foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-.card__foto--vazia{display:grid;place-items:center;color:var(--text-dim);font-size:2.4rem}
-
-.card__ano,.card__status{
-    position:absolute;z-index:1;top:12px;padding:4px 10px;border-radius:50px;font-size:.74rem;font-weight:700;
-    background:rgba(8,8,10,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--border-strong);
-}
-.card__ano{left:12px}
-.card__status{left:12px;top:auto;bottom:12px;color:var(--warn);border-color:rgba(250,204,21,.4)}
-.card--vendido .card__status{color:var(--off);border-color:rgba(148,163,184,.4)}
-.card--vendido .card__foto img{filter:grayscale(.85) brightness(.75)}
-
-.card__fav{
-    position:absolute;z-index:2;top:10px;right:10px;width:40px;height:40px;display:grid;place-items:center;
-    font-size:1.15rem;color:var(--primary);background:rgba(8,8,10,.7);
-    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--border-strong);border-radius:50%;
-    transition:background var(--ease),color var(--ease),transform var(--ease);
-}
-.card__fav:hover{color:#fff;background:var(--primary);transform:scale(1.08)}
-
-.card__corpo{display:flex;flex-direction:column;flex:1;gap:4px;padding:16px 18px 18px}
-.card__marca{color:var(--primary);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.card__titulo{font-size:1.1rem;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
-.card__versao{color:var(--text-muted);font-size:.85rem;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;min-height:1.3em}
-.card__specs{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 14px;list-style:none;color:var(--text-muted);font-size:.82rem}
-.card__specs li{display:inline-flex;align-items:center;gap:6px}
-.card__specs .ic{color:var(--text-dim)}
-.card__rodape{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:auto;padding-top:14px;border-top:1px solid var(--border)}
-.card__preco small{display:block;color:var(--text-dim);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em}
-.card__preco strong{font-size:1.3rem;font-weight:800;white-space:nowrap}
-.card__ver{
-    display:inline-flex;align-items:center;gap:6px;padding:9px 14px;font-size:.82rem;font-weight:700;color:#fff;
-    background:var(--primary);border-radius:var(--radius-sm);transition:background var(--ease),transform var(--ease);
-}
-.card__ver:hover{background:var(--primary-hover)}
-.card__ver:hover .ic{transform:translateX(3px)}
-.card__ver .ic{transition:transform var(--ease)}
-
-/* skeleton */
-.card--skel{animation:none;pointer-events:none}
-.skel{background:linear-gradient(90deg,#1a1a20 25%,#26262e 50%,#1a1a20 75%);background-size:200% 100%;animation:shimmer 1.3s infinite linear}
-.skel--foto{aspect-ratio:16/10}
-.skel--linha{height:14px;margin:10px 18px 0;border-radius:6px}
-.skel--linha:last-child{margin-bottom:20px}
-.skel--curta{width:45%}
-
-/* 8. ESTADOS (vazio, sem resultado, erro) */
-.estado{
-    grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:10px;padding:64px 20px;text-align:center;
-    background:var(--surface);border:1px dashed var(--border-strong);border-radius:var(--radius);
-}
-.estado__icone{display:grid;place-items:center;width:68px;height:68px;margin-bottom:6px;font-size:1.9rem;color:var(--primary);background:var(--primary-soft);border:1px solid rgba(229,9,20,.35);border-radius:50%}
-.estado h3{font-size:1.25rem}
-.estado p{max-width:440px;color:var(--text-muted)}
-.estado__acoes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px}
-
-/* 9. MODAL */
-.modal-overlay{
-    position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;
-    background:rgba(0,0,0,.8);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:fade .2s ease;
-}
-.modal{
-    width:100%;max-width:420px;max-height:100%;overflow-y:auto;padding:30px;text-align:center;
-    background:#141414;border:1px solid var(--border);border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.8);
-    animation:pop .25s cubic-bezier(.16,.7,.2,1);
-}
-.modal__icone{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 14px;font-size:1.3rem;color:var(--primary);background:var(--primary-soft);border:1px solid rgba(229,9,20,.35);border-radius:50%}
-.modal h3{margin-bottom:8px;font-size:1.25rem}
-.modal p{margin-bottom:22px;color:var(--text-muted);font-size:.93rem}
-.modal__botoes{display:flex;gap:12px}
-.modal__botoes .btn{flex:1}
-body.sem-scroll{overflow:hidden}
-
-/* 10. TOAST */
-.toast-area{position:fixed;left:50%;bottom:max(24px,calc(env(safe-area-inset-bottom) + 12px));z-index:2000;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px)}
-.toast{
-    display:flex;align-items:center;gap:12px;padding:12px 16px 12px 18px;font-size:.9rem;font-weight:600;
-    background:#1f1f24;border:1px solid var(--border-strong);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.6);
-    opacity:0;transform:translateY(16px);transition:opacity var(--ease),transform var(--ease);
-}
-.toast.on{opacity:1;transform:none}
-.toast--ok .ic:first-child{color:var(--ok)}
-.toast--erro{border-color:var(--primary)}
-.toast--erro .ic:first-child{color:var(--primary)}
-.toast__acao{padding:6px 12px;margin-left:4px;font-weight:800;font-size:.82rem;color:#fff;background:var(--primary);border:0;border-radius:8px;transition:background var(--ease)}
-.toast__acao:hover{background:var(--primary-hover)}
-
-/* animações */
-@keyframes shimmer{to{background-position:-200% 0}}
-@keyframes entra{from{opacity:0;transform:translateY(12px)}}
-@keyframes fade{from{opacity:0}}
-@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}}
-
-/* 11. RESPONSIVO */
-@media (hover:hover){
-    .card:hover{transform:translateY(-4px);border-color:rgba(229,9,20,.55);box-shadow:0 14px 34px rgba(0,0,0,.6)}
-    .card:hover .card__foto img{transform:scale(1.05)}
-}
-@media (max-width:820px){
-    .header{padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
-    .nav-link--sec{display:none}
-    .container{padding:24px 16px 56px}
-    .hero{padding:24px 22px}
-    .hero h2{font-size:1.45rem}
-    .toolbar select,.toolbar .btn{flex:1 1 calc(50% - 6px)}
-}
-@media (max-width:520px){
-    .toolbar select,.toolbar .btn{flex:1 1 100%}
-    .stat{flex:1;min-width:0;padding:10px 12px}
-    .stat strong{font-size:1.05rem}
-    .grid-veiculos{gap:16px}
+/* Remove espaços padrão e padroniza o cálculo das dimensões. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-/* 12. ACESSIBILIDADE */
-:where(a,button,select,input):focus-visible{outline:2px solid var(--primary);outline-offset:2px}
-.busca input:focus-visible{outline:0}
-@media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
+/* Oculta elementos que possuem o atributo hidden. */
+[hidden] {
+    display: none !important;
 }
+
+/* Personaliza as cores da barra de rolagem quando suportado. */
+html {
+    scrollbar-color: var(--surface-3) var(--bg);
+}
+
+/* Define tipografia, cores e fundo da página. */
+body {
+    min-height: 100vh;
+    color: var(--text);
+    line-height: 1.5;
+
+    -webkit-font-smoothing: antialiased;
+
+    font-family:
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        Arial,
+        sans-serif;
+
+    /* Brilho vermelho discreto na região superior. */
+    background:
+        radial-gradient(
+            ellipse 60% 40% at 50% -10%,
+            rgba(229,9,20,.12),
+            transparent 70%
+        ),
+        var(--bg);
+}
+
+/* Faz os links herdarem a cor e retira o sublinhado padrão. */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Mantém fonte e cor consistentes nos controles. */
+button,
+input,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+/* Indica que os botões são interativos. */
+button {
+    cursor: pointer;
+}
+
+/* Evita espaço de linha abaixo das imagens e limita sua largura. */
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* ==========================================================
+   3. ÍCONES E RECURSOS DE ACESSIBILIDADE
+   ========================================================== */
+
+/*
+ * Mantém oculto o contêiner de símbolos SVG.
+ * Esses símbolos podem ser reutilizados por elementos <use>.
+ */
+.sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+/* Aparência compartilhada pelos ícones SVG. */
+.ic {
+    flex: none;
+    width: 1.1em;
+    height: 1.1em;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Permite utilizar preenchimento nos ícones que precisam dele. */
+.ic--fill {
+    fill: currentColor;
+}
+
+/*
+ * Oculta textos visualmente, mantendo-os disponíveis
+ * para tecnologias assistivas.
+ */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/*
+ * Link de pular diretamente para o conteúdo.
+ * Começa fora da área visível e aparece ao receber foco.
+ */
+.pular {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 2000;
+
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+
+    transition: top .2s;
+}
+
+.pular:focus {
+    top: 12px;
+}
+
+
+/* ==========================================================
+   4. CABEÇALHO
+   ========================================================== */
+
+/*
+ * Mantém o cabeçalho no topo durante a rolagem.
+ * Os espaçamentos laterais respeitam as áreas seguras da tela.
+ */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding:
+        0
+        max(24px,env(safe-area-inset-right))
+        0
+        max(24px,env(safe-area-inset-left));
+
+    background: rgba(8,8,10,.9);
+
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid var(--border);
+}
+
+/* Arredondamento da área do link da marca. */
+.logo {
+    border-radius: var(--radius-sm);
+}
+
+/* Nome MotorFlex no cabeçalho. */
+.logo h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+/* Destaca o trecho da marca envolvido por span. */
+.logo span {
+    color: var(--primary);
+}
+
+/* Organiza os links da navegação. */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Aparência compartilhada pelos links do cabeçalho. */
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 9px 16px;
+    border-radius: 50px;
+
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+
+    border: 1px solid transparent;
+
+    transition:
+        color var(--ease),
+        background var(--ease),
+        border-color var(--ease);
+}
+
+/* Realça os links durante a interação com o ponteiro. */
+.nav-link:hover {
+    color: var(--text);
+    background: rgba(255,255,255,.06);
+}
+
+/* Diferencia o link de retorno dos demais atalhos. */
+#voltar {
+    border-color: var(--border-strong);
+    color: var(--text);
+}
+
+#voltar:hover {
+    border-color: var(--primary);
+}
+
+
+/* ==========================================================
+   5. CONTÊINER E APRESENTAÇÃO DA PÁGINA
+   ========================================================== */
+
+/* Centraliza o conteúdo e limita sua largura. */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 20px 72px;
+}
+
+/* Agrupa a apresentação da página e o resumo dos favoritos. */
+.hero {
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+
+    margin-bottom: 22px;
+    padding: 28px 32px;
+
+    background: linear-gradient(
+        135deg,
+        var(--surface),
+        var(--surface-2)
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,.4);
+}
+
+/* Linha vermelha decorativa na lateral esquerda. */
+.hero::before {
+    content: '';
+
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+
+    background: var(--primary);
+}
+
+/* Brilho decorativo no canto superior direito. */
+.hero::after {
+    content: '';
+
+    position: absolute;
+    right: -90px;
+    top: -90px;
+
+    width: 280px;
+    height: 280px;
+
+    pointer-events: none;
+
+    background: radial-gradient(
+        circle,
+        rgba(229,9,20,.16),
+        transparent 70%
+    );
+}
+
+/* Mantém os textos acima das camadas decorativas. */
+.hero__texto {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+/* Alinha o título com seu ícone. */
+.hero h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 6px;
+
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+/* Destaca o ícone do título. */
+.hero h2 .ic {
+    color: var(--primary);
+}
+
+/* Texto complementar da apresentação. */
+.hero p {
+    color: var(--text-muted);
+}
+
+
+/* ==========================================================
+   6. RESUMO DOS FAVORITOS
+   ========================================================== */
+
+/* Organiza os indicadores e remove os marcadores da lista. */
+.stats {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+
+    list-style: none;
+}
+
+/* Bloco individual de um indicador. */
+.stat {
+    min-width: 120px;
+    padding: 12px 18px;
+
+    background: rgba(255,255,255,.04);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+/* Valor principal do indicador, mantido em uma linha. */
+.stat strong {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* Identificação do valor apresentado. */
+.stat span {
+    color: var(--text-muted);
+    font-size: .78rem;
+}
+
+
+/* ==========================================================
+   7. AVISO INFORMATIVO
+   ========================================================== */
+
+/* Organiza ícone, mensagem e possíveis ações do aviso. */
+.aviso {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+
+    margin-bottom: 16px;
+    padding: 14px 18px;
+
+    background: rgba(250,204,21,.07);
+    border: 1px solid rgba(250,204,21,.3);
+    border-radius: 12px;
+}
+
+/* Identificação visual do aviso. */
+.aviso .ic {
+    color: var(--warn);
+    font-size: 1.3rem;
+}
+
+/* Faz a mensagem ocupar o espaço disponível. */
+.aviso p {
+    flex: 1;
+    min-width: 200px;
+    font-size: .92rem;
+    color: #e8e2c0;
+}
+
+
+/* ==========================================================
+   8. BARRA DE FERRAMENTAS E PESQUISA
+   ========================================================== */
+
+/* Distribui busca, ordenação e ações, permitindo quebra de linha. */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+/* Contêiner do ícone e do campo de busca. */
+.busca {
+    flex: 1 1 260px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 0 16px;
+    min-height: 46px;
+    color: var(--text-dim);
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    transition:
+        border-color .2s,
+        box-shadow .2s;
+}
+
+/* Destaca o contêiner quando algum elemento interno recebe foco. */
+.busca:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(229,9,20,.15);
+}
+
+/* Campo que ocupa o espaço restante ao lado do ícone. */
+.busca input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 0;
+
+    background: none;
+    border: 0;
+    outline: 0;
+    color: #fff;
+
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Oculta o botão nativo de limpar pesquisas nos navegadores WebKit. */
+.busca input::-webkit-search-cancel-button {
+    display: none;
+}
+
+/* Texto de exemplo apresentado no campo vazio. */
+.busca input::placeholder {
+    color: var(--text-dim);
+}
+
+
+/* ==========================================================
+   9. SELETOR DE ORDENAÇÃO
+   ========================================================== */
+
+/* Substitui a seta nativa por um SVG incorporado ao CSS. */
+select {
+    min-height: 46px;
+    padding: 0 38px 0 14px;
+    color: #fff;
+
+    background:
+        var(--surface)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238f8f8f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        no-repeat right 14px center;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    -webkit-appearance: none;
+    appearance: none;
+
+    transition: border-color .2s;
+}
+
+/* Destaca o seletor durante o hover ou foco. */
+select:hover,
+select:focus {
+    border-color: var(--primary);
+    outline: 0;
+}
+
+/* Cores das opções nos navegadores que permitem personalização. */
+select option {
+    background: var(--surface);
+    color: #fff;
+}
+
+/* Texto que informa a quantidade ou situação dos resultados. */
+.resultado {
+    min-height: 1.5em;
+    margin: 0 2px 14px;
+    color: var(--text-muted);
+    font-size: .88rem;
+}
+
+
+/* ==========================================================
+   10. BOTÕES COMPARTILHADOS
+   ========================================================== */
+
+/* Dimensões e alinhamento utilizados pelos botões da página. */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 46px;
+    padding: 0 20px;
+
+    font-weight: 700;
+    font-size: .9rem;
+
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    white-space: nowrap;
+
+    transition:
+        background var(--ease),
+        border-color var(--ease),
+        color var(--ease),
+        transform var(--ease);
+}
+
+/* Indica um botão temporariamente indisponível. */
+.btn:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+/* Variação compacta para ações com menor destaque. */
+.btn--sm {
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: .82rem;
+}
+
+/* Botão principal da plataforma. */
+.btn--primario {
+    color: #fff;
+    background: var(--primary);
+    box-shadow: 0 4px 12px rgba(229,9,20,.3);
+}
+
+.btn--primario:hover {
+    background: var(--primary-hover);
+}
+
+/* Variação neutra com fundo cinza. */
+.btn--cinza {
+    color: #fff;
+    background: #222;
+    border-color: #333;
+}
+
+.btn--cinza:hover {
+    background: #2c2c2c;
+}
+
+/* Variação discreta com fundo translúcido. */
+.btn--ghost {
+    color: var(--text);
+    background: rgba(255,255,255,.04);
+    border-color: var(--border-strong);
+}
+
+.btn--ghost:hover {
+    border-color: var(--primary);
+}
+
+/* Variação utilizada em ações de remoção. */
+.btn--perigo {
+    color: #ff6b6b;
+    background: transparent;
+    border-color: rgba(229,9,20,.45);
+}
+
+.btn--perigo:hover {
+    color: #fff;
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+/* ==========================================================
+   FIM DA PARTE 1 DE 2
+
+   A parte 2 começa na grade de veículos e inclui:
+   cards, carregamento, estados, modal, notificações,
+   animações, responsividade e acessibilidade.
+   ========================================================== */
+
+/* ==========================================================
+   MOTORFLEX — MEUS FAVORITOS
+   PARTE 2 DE 2
+   ========================================================== */
+
+
+/* ==========================================================
+   11. GRADE DE VEÍCULOS
+   ========================================================== */
+
+/*
+ * Cria uma grade que ajusta automaticamente a quantidade de colunas.
+ * O mínimo considera a largura disponível para evitar transbordamento.
+ */
+.grid-veiculos {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill,minmax(min(100%,270px),1fr));
+    gap: 20px;
+}
+
+
+/* ==========================================================
+   12. ESTRUTURA DOS CARDS
+   ========================================================== */
+
+/* Organiza a foto e os dados de cada veículo verticalmente. */
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: 0 4px 14px rgba(0,0,0,.4);
+
+    transition:
+        transform var(--ease),
+        border-color var(--ease),
+        box-shadow var(--ease);
+
+    animation: entra .35s ease both;
+}
+
+/* Área clicável da foto com proporção fixa. */
+.card__foto {
+    position: relative;
+    display: block;
+    aspect-ratio: 16/10;
+    overflow: hidden;
+    background: var(--surface-2);
+}
+
+/* Escurece o topo da foto para destacar as etiquetas. */
+.card__foto::after {
+    content: '';
+
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,.5),
+        transparent 42%
+    );
+}
+
+/* Preenche a área da foto preservando sua proporção. */
+.card__foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+/* Apresentação alternativa para veículos sem imagem. */
+.card__foto--vazia {
+    display: grid;
+    place-items: center;
+    color: var(--text-dim);
+    font-size: 2.4rem;
+}
+
+
+/* ==========================================================
+   13. ANO E STATUS DO ANÚNCIO
+   ========================================================== */
+
+/* Aparência compartilhada pelas etiquetas sobre a foto. */
+.card__ano,
+.card__status {
+    position: absolute;
+    z-index: 1;
+    top: 12px;
+
+    padding: 4px 10px;
+    border-radius: 50px;
+
+    font-size: .74rem;
+    font-weight: 700;
+
+    background: rgba(8,8,10,.7);
+
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+
+    border: 1px solid var(--border-strong);
+}
+
+/* Posiciona o ano no canto superior esquerdo. */
+.card__ano {
+    left: 12px;
+}
+
+/* Posiciona o status no canto inferior esquerdo. */
+.card__status {
+    left: 12px;
+    top: auto;
+    bottom: 12px;
+
+    color: var(--warn);
+    border-color: rgba(250,204,21,.4);
+}
+
+/* Diferencia o status de um veículo vendido. */
+.card--vendido .card__status {
+    color: var(--off);
+    border-color: rgba(148,163,184,.4);
+}
+
+/* Reduz a saturação e a luminosidade da foto de veículos vendidos. */
+.card--vendido .card__foto img {
+    filter: grayscale(.85) brightness(.75);
+}
+
+
+/* ==========================================================
+   14. BOTÃO DE FAVORITO
+   ========================================================== */
+
+/* Botão circular sobre a foto do veículo. */
+.card__fav {
+    position: absolute;
+    z-index: 2;
+    top: 10px;
+    right: 10px;
+
+    width: 40px;
+    height: 40px;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 1.15rem;
+    color: var(--primary);
+    background: rgba(8,8,10,.7);
+
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+
+    border: 1px solid var(--border-strong);
+    border-radius: 50%;
+
+    transition:
+        background var(--ease),
+        color var(--ease),
+        transform var(--ease);
+}
+
+/* Realça a ação quando o ponteiro passa sobre o botão. */
+.card__fav:hover {
+    color: #fff;
+    background: var(--primary);
+    transform: scale(1.08);
+}
+
+
+/* ==========================================================
+   15. INFORMAÇÕES DO VEÍCULO
+   ========================================================== */
+
+/* Faz os dados preencherem o espaço restante do card. */
+.card__corpo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 4px;
+
+    padding: 16px 18px 18px;
+}
+
+/* Identificação da marca do veículo. */
+.card__marca {
+    color: var(--primary);
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+/* Nome do veículo com quebra permitida para textos longos. */
+.card__titulo {
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+/* Limita visualmente a versão a uma linha quando suportado. */
+.card__versao {
+    color: var(--text-muted);
+    font-size: .85rem;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+    min-height: 1.3em;
+}
+
+/* Lista compacta de especificações do veículo. */
+.card__specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+
+    margin: 8px 0 14px;
+    list-style: none;
+
+    color: var(--text-muted);
+    font-size: .82rem;
+}
+
+/* Alinha cada especificação com seu ícone. */
+.card__specs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.card__specs .ic {
+    color: var(--text-dim);
+}
+
+/*
+ * Mantém preço e acesso aos detalhes na base do card.
+ * margin-top: auto utiliza o espaço livre acima do rodapé.
+ */
+.card__rodape {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-top: auto;
+    padding-top: 14px;
+
+    border-top: 1px solid var(--border);
+}
+
+/* Identificação acima do preço. */
+.card__preco small {
+    display: block;
+    color: var(--text-dim);
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+/* Mantém o valor do anúncio em uma única linha. */
+.card__preco strong {
+    font-size: 1.3rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* Link para a página de detalhes do veículo. */
+.card__ver {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    padding: 9px 14px;
+    font-size: .82rem;
+    font-weight: 700;
+    color: #fff;
+
+    background: var(--primary);
+    border-radius: var(--radius-sm);
+
+    transition:
+        background var(--ease),
+        transform var(--ease);
+}
+
+.card__ver:hover {
+    background: var(--primary-hover);
+}
+
+/* Move o ícone de seta durante o hover. */
+.card__ver:hover .ic {
+    transform: translateX(3px);
+}
+
+.card__ver .ic {
+    transition: transform var(--ease);
+}
+
+
+/* ==========================================================
+   16. CARDS DE CARREGAMENTO
+   ========================================================== */
+
+/* Desativa a entrada animada e os eventos do ponteiro no skeleton. */
+.card--skel {
+    animation: none;
+    pointer-events: none;
+}
+
+/* Gradiente em movimento que simula conteúdo sendo carregado. */
+.skel {
+    background: linear-gradient(
+        90deg,
+        #1a1a20 25%,
+        #26262e 50%,
+        #1a1a20 75%
+    );
+
+    background-size: 200% 100%;
+    animation: shimmer 1.3s infinite linear;
+}
+
+/* Reserva a área da foto durante o carregamento. */
+.skel--foto {
+    aspect-ratio: 16/10;
+}
+
+/* Bloco que representa uma linha de texto. */
+.skel--linha {
+    height: 14px;
+    margin: 10px 18px 0;
+    border-radius: 6px;
+}
+
+/* Acrescenta espaço após a última linha de carregamento. */
+.skel--linha:last-child {
+    margin-bottom: 20px;
+}
+
+/* Variação de linha com largura reduzida. */
+.skel--curta {
+    width: 45%;
+}
+
+
+/* ==========================================================
+   17. ESTADOS VAZIO, SEM RESULTADO OU ERRO
+   ========================================================== */
+
+/* Ocupa todas as colunas disponíveis na grade. */
+.estado {
+    grid-column: 1/-1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    padding: 64px 20px;
+    text-align: center;
+
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+}
+
+/* Ícone circular que identifica o estado apresentado. */
+.estado__icone {
+    display: grid;
+    place-items: center;
+
+    width: 68px;
+    height: 68px;
+    margin-bottom: 6px;
+
+    font-size: 1.9rem;
+    color: var(--primary);
+
+    background: var(--primary-soft);
+    border: 1px solid rgba(229,9,20,.35);
+    border-radius: 50%;
+}
+
+.estado h3 {
+    font-size: 1.25rem;
+}
+
+/* Limita a largura do texto explicativo. */
+.estado p {
+    max-width: 440px;
+    color: var(--text-muted);
+}
+
+/* Agrupa ações como tentar novamente ou acessar o catálogo. */
+.estado__acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+
+    margin-top: 12px;
+}
+
+
+/* ==========================================================
+   18. MODAL DE CONFIRMAÇÃO
+   ========================================================== */
+
+/* Cobre a janela e centraliza o modal. */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px;
+    background: rgba(0,0,0,.8);
+
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+
+    animation: fade .2s ease;
+}
+
+/* Conteúdo do modal com rolagem interna quando necessário. */
+.modal {
+    width: 100%;
+    max-width: 420px;
+    max-height: 100%;
+    overflow-y: auto;
+
+    padding: 30px;
+    text-align: center;
+
+    background: #141414;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    box-shadow: 0 20px 50px rgba(0,0,0,.8);
+    animation: pop .25s cubic-bezier(.16,.7,.2,1);
+}
+
+/* Ícone de identificação da confirmação. */
+.modal__icone {
+    display: grid;
+    place-items: center;
+
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 14px;
+
+    font-size: 1.3rem;
+    color: var(--primary);
+
+    background: var(--primary-soft);
+    border: 1px solid rgba(229,9,20,.35);
+    border-radius: 50%;
+}
+
+.modal h3 {
+    margin-bottom: 8px;
+    font-size: 1.25rem;
+}
+
+.modal p {
+    margin-bottom: 22px;
+    color: var(--text-muted);
+    font-size: .93rem;
+}
+
+/* Organiza os botões de confirmação e cancelamento. */
+.modal__botoes {
+    display: flex;
+    gap: 12px;
+}
+
+/* Distribui igualmente o espaço entre os botões. */
+.modal__botoes .btn {
+    flex: 1;
+}
+
+/* Bloqueia a rolagem da página enquanto o modal está aberto. */
+body.sem-scroll {
+    overflow: hidden;
+}
+
+
+/* ==========================================================
+   19. NOTIFICAÇÕES TEMPORÁRIAS
+   ========================================================== */
+
+/* Centraliza a área de notificações na parte inferior da tela. */
+.toast-area {
+    position: fixed;
+    left: 50%;
+
+    bottom: max(
+        24px,
+        calc(env(safe-area-inset-bottom) + 12px)
+    );
+
+    z-index: 2000;
+    transform: translateX(-50%);
+
+    width: max-content;
+    max-width: calc(100vw - 32px);
+}
+
+/* Mensagem que começa transparente e deslocada para baixo. */
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 16px 12px 18px;
+    font-size: .9rem;
+    font-weight: 600;
+
+    background: #1f1f24;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,.6);
+
+    opacity: 0;
+    transform: translateY(16px);
+
+    transition:
+        opacity var(--ease),
+        transform var(--ease);
+}
+
+/* Exibe a notificação quando recebe a classe on. */
+.toast.on {
+    opacity: 1;
+    transform: none;
+}
+
+/* Cor do ícone de uma mensagem de sucesso. */
+.toast--ok .ic:first-child {
+    color: var(--ok);
+}
+
+/* Identificação visual de uma mensagem de erro. */
+.toast--erro {
+    border-color: var(--primary);
+}
+
+.toast--erro .ic:first-child {
+    color: var(--primary);
+}
+
+/* Ação dentro da notificação, como desfazer uma remoção. */
+.toast__acao {
+    padding: 6px 12px;
+    margin-left: 4px;
+
+    font-weight: 800;
+    font-size: .82rem;
+    color: #fff;
+
+    background: var(--primary);
+    border: 0;
+    border-radius: 8px;
+
+    transition: background var(--ease);
+}
+
+.toast__acao:hover {
+    background: var(--primary-hover);
+}
+
+
+/* ==========================================================
+   20. ANIMAÇÕES
+   ========================================================== */
+
+/* Desloca o gradiente dos elementos de carregamento. */
+@keyframes shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* Entrada dos cards com opacidade e deslocamento vertical. */
+@keyframes entra {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+/* Entrada gradual da camada de fundo do modal. */
+@keyframes fade {
+    from {
+        opacity: 0;
+    }
+}
+
+/* Entrada do modal com deslocamento e escala. */
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(.97);
+    }
+}
+
+
+/* ==========================================================
+   21. EFEITOS PARA DISPOSITIVOS COM HOVER
+   ========================================================== */
+
+@media (hover:hover) {
+    /* Eleva e destaca o card sob o ponteiro. */
+    .card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(229,9,20,.55);
+        box-shadow: 0 14px 34px rgba(0,0,0,.6);
+    }
+
+    /* Amplia a foto dentro da área recortada do card. */
+    .card:hover .card__foto img {
+        transform: scale(1.05);
+    }
+}
+
+
+/* ==========================================================
+   22. RESPONSIVIDADE — ATÉ 820 PX
+   ========================================================== */
+
+@media (max-width:820px) {
+    /* Reduz o espaçamento lateral respeitando as áreas seguras. */
+    .header {
+        padding:
+            0
+            max(16px,env(safe-area-inset-right))
+            0
+            max(16px,env(safe-area-inset-left));
+    }
+
+    /* Oculta os atalhos secundários do cabeçalho. */
+    .nav-link--sec {
+        display: none;
+    }
+
+    .container {
+        padding: 24px 16px 56px;
+    }
+
+    .hero {
+        padding: 24px 22px;
+    }
+
+    .hero h2 {
+        font-size: 1.45rem;
+    }
+
+    /* Divide os controles em duas áreas por linha, quando possível. */
+    .toolbar select,
+    .toolbar .btn {
+        flex: 1 1 calc(50% - 6px);
+    }
+}
+
+
+/* ==========================================================
+   23. RESPONSIVIDADE — ATÉ 520 PX
+   ========================================================== */
+
+@media (max-width:520px) {
+    /* Coloca cada seletor ou botão em uma linha completa. */
+    .toolbar select,
+    .toolbar .btn {
+        flex: 1 1 100%;
+    }
+
+    /* Permite que os indicadores dividam o espaço disponível. */
+    .stat {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 12px;
+    }
+
+    .stat strong {
+        font-size: 1.05rem;
+    }
+
+    /* Reduz o espaço entre os cards. */
+    .grid-veiculos {
+        gap: 16px;
+    }
+}
+
+
+/* ==========================================================
+   24. ACESSIBILIDADE
+   ========================================================== */
+
+/* Destaca o foco em links e controles durante a navegação. */
+:where(a,button,select,input):focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/*
+ * O campo de busca utiliza o destaque de .busca:focus-within,
+ * evitando um segundo contorno dentro do componente.
+ */
+.busca input:focus-visible {
+    outline: 0;
+}
+
+/* Respeita a preferência do dispositivo por menos movimento. */
+@media (prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ==========================================================
+   FIM DA PARTE 2 DE 2 — ARQUIVO ENCERRADO
+   ========================================================== */

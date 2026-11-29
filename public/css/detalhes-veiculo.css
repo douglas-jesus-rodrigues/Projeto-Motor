@@ -1,115 +1,185 @@
-/* ==========================================
-   VARIÁVEIS
-   ========================================== */
-   :root {
+/* ==========================================================
+   MOTORFLEX — DETALHES DO VEÍCULO
+   PARTE 1 DE 2
+
+   Estilos originais preservados.
+   Comentários adicionados para explicar cada bloco.
+   ========================================================== */
+
+
+/* ==========================================================
+   1. VARIÁVEIS DO TEMA
+   ========================================================== */
+
+:root {
+    /* Fundo da página e superfícies dos componentes. */
     --bg: #060607;
     --surface: #111114;
     --surface-2: #17171c;
     --surface-3: #1f1f26;
+
+    /* Bordas com intensidade normal e reforçada. */
     --border: rgba(255, 255, 255, 0.08);
     --border-strong: rgba(255, 255, 255, 0.18);
+
+    /* Cores principais da identidade visual. */
     --accent: #e50914;
     --accent-hover: #ff1e27;
     --accent-dark: #b80710;
+
+    /* Texto principal e textos complementares. */
     --text: #f4f5f7;
     --text-muted: #9ca3af;
     --text-soft: #b6bac2;
+
+    /* Cor de confirmação e destaque do preço. */
     --success: #4ade80;
+
+    /* Arredondamento e sombra compartilhados pelos cards. */
     --radius: 16px;
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
+
+/* ==========================================================
+   2. CONFIGURAÇÕES BÁSICAS
+   ========================================================== */
+
+/* Remove espaços padrão e padroniza o cálculo das dimensões. */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Suaviza a rolagem para âncoras e operações compatíveis. */
 html {
     scroll-behavior: smooth;
 }
 
+/* Define a fonte, o fundo e a cor padrão da página. */
 body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+
+    /* Cria um brilho vermelho discreto sobre o fundo escuro. */
     background:
-        radial-gradient(900px 400px at 85% -5%, rgba(229, 9, 20, 0.10), transparent 60%),
+        radial-gradient(
+            900px 400px at 85% -5%,
+            rgba(229, 9, 20, 0.10),
+            transparent 60%
+        ),
         var(--bg);
+
     color: var(--text);
     min-height: 100vh;
+
+    /* Suavização de fontes em navegadores compatíveis. */
     -webkit-font-smoothing: antialiased;
 }
 
+/* Impede a rolagem quando o JavaScript abre um modal. */
 body.modal-aberto {
     overflow: hidden;
 }
 
+/* Oculta elementos que receberam o atributo hidden. */
 [hidden] {
     display: none !important;
 }
 
-/* ==========================================
-   HEADER
-   ========================================== */
+
+/* ==========================================================
+   3. CABEÇALHO DA PÁGINA
+   ========================================================== */
+
+/*
+ * Mantém o cabeçalho próximo ao topo durante a rolagem.
+ * O fundo translúcido permite o desfoque do conteúdo atrás.
+ */
 .header {
     background: rgba(14, 14, 16, 0.88);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+
     border-bottom: 1px solid var(--border);
     padding: 18px 50px;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     position: sticky;
     top: 0;
     z-index: 100;
 }
 
+/* Aparência do link que contém a marca. */
 .header .logo {
     text-decoration: none;
     color: var(--text);
 }
 
+/* Tamanho do nome MotorFlex no cabeçalho. */
 .header h1 {
     font-size: 1.7rem;
     letter-spacing: 0.5px;
 }
 
+/* Destaca o trecho da marca envolvido por span. */
 .header h1 span {
     color: var(--accent);
 }
 
+/* Alinha os links de navegação horizontalmente. */
 .header nav {
     display: flex;
     gap: 22px;
     align-items: center;
 }
 
+/* Estiliza os links e alinha seus ícones com o texto. */
 .header nav a {
     color: var(--text-soft);
     text-decoration: none;
     font-size: 0.95rem;
+
     display: flex;
     align-items: center;
     gap: 8px;
+
     padding: 8px 12px;
     border-radius: 8px;
-    transition: color 0.2s ease, background 0.2s ease;
+
+    transition:
+        color 0.2s ease,
+        background 0.2s ease;
 }
 
+/* Realça o link sob o ponteiro. */
 .header nav a:hover {
     color: #fff;
     background: rgba(255, 255, 255, 0.06);
 }
 
-/* ==========================================
-   LAYOUT
-   ========================================== */
+
+/* ==========================================================
+   4. ESTRUTURA DA PÁGINA
+   ========================================================== */
+
+/* Centraliza o conteúdo e limita sua largura. */
 .detalhes-container {
     max-width: 1200px;
     margin: auto;
     padding: 28px 20px 60px;
 }
 
+/* Mensagem apresentada durante o carregamento do anúncio. */
 .loading-state {
     text-align: center;
     padding: 110px 0;
@@ -117,22 +187,27 @@ body.modal-aberto {
     font-size: 1.1rem;
 }
 
+/* Ícone exibido no estado de carregamento. */
 .loading-state i {
     font-size: 3rem;
     color: var(--accent);
     margin-bottom: 20px;
 }
 
+/* Caminho de navegação, como Catálogo > Veículo. */
 .breadcrumb {
     display: flex;
     align-items: center;
     gap: 10px;
+
     font-size: 0.85rem;
     color: var(--text-muted);
+
     margin-bottom: 20px;
     flex-wrap: wrap;
 }
 
+/* Links do caminho de navegação. */
 .breadcrumb a {
     color: var(--text-soft);
     text-decoration: none;
@@ -142,10 +217,12 @@ body.modal-aberto {
     color: var(--accent);
 }
 
+/* Ícones separadores do caminho de navegação. */
 .breadcrumb i {
     font-size: 0.65rem;
 }
 
+/* Divide a página entre galeria/informações e contato/preço. */
 .conteudo-principal {
     display: grid;
     grid-template-columns: 1.35fr 1fr;
@@ -153,147 +230,204 @@ body.modal-aberto {
     align-items: start;
 }
 
-/* Coluna direita acompanha a rolagem no desktop */
+/* Mantém a coluna direita visível durante parte da rolagem. */
 .coluna-direita {
     position: sticky;
     top: 92px;
 }
 
-/* ==========================================
-   CARDS
-   ========================================== */
+
+/* ==========================================================
+   5. CARDS DE INFORMAÇÕES
+   ========================================================== */
+
+/* Aparência compartilhada pelos blocos de informações. */
 .info-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
+
     padding: 26px;
     margin-bottom: 22px;
+
     box-shadow: var(--shadow);
 }
 
+/* Títulos internos dos cards, com ícone e texto alinhados. */
 .info-card h3 {
     font-size: 1.05rem;
     margin-bottom: 18px;
+
     display: flex;
     align-items: center;
     gap: 10px;
+
     color: var(--text);
 }
 
+/* Cor dos ícones dos títulos. */
 .info-card h3 i {
     color: var(--accent);
 }
 
-/* ==========================================
-   GALERIA
-   ========================================== */
+
+/* ==========================================================
+   6. GALERIA DE FOTOS
+   ========================================================== */
+
+/* Card que contém a foto principal e as miniaturas. */
 .galeria-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
+
     padding: 14px;
     margin-bottom: 22px;
+
     box-shadow: var(--shadow);
 }
 
+/*
+ * Define a proporção da foto principal.
+ * O cursor indica a possibilidade de ampliar a imagem.
+ */
 .foto-principal-wrapper {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 10;
+
     border-radius: 12px;
     overflow: hidden;
+
     cursor: zoom-in;
     background: var(--surface-2);
 }
 
+/* Preenche a área da foto preservando a proporção da imagem. */
 .foto-principal-wrapper img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.4s ease, opacity 0.25s ease;
+
+    transition:
+        transform 0.4s ease,
+        opacity 0.25s ease;
 }
 
+/* Amplia levemente a foto durante o hover. */
 .foto-principal-wrapper:hover img {
     transform: scale(1.03);
 }
 
+/* Escurece a base da foto para destacar os elementos sobrepostos. */
 .foto-principal-wrapper::after {
     content: "";
+
     position: absolute;
     inset: auto 0 0 0;
     height: 30%;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent);
+
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.55),
+        transparent
+    );
+
+    /* Evita que a camada bloqueie cliques na foto. */
     pointer-events: none;
 }
 
+/* Identificação visual da opção de ampliar a foto. */
 .zoom-badge {
     position: absolute;
     bottom: 14px;
     right: 14px;
     z-index: 2;
+
     background: rgba(0, 0, 0, 0.7);
     backdrop-filter: blur(5px);
     color: #fff;
+
     padding: 7px 12px;
     border-radius: 8px;
     font-size: 0.8rem;
+
     display: flex;
     align-items: center;
     gap: 6px;
+
     border: 1px solid var(--border);
     pointer-events: none;
 }
 
+/* Botão circular de favorito sobre a foto principal. */
 .btn-favoritar-detalhe {
     position: absolute;
     top: 14px;
     right: 14px;
     z-index: 3;
+
     background: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(6px);
     border: 1px solid rgba(255, 255, 255, 0.18);
     color: #fff;
+
     width: 44px;
     height: 44px;
     border-radius: 50%;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     font-size: 1.15rem;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
+/* Realça o botão de favorito durante a interação. */
 .btn-favoritar-detalhe:hover {
     background: rgba(229, 9, 20, 0.85);
     transform: scale(1.08);
     border-color: var(--accent);
 }
 
+/*
+ * Destaca o coração preenchido.
+ * As classes fa-solid e fa-heart pertencem ao Font Awesome.
+ */
 .btn-favoritar-detalhe i.fa-solid.fa-heart {
     color: #ff2b36;
 }
 
+/* Mantém contraste do coração sobre o fundo vermelho do hover. */
 .btn-favoritar-detalhe:hover i.fa-solid.fa-heart {
     color: #fff;
 }
 
+/* Faixa horizontal de miniaturas com rolagem quando necessário. */
 .miniaturas {
     display: flex;
     gap: 10px;
     margin-top: 12px;
+
     overflow-x: auto;
     padding-bottom: 4px;
 }
 
+/* Botões que permitem selecionar a foto principal. */
 .miniaturas button {
+    /* Mantém cada miniatura com sua largura definida. */
     flex: 0 0 auto;
+
     width: 92px;
     height: 64px;
     border-radius: 10px;
     overflow: hidden;
+
     border: 2px solid transparent;
     background: var(--surface-2);
+
     cursor: pointer;
     opacity: 0.65;
     transition: all 0.2s ease;
@@ -303,11 +437,13 @@ body.modal-aberto {
     opacity: 1;
 }
 
+/* Identifica a miniatura selecionada pelo JavaScript. */
 .miniaturas button.ativa {
     border-color: var(--accent);
     opacity: 1;
 }
 
+/* Preenche o espaço interno de cada miniatura. */
 .miniaturas img {
     width: 100%;
     height: 100%;
@@ -315,38 +451,51 @@ body.modal-aberto {
     display: block;
 }
 
-/* ==========================================
-   DESCRIÇÃO
-   ========================================== */
+
+/* ==========================================================
+   7. DESCRIÇÃO DO VEÍCULO
+   ========================================================== */
+
 .descricao-card p {
     color: var(--text-soft);
     line-height: 1.7;
     font-size: 0.95rem;
+
+    /* Preserva as quebras de linha presentes na descrição. */
     white-space: pre-line;
 }
 
-/* ==========================================
-   CABEÇALHO DO ANÚNCIO
-   ========================================== */
+
+/* ==========================================================
+   8. CABEÇALHO DO ANÚNCIO
+   ========================================================== */
+
+/* Diferencia o bloco que apresenta o nome e o preço do veículo. */
 .header-anuncio-card {
     background: linear-gradient(145deg, #131317, #1a1a20);
     border-color: var(--border-strong);
 }
 
+/* Marcador que identifica a marca do veículo. */
 .badge-marca {
     display: inline-block;
+
     background: rgba(229, 9, 20, 0.12);
     color: #ff5a62;
+
     font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1.2px;
+
     padding: 5px 12px;
     border-radius: 20px;
     margin-bottom: 12px;
+
     border: 1px solid rgba(229, 9, 20, 0.28);
 }
 
+/* Nome principal do veículo. */
 .header-anuncio-card h1 {
     font-size: 1.9rem;
     font-weight: 800;
@@ -354,12 +503,14 @@ body.modal-aberto {
     margin-bottom: 6px;
 }
 
+/* Versão ou informação complementar do modelo. */
 .versao-texto {
     color: var(--text-muted);
     font-size: 0.95rem;
     margin-bottom: 16px;
 }
 
+/* Agrupa os marcadores resumidos das características. */
 .resumo-chips {
     display: flex;
     flex-wrap: wrap;
@@ -367,24 +518,30 @@ body.modal-aberto {
     margin-bottom: 20px;
 }
 
+/* Marcador individual, como ano ou quilometragem. */
 .chip-resumo {
     display: inline-flex;
     align-items: center;
     gap: 7px;
+
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--border);
     color: var(--text-soft);
+
     padding: 6px 12px;
     border-radius: 999px;
+
     font-size: 0.8rem;
     font-weight: 600;
 }
 
+/* Ícones dos marcadores de resumo. */
 .chip-resumo i {
     color: var(--accent);
     font-size: 0.75rem;
 }
 
+/* Identificação exibida acima do preço. */
 .preco-label {
     font-size: 0.72rem;
     text-transform: uppercase;
@@ -393,6 +550,7 @@ body.modal-aberto {
     margin-bottom: 2px;
 }
 
+/* Valor do anúncio com destaque em verde. */
 .preco-destaque {
     font-size: 2.3rem;
     font-weight: 800;
@@ -400,9 +558,12 @@ body.modal-aberto {
     letter-spacing: -0.5px;
 }
 
-/* ==========================================
-   CONTATO / GESTÃO
-   ========================================== */
+
+/* ==========================================================
+   9. CONTATO E GESTÃO DO ANÚNCIO
+   ========================================================== */
+
+/* Orientação apresentada no bloco de contato. */
 .contato-card p {
     color: var(--text-muted);
     font-size: 0.9rem;
@@ -410,31 +571,48 @@ body.modal-aberto {
     margin-bottom: 18px;
 }
 
+/* Botão principal para iniciar uma proposta ou contato. */
 .btn-proposta {
     width: 100%;
-    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+
+    background: linear-gradient(
+        135deg,
+        var(--accent) 0%,
+        var(--accent-dark) 100%
+    );
+
     color: #fff;
     border: none;
     padding: 15px;
     border-radius: 12px;
+
     font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
+
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
+
     text-decoration: none;
     box-shadow: 0 4px 15px rgba(229, 9, 20, 0.35);
     transition: all 0.25s ease;
 }
 
+/* Eleva e ilumina o botão durante a interação. */
 .btn-proposta:hover {
-    background: linear-gradient(135deg, var(--accent-hover) 0%, #cc0a12 100%);
+    background: linear-gradient(
+        135deg,
+        var(--accent-hover) 0%,
+        #cc0a12 100%
+    );
+
     transform: translateY(-2px);
     box-shadow: 0 8px 22px rgba(229, 9, 20, 0.5);
 }
 
+/* Variação secundária do botão para ações complementares. */
 .btn-proposta.secundario {
     background: var(--surface-2);
     border: 1px solid var(--border-strong);
@@ -447,45 +625,59 @@ body.modal-aberto {
     box-shadow: none;
 }
 
+/* Identifica que o anúncio pertence ao usuário conectado. */
 .selo-dono {
     display: inline-flex;
     align-items: center;
     gap: 8px;
+
     background: rgba(74, 222, 128, 0.1);
     color: var(--success);
     border: 1px solid rgba(74, 222, 128, 0.3);
+
     font-size: 0.78rem;
     font-weight: 700;
+
     padding: 5px 12px;
     border-radius: 999px;
     margin-bottom: 14px;
 }
 
-/* ==========================================
-   ESPECIFICAÇÕES
-   ========================================== */
+
+/* ==========================================================
+   10. ESPECIFICAÇÕES DO VEÍCULO
+   ========================================================== */
+
+/* Distribui as características em duas colunas. */
 .specs-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
 }
 
+/* Bloco individual de uma característica do veículo. */
 .spec-item {
     background: rgba(255, 255, 255, 0.025);
     border: 1px solid var(--border);
     padding: 14px;
     border-radius: 12px;
+
     display: flex;
     align-items: center;
     gap: 14px;
-    transition: border-color 0.2s ease, background 0.2s ease;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
 }
 
+/* Realce da especificação durante o hover. */
 .spec-item:hover {
     border-color: rgba(229, 9, 20, 0.4);
     background: rgba(229, 9, 20, 0.05);
 }
 
+/* Reserva uma largura uniforme para os ícones. */
 .spec-item i {
     font-size: 1.2rem;
     color: var(--accent);
@@ -493,92 +685,141 @@ body.modal-aberto {
     text-align: center;
 }
 
+/* Identificação da característica, como combustível ou câmbio. */
 .spec-label {
     display: block;
     font-size: 0.7rem;
     color: var(--text-muted);
+
     text-transform: uppercase;
     letter-spacing: 0.5px;
     font-weight: 600;
     margin-bottom: 2px;
 }
 
+/* Valor correspondente à característica. */
 .spec-value {
     font-size: 0.95rem;
     font-weight: 700;
     color: #fff;
 }
 
+
+/* ==========================================================
+   11. ORIENTAÇÃO DE SEGURANÇA
+   ========================================================== */
+
+/* Bloco informativo com ícone e texto alinhados pelo topo. */
 .dica-seguranca {
     display: flex;
     gap: 14px;
     align-items: flex-start;
+
     background: rgba(255, 255, 255, 0.03);
     border: 1px dashed var(--border-strong);
     border-radius: 12px;
     padding: 16px 18px;
+
     color: var(--text-muted);
     font-size: 0.82rem;
     line-height: 1.5;
 }
 
+/* Destaca o ícone da orientação. */
 .dica-seguranca i {
     color: var(--success);
     font-size: 1.2rem;
     margin-top: 2px;
 }
 
-/* ==========================================
-   LIGHTBOX
-   ========================================== */
+/* ==========================================================
+   FIM DA PARTE 1 DE 2
+
+   A próxima parte começa na seção LIGHTBOX e inclui:
+   modais, propostas, notificações, responsividade e combustível.
+   ========================================================== */
+
+/* ==========================================================
+   MOTORFLEX — DETALHES DO VEÍCULO
+   PARTE 2 DE 2
+   ========================================================== */
+
+
+/* ==========================================================
+   12. LIGHTBOX — VISUALIZAÇÃO AMPLIADA DA FOTO
+   ========================================================== */
+
+/*
+ * Cobre a janela com um fundo escuro.
+ * Começa invisível e é exibido com a classe .ativo.
+ */
 .modal-imagem-overlay {
     position: fixed;
     inset: 0;
+
     background: rgba(0, 0, 0, 0.88);
     backdrop-filter: blur(8px);
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     z-index: 9999;
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
 }
 
+/* Exibe a camada de visualização ampliada. */
 .modal-imagem-overlay.ativo {
     opacity: 1;
     visibility: visible;
 }
 
+/* Contêiner da imagem e do botão de fechar. */
 .modal-imagem-conteudo {
     position: relative;
     max-width: 90%;
     max-height: 88%;
+
+    /* Define o tamanho inicial para a transição de abertura. */
     transform: scale(0.92);
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+    transition:
+        transform 0.3s
+        cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Leva o conteúdo ao tamanho final quando o modal abre. */
 .modal-imagem-overlay.ativo .modal-imagem-conteudo {
     transform: scale(1);
 }
 
+/* Exibe a imagem inteira dentro dos limites disponíveis. */
 .modal-imagem-conteudo img {
     display: block;
     max-width: 100%;
     max-height: 85vh;
     object-fit: contain;
+
     border-radius: 12px;
     border: 1px solid var(--border);
     box-shadow: 0 25px 50px rgba(0, 0, 0, 0.9);
 }
 
+/* Botão de fechamento posicionado acima da imagem. */
 .modal-fechar {
     position: absolute;
     top: -46px;
     right: 0;
+
     background: transparent;
     border: none;
     color: #fff;
+
     font-size: 2.2rem;
     cursor: pointer;
     transition: color 0.2s;
@@ -588,60 +829,84 @@ body.modal-aberto {
     color: var(--accent);
 }
 
-/* ==========================================
-   MODAIS (LOGIN / PROPOSTA)
-   ========================================== */
+
+/* ==========================================================
+   13. ESTRUTURA DOS MODAIS DE AVISO E PROPOSTA
+   ========================================================== */
+
+/* Fundo que cobre a página e centraliza o modal. */
 .modal-aviso-overlay {
     position: fixed;
     inset: 0;
+
     background: rgba(4, 5, 6, 0.82);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
+
     z-index: 10000;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     padding: 16px;
+
     animation: fadeInModal 0.25s ease-out forwards;
 }
 
+/* Aparência compartilhada pelos dois tipos de modal. */
 .modal-aviso-conteudo,
 .modal-proposta {
     position: relative;
+
     background: var(--surface);
     border: 1px solid var(--border-strong);
     border-radius: 18px;
+
     padding: 30px;
     width: 100%;
+
     box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
-    animation: scaleUpModal 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+
+    animation:
+        scaleUpModal 0.3s
+        cubic-bezier(0.175, 0.885, 0.32, 1.275)
+        forwards;
 }
 
+/* Limita a largura do aviso e centraliza seus textos. */
 .modal-aviso-conteudo {
     max-width: 400px;
     text-align: center;
 }
 
+/* Ícone circular apresentado no aviso. */
 .modal-aviso-icone {
     width: 60px;
     height: 60px;
+
     background: rgba(229, 9, 20, 0.14);
     border: 1px solid rgba(229, 9, 20, 0.4);
     color: var(--accent);
+
     font-size: 1.5rem;
     border-radius: 50%;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     margin: 0 auto 18px;
 }
 
+/* Título do aviso. */
 .modal-aviso-conteudo h3 {
     color: #fff;
     font-size: 1.2rem;
     margin-bottom: 8px;
 }
 
+/* Mensagem explicativa do aviso. */
 .modal-aviso-conteudo p {
     color: var(--text-muted);
     font-size: 0.9rem;
@@ -649,21 +914,32 @@ body.modal-aberto {
     margin-bottom: 24px;
 }
 
+/* Distribui os botões de ação lado a lado. */
 .modal-aviso-acoes {
     display: flex;
     gap: 12px;
 }
 
+
+/* ==========================================================
+   14. BOTÕES DOS MODAIS
+   ========================================================== */
+
+/* Botão secundário para cancelar ou fechar a operação. */
 .btn-modal-cancelar {
     flex: 1;
+
     background: var(--surface-2);
     color: var(--text);
     border: 1px solid var(--border-strong);
+
     padding: 13px;
     border-radius: 10px;
+
     font-weight: 600;
     font-size: 0.9rem;
     cursor: pointer;
+
     transition: background 0.2s ease;
 }
 
@@ -671,21 +947,30 @@ body.modal-aberto {
     background: var(--surface-3);
 }
 
+/* Botão principal para entrar na conta ou confirmar uma ação. */
 .btn-modal-entrar {
     flex: 1.4;
+
     background: var(--accent);
     color: #fff;
     border: none;
+
     padding: 13px;
     border-radius: 10px;
+
     font-weight: 700;
     font-size: 0.9rem;
     text-decoration: none;
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     cursor: pointer;
-    transition: background 0.2s ease, transform 0.1s ease;
+
+    transition:
+        background 0.2s ease,
+        transform 0.1s ease;
 }
 
 .btn-modal-entrar:hover {
@@ -693,22 +978,31 @@ body.modal-aberto {
     transform: translateY(-1px);
 }
 
+/* Indica que o botão está indisponível durante o processamento. */
 .btn-modal-entrar:disabled {
     opacity: 0.7;
     cursor: wait;
     transform: none;
 }
 
-/* Modal de proposta */
+
+/* ==========================================================
+   15. MODAL DE PROPOSTA
+   ========================================================== */
+
+/* Define a largura máxima do formulário de proposta. */
 .modal-proposta {
     max-width: 520px;
 }
 
+/* Alinha o título do modal com seu ícone. */
 .modal-proposta h3 {
     font-size: 1.25rem;
+
     display: flex;
     align-items: center;
     gap: 10px;
+
     margin-bottom: 6px;
 }
 
@@ -716,6 +1010,7 @@ body.modal-aberto {
     color: var(--accent);
 }
 
+/* Texto complementar abaixo do título. */
 .modal-proposta-sub {
     color: var(--text-muted);
     font-size: 0.88rem;
@@ -723,13 +1018,16 @@ body.modal-aberto {
     margin-bottom: 18px;
 }
 
+/* Botão de fechar no canto superior direito. */
 .modal-proposta-fechar {
     position: absolute;
     top: 14px;
     right: 16px;
+
     background: transparent;
     border: none;
     color: var(--text-muted);
+
     font-size: 1.8rem;
     cursor: pointer;
     line-height: 1;
@@ -739,68 +1037,90 @@ body.modal-aberto {
     color: #fff;
 }
 
+/* Resumo do veículo relacionado à proposta. */
 .proposta-veiculo {
     display: flex;
     align-items: center;
     gap: 14px;
+
     background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: 12px;
+
     padding: 10px;
     margin-bottom: 18px;
 }
 
+/* Miniatura do veículo no formulário. */
 .proposta-veiculo img {
     width: 84px;
     height: 58px;
     object-fit: cover;
+
     border-radius: 8px;
     background: var(--surface-3);
 }
 
+/* Nome do veículo em uma linha própria. */
 .proposta-veiculo strong {
     display: block;
     font-size: 0.95rem;
     margin-bottom: 3px;
 }
 
+/* Destaque do valor apresentado no resumo. */
 .proposta-veiculo span {
     color: var(--success);
     font-weight: 700;
     font-size: 0.9rem;
 }
 
+/* Rótulo do campo de mensagem da proposta. */
 .proposta-label {
     display: block;
+
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 0.6px;
     font-weight: 700;
+
     color: var(--text-muted);
     margin-bottom: 8px;
 }
 
+/* Área de texto utilizada para escrever a proposta. */
 #propostaTexto {
     width: 100%;
+
+    /* Permite redimensionar o campo somente na vertical. */
     resize: vertical;
     min-height: 110px;
+
     background: var(--surface-2);
     color: var(--text);
+
     border: 1px solid var(--border-strong);
     border-radius: 12px;
     padding: 14px;
+
     font: inherit;
     font-size: 0.92rem;
     line-height: 1.5;
+
     outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
 }
 
+/* Destaca o campo enquanto ele está recebendo interação. */
 #propostaTexto:focus {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.18);
 }
 
+/* Agrupa os botões de sugestões de mensagem. */
 .proposta-chips {
     display: flex;
     flex-wrap: wrap;
@@ -808,15 +1128,19 @@ body.modal-aberto {
     margin: 12px 0 22px;
 }
 
+/* Aparência dos atalhos de texto da proposta. */
 .proposta-chips button {
     background: rgba(255, 255, 255, 0.05);
     color: var(--text-soft);
+
     border: 1px solid var(--border-strong);
     padding: 6px 12px;
     border-radius: 999px;
+
     font-size: 0.78rem;
     font-weight: 600;
     cursor: pointer;
+
     transition: all 0.2s ease;
 }
 
@@ -826,148 +1150,266 @@ body.modal-aberto {
     background: rgba(229, 9, 20, 0.12);
 }
 
-/* ==========================================
-   TOAST
-   ========================================== */
+
+/* ==========================================================
+   16. NOTIFICAÇÃO TEMPORÁRIA
+   ========================================================== */
+
+/* Mensagem de retorno centralizada na parte inferior da janela. */
 .toast {
     position: fixed;
     bottom: 26px;
     left: 50%;
     transform: translateX(-50%);
+
     z-index: 11000;
+
     background: var(--surface-3);
     color: #fff;
+
     border: 1px solid var(--border-strong);
     border-left: 4px solid var(--accent);
+
     padding: 13px 20px;
     border-radius: 10px;
     font-size: 0.9rem;
+
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
     animation: fadeInModal 0.25s ease-out;
+
+    /* Mantém espaço nas laterais em telas estreitas. */
     max-width: calc(100% - 32px);
 }
 
+
+/* ==========================================================
+   17. ANIMAÇÕES DOS MODAIS
+   ========================================================== */
+
+/* Entrada gradual por alteração da opacidade. */
 @keyframes fadeInModal {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
 }
 
+/* Entrada com deslocamento vertical, escala e opacidade. */
 @keyframes scaleUpModal {
-    from { transform: translateY(15px) scale(0.96); opacity: 0; }
-    to { transform: translateY(0) scale(1); opacity: 1; }
+    from {
+        transform: translateY(15px) scale(0.96);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
 }
 
-/* ==========================================
-   RESPONSIVIDADE
-   ========================================== */
+
+/* ==========================================================
+   18. RESPONSIVIDADE
+   ========================================================== */
+
+/* Ajustes para telas de até 960 pixels de largura. */
 @media (max-width: 960px) {
+    /* Empilha as duas colunas da página. */
     .conteudo-principal {
         grid-template-columns: 1fr;
     }
 
+    /* Retira o posicionamento sticky da coluna direita. */
     .coluna-direita {
         position: static;
     }
 
+    /* Reduz os espaços internos do cabeçalho. */
     .header {
         padding: 14px 20px;
     }
 }
 
+/* Ajustes específicos para telas pequenas. */
 @media (max-width: 560px) {
+    /* Coloca a marca e a navegação em linhas separadas. */
     .header {
         flex-direction: column;
         gap: 8px;
     }
 
+    /* Reduz o título do anúncio. */
     .header-anuncio-card h1 {
         font-size: 1.55rem;
     }
 
+    /* Ajusta o tamanho do preço. */
     .preco-destaque {
         font-size: 2rem;
     }
 
+    /* Apresenta as especificações em uma única coluna. */
     .specs-grid {
         grid-template-columns: 1fr;
     }
 
+    /*
+     * Empilha os botões em ordem visual inversa.
+     * Isso não altera a ordem dos elementos no HTML.
+     */
     .modal-aviso-acoes {
         flex-direction: column-reverse;
     }
 
+    /* Reduz o preenchimento dos modais para aproveitar a tela. */
     .modal-proposta,
     .modal-aviso-conteudo {
         padding: 24px 20px;
     }
 }
 
-/* ==========================================
-   TIPO DE COMBUSTÍVEL (folha = líquido · raio = elétrico · híbrido = os dois)
-   ========================================== */
+
+/* ==========================================================
+   19. IDENTIFICAÇÃO DO TIPO DE COMBUSTÍVEL
+
+   Convenção visual utilizada no projeto:
+   - Folha: combustível líquido;
+   - Raio: elétrico;
+   - Os dois ícones: híbrido.
+   ========================================================== */
+
+/* Mantém os ícones de combustível alinhados na mesma linha. */
 .icones-comb {
     display: inline-flex;
     align-items: center;
     gap: 5px;
 }
-.icones-comb .ic-raio  { color: #ffd43b; }
-.icones-comb .ic-folha { color: #4ade80; }
 
-.chip-resumo .icones-comb i { font-size: 0.75rem; }
+/* Cor do símbolo de energia elétrica. */
+.icones-comb .ic-raio {
+    color: #ffd43b;
+}
 
-.spec-item .icones-comb { min-width: 24px; justify-content: center; }
-.spec-item .icones-comb i { width: auto; font-size: 1.2rem; }
+/* Cor do símbolo utilizado para combustível líquido. */
+.icones-comb .ic-folha {
+    color: #4ade80;
+}
 
+/* Tamanho dos ícones dentro dos marcadores de resumo. */
+.chip-resumo .icones-comb i {
+    font-size: 0.75rem;
+}
+
+/* Reserva espaço e centraliza os ícones nas especificações. */
+.spec-item .icones-comb {
+    min-width: 24px;
+    justify-content: center;
+}
+
+/*
+ * Retira a largura fixa aplicada aos ícones das especificações,
+ * permitindo apresentar os dois símbolos de um veículo híbrido.
+ */
+.spec-item .icones-comb i {
+    width: auto;
+    font-size: 1.2rem;
+}
+
+
+/* ==========================================================
+   20. BLOCO INFORMATIVO DO COMBUSTÍVEL
+   ========================================================== */
+
+/* Organiza os ícones e a explicação sobre a motorização. */
 .combustivel-info {
     display: flex;
     align-items: flex-start;
     gap: 14px;
+
     margin-top: 16px;
     padding: 14px 16px;
+
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid var(--border);
     border-left: 3px solid var(--border-strong);
     border-radius: 12px;
 }
-.combustivel-info--liquido  { border-left-color: var(--success); }
-.combustivel-info--eletrico { border-left-color: #ffd43b; }
-.combustivel-info--hibrido  { border-left-color: var(--accent); }
 
+/* Identificação lateral de veículos a combustível líquido. */
+.combustivel-info--liquido {
+    border-left-color: var(--success);
+}
+
+/* Identificação lateral de veículos elétricos. */
+.combustivel-info--eletrico {
+    border-left-color: #ffd43b;
+}
+
+/* Identificação lateral de veículos híbridos. */
+.combustivel-info--hibrido {
+    border-left-color: var(--accent);
+}
+
+/*
+ * Aparência do agrupamento de ícones.
+ * Quando combinado com .icones-comb, utiliza seu inline-flex
+ * e o alinhamento vertical definido naquela classe.
+ */
 .combustivel-info-icones {
     flex-shrink: 0;
+
     min-width: 40px;
     height: 40px;
     padding: 0 10px;
+
     justify-content: center;
     font-size: 1rem;
+
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid var(--border-strong);
     border-radius: 999px;
 }
 
+/* Alinha o título e a etiqueta, permitindo quebra de linha. */
 .combustivel-info-titulo {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
+
     margin-bottom: 4px;
     font-size: 0.95rem;
     color: #fff;
 }
+
+/* Etiqueta que identifica a categoria da motorização. */
 .combustivel-info-tag {
     padding: 2px 10px;
+
     background: rgba(255, 255, 255, 0.07);
     border: 1px solid var(--border-strong);
     border-radius: 999px;
+
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.4px;
     text-transform: uppercase;
+
     color: var(--text-soft);
 }
+
+/* Texto explicativo do tipo de combustível. */
 .combustivel-info p {
     margin: 0;
     color: var(--text-muted);
     font-size: 0.82rem;
     line-height: 1.55;
 }
+
+/* ==========================================================
+   FIM DA PARTE 2 DE 2 — ARQUIVO ENCERRADO
+   ========================================================== */
+

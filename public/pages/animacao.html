@@ -1,74 +1,313 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais. -->
     <meta charset="UTF-8">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <!-- Adapta a página à largura do dispositivo.
+         viewport-fit=cover permite aproveitar a área da tela,
+         considerando as áreas seguras configuradas no CSS. -->
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover"
+    >
+
+    <!-- Cor sugerida para a interface do navegador em dispositivos móveis. -->
     <meta name="theme-color" content="#000000">
+
     <title>MOTORFLEX — Apresentação</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../css/animacao.css">
-    <link rel="shortcut icon" href="/imagens/favicon.ico" type="image/x-icon">
-    <!-- Sem JavaScript: vai direto para o site -->
-    <noscript><meta http-equiv="refresh" content="0;url=../index.html"></noscript>
+
+    <!-- Antecipa as conexões usadas para carregar a fonte Inter. -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <!-- Pesos utilizados nos textos e na marca.
+         display=swap permite mostrar uma fonte alternativa durante a carga. -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Estilos da introdução: camadas, recorte do vídeo,
+         efeitos visuais, tipografia e responsividade. -->
+    <link
+        rel="stylesheet"
+        href="../css/animacao.css"
+    >
+
+    <!-- Ícone apresentado na aba do navegador.
+         O caminho começa na raiz pública do site. -->
+    <link
+        rel="icon"
+        href="/imagens/favicon.ico"
+        type="image/x-icon"
+    >
+
+    <!-- Se o JavaScript estiver desativado, pula a introdução
+         e direciona o visitante para a página inicial. -->
+    <noscript>
+        <meta
+            http-equiv="refresh"
+            content="0;url=../index.html"
+        >
+    </noscript>
 </head>
+
 <body>
-<main id="intro" class="intro" data-state="INITIAL" aria-label="Abertura MotorFlex">
+    <!-- Área principal da introdução.
 
-    <!-- CENA -->
-    <div class="stage" id="stage">
-        <div class="atmos"></div>
+         id="intro":
+         permite que o JavaScript encontre e controle a abertura.
 
-        <!-- Recorte do vídeo: corta as barras pretas embutidas e cobre a viewport (ver --bars no CSS).
-             As camadas .lit e .wet ficam DENTRO do recorte para acompanhar a cena do vídeo. -->
-        <div class="film" id="film">
-            <video class="film__video" id="video"
-                   autoplay muted playsinline webkit-playsinline preload="auto"
-                   disablepictureinpicture disableremoteplayback
-                   tabindex="-1" aria-hidden="true">
-                <source src="../video/carro-ilustrado.mp4" type="video/mp4">
-            </video>
-            <div class="lit"></div>
-            <div class="wet"></div>
+         data-state="INITIAL":
+         representa o estado inicial. As próximas alterações
+         dependem dos estados implementados no animacao.js. -->
+    <main
+        id="intro"
+        class="intro"
+        data-state="INITIAL"
+        aria-label="Abertura MotorFlex"
+    >
+
+        <!-- ==========================================================
+             1. CENA DE FUNDO
+             Camadas decorativas ficam fora da leitura assistiva.
+             ========================================================== -->
+
+        <div
+            class="stage"
+            id="stage"
+            aria-hidden="true"
+        >
+            <!-- Ambientação de fundo definida pelo CSS. -->
+            <div class="atmos"></div>
+
+            <!-- Área de enquadramento do vídeo.
+
+                 O recorte das barras pretas depende do CSS.
+                 .lit e .wet permanecem dentro deste elemento
+                 para acompanhar o mesmo enquadramento. -->
+            <div
+                class="film"
+                id="film"
+            >
+                <!-- Vídeo decorativo da introdução.
+
+                     autoplay:
+                     solicita reprodução automática.
+
+                     muted:
+                     aumenta a compatibilidade com as políticas
+                     de reprodução automática dos navegadores.
+                     Reprodução automática com som pode ser bloqueada.
+
+                     playsinline:
+                     solicita reprodução dentro da página no celular.
+
+                     preload="auto":
+                     permite que o navegador antecipe o carregamento;
+                     a quantidade carregada depende do navegador.
+
+                     tabindex="-1":
+                     retira o vídeo da navegação sequencial pelo teclado.
+
+                     Os atributos disablepictureinpicture e
+                     disableremoteplayback solicitam a desativação
+                     desses recursos quando houver suporte. -->
+                <video
+                    class="film__video"
+                    id="video"
+                    autoplay
+                    muted
+                    playsinline
+                    webkit-playsinline
+                    preload="auto"
+                    disablepictureinpicture
+                    disableremoteplayback
+                    tabindex="-1"
+                    aria-hidden="true"
+                >
+                    <!-- Caminho do arquivo de vídeo. -->
+                    <source
+                        src="../video/carro-ilustrado.mp4"
+                        type="video/mp4"
+                    >
+                </video>
+
+                <!-- Camada de iluminação sobre o vídeo. -->
+                <div class="lit"></div>
+
+                <!-- Camada para o efeito visual de superfície molhada. -->
+                <div class="wet"></div>
+            </div>
+
+            <!-- Imagem alternativa.
+
+                 O atributo src deve ser definido pelo JavaScript
+                 quando necessário. A escolha da imagem e o tratamento
+                 de falhas dependem do animacao.js. -->
+            <img
+                class="fallback"
+                id="fallback"
+                alt=""
+                aria-hidden="true"
+            >
+
+            <!-- Escurecimento da cena.
+                 O CSS e o JavaScript podem alterar sua intensidade
+                 para acompanhar os clarões. -->
+            <div class="dimmer">
+                <div class="dim"></div>
+            </div>
+
+            <!-- Névoa decorativa da cena. -->
+            <div class="mist"></div>
+
+            <!-- Camada de reforço luminoso durante os efeitos. -->
+            <div class="flash-lift"></div>
         </div>
 
-        <!-- Fallback: só recebe src via JS se o vídeo falhar (ou em prefers-reduced-motion) -->
-        <img class="fallback" id="fallback" alt="" aria-hidden="true">
 
-        <!-- Escurecimento que "abre" durante os clarões -->
-        <div class="dimmer"><div class="dim"></div></div>
-        <div class="mist"></div>
-        <div class="flash-lift"></div>
-    </div>
+        <!-- ==========================================================
+             2. EFEITOS SOBRE A CENA
+             Os desenhos dos canvases dependem do JavaScript.
+             ========================================================== -->
 
-    <!-- Chuva sutil + os dois raios (Canvas) -->
-    <canvas class="fx" id="fx"></canvas>
-    <div class="vignette"></div>
-    <div class="grain"></div>
+        <!-- Superfície usada para desenhar chuva e raios.
+             aria-hidden evita expor um canvas decorativo
+             como conteúdo relevante para leitores de tela. -->
+        <canvas
+            class="fx"
+            id="fx"
+            aria-hidden="true"
+        ></canvas>
 
-    <!-- TEXTOS -->
-    <p class="kicker">UMA NOVA FORMA DE ENCONTRAR SEU PRÓXIMO CARRO</p>
+        <!-- Escurecimento das bordas para concentrar o olhar no centro. -->
+        <div
+            class="vignette"
+            aria-hidden="true"
+        ></div>
 
-    <section class="brand" id="brand">
-        <div class="brand__line"></div>
-        <h1 class="brand__name">
-            <span class="brand__glint" aria-hidden="true"></span>
-            <span class="brand__mask" id="brandMask" data-text="MOTORFLEX">MOTOR<em>FLEX</em></span>
-        </h1>
-        <p class="brand__sub">SEJA BEM-VINDO</p>
-    </section>
+        <!-- Textura visual aplicada sobre a composição. -->
+        <div
+            class="grain"
+            aria-hidden="true"
+        ></div>
 
-    <!-- FUMAÇA (Canvas 2D em meia resolução) — fica POR CIMA da marca: é por ela que MOTORFLEX é revelado -->
-    <canvas class="smoke" id="smoke" aria-hidden="true"></canvas>
 
-    <div class="veil"></div>
+        <!-- ==========================================================
+             3. TEXTOS E MARCA
+             ========================================================== -->
 
-    <button id="btnPular" class="skip" type="button" aria-label="Pular introdução e ir para o site">
-        <span>PULAR INTRO</span><i aria-hidden="true">×</i>
-    </button>
-</main>
-<script src="../js/animacao.js"></script>
+        <!-- Texto de apresentação acima da marca. -->
+        <p class="kicker">
+            UMA NOVA FORMA DE ENCONTRAR SEU PRÓXIMO CARRO
+        </p>
+
+        <!-- Agrupa a marca e a mensagem de boas-vindas. -->
+        <section
+            class="brand"
+            id="brand"
+            aria-labelledby="titulo-motorflex"
+        >
+            <!-- Linha decorativa associada à entrada da marca. -->
+            <div
+                class="brand__line"
+                aria-hidden="true"
+            ></div>
+
+            <!-- Título principal da página.
+                 O rótulo mantém a leitura da marca em uma única palavra. -->
+            <h1
+                class="brand__name"
+                id="titulo-motorflex"
+                aria-label="MotorFlex"
+            >
+                <!-- Reflexo decorativo sobre a marca. -->
+                <span
+                    class="brand__glint"
+                    aria-hidden="true"
+                ></span>
+
+                <!-- Elemento utilizado para o efeito de revelação.
+
+                     id="brandMask":
+                     referência utilizada pelo JavaScript.
+
+                     data-text:
+                     disponibiliza o texto para efeitos implementados
+                     no CSS ou no JavaScript.
+
+                     O elemento em permite destacar FLEX separadamente. -->
+                <span
+                    class="brand__mask"
+                    id="brandMask"
+                    data-text="MOTORFLEX"
+                    aria-hidden="true"
+                >MOTOR<em>FLEX</em></span>
+            </h1>
+
+            <p class="brand__sub">
+                SEJA BEM-VINDO
+            </p>
+        </section>
+
+
+        <!-- ==========================================================
+             4. FUMAÇA E TRANSIÇÃO DE SAÍDA
+             ========================================================== -->
+
+        <!-- Canvas destinado à fumaça sobre a marca.
+
+             Sua posição visual depende do empilhamento no CSS.
+             A resolução interna, o desenho e a dissipação da fumaça
+             precisam ser definidos no animacao.js. -->
+        <canvas
+            class="smoke"
+            id="smoke"
+            aria-hidden="true"
+        ></canvas>
+
+        <!-- Camada de cobertura para as transições da introdução. -->
+        <div
+            class="veil"
+            aria-hidden="true"
+        ></div>
+
+
+        <!-- ==========================================================
+             5. CONTROLE DA INTRODUÇÃO
+             ========================================================== -->
+
+        <!-- Permite encerrar a apresentação antecipadamente.
+             O redirecionamento depende do evento configurado
+             para btnPular no JavaScript. -->
+        <button
+            id="btnPular"
+            class="skip"
+            type="button"
+            aria-label="Pular introdução e ir para o site"
+        >
+            <span>PULAR INTRO</span>
+
+            <!-- Símbolo decorativo: o botão já possui nome acessível. -->
+            <i aria-hidden="true">×</i>
+        </button>
+    </main>
+
+    <!-- Carregado depois do HTML para que os elementos acima
+         já existam quando o script for executado.
+
+         Responsável pela reprodução, pelos efeitos, pelos estados
+         da introdução e pela navegação para a página inicial. -->
+    <script src="../js/animacao.js"></script>
 </body>
 </html>

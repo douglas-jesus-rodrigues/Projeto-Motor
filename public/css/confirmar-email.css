@@ -1,140 +1,376 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+/* ==========================================================
+   MOTORFLEX — TELA DE CONFIRMAÇÃO
+   Arquivo completo — parte única
+   ========================================================== */
+
+
+/* ==========================================================
+   1. IDENTIDADE VISUAL
+   ========================================================== */
+
+:root {
+    /* Cores principais da plataforma. */
+    --primary: #e50914;
+    --primary-hover: #b80710;
+
+    /* Fundos e bordas. */
+    --background: #08090b;
+    --surface: #15171c;
+    --border: rgba(255, 255, 255, 0.1);
+
+    /* Textos com diferentes níveis de destaque. */
+    --text: #f5f7fa;
+    --text-secondary: #b9bec8;
+    --text-muted: #969daa;
+
+    /* Identificação visual de confirmação. */
+    --success: #38d78b;
+    --success-soft: rgba(56, 215, 139, 0.1);
+
+    /* Curva compartilhada pelas transições. */
+    --transition: 0.25s ease;
 }
 
-body{
 
-    min-height:100vh;
+/* ==========================================================
+   2. CONFIGURAÇÕES BÁSICAS
+   ========================================================== */
 
-    display:flex;
-    justify-content:center;
-    align-items:center;
+/* Remove espaços padrão e padroniza o cálculo das dimensões. */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    padding:20px;
+/* Adapta controles nativos compatíveis ao tema escuro. */
+html {
+    color-scheme: dark;
+}
 
+/* Centraliza o cartão e permite rolagem quando necessária. */
+body {
+    min-height: 100vh;
+
+    /* Acompanha a altura visível em navegadores móveis compatíveis. */
+    min-height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 32px 20px;
+
+    /* Combina um brilho vermelho discreto com o fundo escuro. */
     background:
-    linear-gradient(
-        135deg,
-        #050505,
-        #111111
-    );
+        radial-gradient(
+            ellipse at 50% 15%,
+            rgba(229, 9, 20, 0.1),
+            transparent 60%
+        ),
+        linear-gradient(
+            135deg,
+            #060709,
+            #111318
+        );
+
+    background-color: var(--background);
 
     font-family:
-    Arial,
-    Helvetica,
-    sans-serif;
+        Arial,
+        Helvetica,
+        sans-serif;
 
-    color:white;
+    color: var(--text);
+    line-height: 1.5;
+
+    /* Permite a quebra de textos longos sem estourar o cartão. */
+    overflow-wrap: anywhere;
 }
 
-.card{
 
-    width:100%;
-    max-width:520px;
+/* ==========================================================
+   3. CARTÃO PRINCIPAL
+   ========================================================== */
 
-    background:#181818;
+.card {
+    position: relative;
+    isolation: isolate;
 
-    border:
-    1px solid #2a2a2a;
+    width: 100%;
+    max-width: 520px;
 
-    border-radius:24px;
-
-    padding:45px;
-
-    text-align:center;
-
-    box-shadow:
-    0 0 40px
-    rgba(229,9,20,0.18);
-}
-
-.logo{
-
-    font-size:38px;
-
-    margin-bottom:10px;
-}
-
-.logo span{
-    color:#e50914;
-}
-
-.icone{
-
-    width:100px;
-    height:100px;
-
-    margin:
-    25px auto;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    border-radius:50%;
+    /* Ajusta o preenchimento entre telas pequenas e grandes. */
+    padding: clamp(28px, 6vw, 48px);
 
     background:
-    rgba(0,200,83,0.15);
+        linear-gradient(
+            155deg,
+            #1b1e24,
+            var(--surface) 65%
+        );
 
-    border:
-    2px solid #00c853;
+    border: 1px solid var(--border);
+    border-radius: 24px;
 
-    font-size:45px;
+    text-align: center;
+
+    box-shadow:
+        0 24px 65px rgba(0, 0, 0, 0.4),
+        0 0 45px rgba(229, 9, 20, 0.06);
 }
 
-h2{
+/* Linha decorativa que reforça a identidade visual no topo. */
+.card::before {
+    content: "";
 
-    font-size:28px;
+    position: absolute;
+    top: -1px;
+    left: 20%;
+    right: 20%;
 
-    margin-bottom:18px;
+    height: 2px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--primary),
+        transparent
+    );
+
+    pointer-events: none;
 }
 
-.texto{
 
-    color:#c2c2c2;
+/* ==========================================================
+   4. MARCA MOTORFLEX
+   ========================================================== */
 
-    line-height:30px;
+.logo {
+    margin-bottom: 10px;
 
-    margin-bottom:35px;
-
-    font-size:16px;
+    font-size: clamp(30px, 7vw, 38px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.2px;
 }
 
-.btn-login{
-
-    display:inline-block;
-
-    padding:
-    15px 28px;
-
-    background:#e50914;
-
-    color:white;
-
-    text-decoration:none;
-
-    border-radius:14px;
-
-    font-weight:bold;
-
-    transition:.3s;
+/* Destaca o trecho da marca envolvido por span. */
+.logo span {
+    color: var(--primary);
 }
 
-.btn-login:hover{
 
-    background:#b80710;
+/* ==========================================================
+   5. ÍCONE DE CONFIRMAÇÃO
+   ========================================================== */
 
-    transform:
-    translateY(-2px);
+.icone {
+    width: 88px;
+    height: 88px;
+    margin: 32px auto 26px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid rgba(56, 215, 139, 0.45);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(56, 215, 139, 0.16),
+            var(--success-soft)
+        );
+
+    color: var(--success);
+    font-size: 38px;
+    line-height: 1;
+
+    /* Halo discreto ao redor do círculo. */
+    box-shadow:
+        0 0 0 8px rgba(56, 215, 139, 0.025),
+        0 8px 28px rgba(0, 0, 0, 0.15);
 }
 
-.rodape{
 
-    margin-top:35px;
+/* ==========================================================
+   6. TÍTULO E MENSAGEM
+   ========================================================== */
 
-    color:#666;
+h2 {
+    margin-bottom: 14px;
 
-    font-size:13px;
+    font-size: clamp(23px, 5.5vw, 28px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+
+    /* Equilibra as linhas do título em navegadores compatíveis. */
+    text-wrap: balance;
+}
+
+.texto {
+    max-width: 390px;
+    margin: 0 auto 30px;
+
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.75;
+}
+
+/* Permite destacar informações importantes dentro da mensagem. */
+.texto strong {
+    color: var(--text);
+    font-weight: 700;
+}
+
+
+/* ==========================================================
+   7. BOTÃO DE ACESSO AO LOGIN
+   ========================================================== */
+
+.btn-login {
+    min-height: 50px;
+    padding: 14px 28px;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    border: 1px solid var(--primary);
+    border-radius: 12px;
+
+    background: var(--primary);
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+    touch-action: manipulation;
+
+    transition:
+        background-color var(--transition),
+        border-color var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+/*
+ * Aplica o efeito de hover em dispositivos com ponteiro preciso.
+ * Evita depender desse efeito para a interação em celulares.
+ */
+@media (hover: hover) and (pointer: fine) {
+    .btn-login:hover {
+        background: var(--primary-hover);
+        border-color: var(--primary-hover);
+
+        transform: translateY(-2px);
+
+        box-shadow:
+            0 10px 24px
+            rgba(229, 9, 20, 0.2);
+    }
+}
+
+/* Mantém o foco claramente visível na navegação por teclado. */
+.btn-login:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
+}
+
+/* Oferece retorno visual durante o clique ou toque. */
+.btn-login:active {
+    transform: translateY(0) scale(0.98);
+    box-shadow: none;
+}
+
+
+/* ==========================================================
+   8. RODAPÉ DO CARTÃO
+   ========================================================== */
+
+.rodape {
+    margin-top: 30px;
+    padding-top: 22px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Estiliza possíveis links do rodapé sem retirar o sublinhado. */
+.rodape a {
+    color: var(--text-secondary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.rodape a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================================
+   9. ADAPTAÇÃO PARA CELULARES
+   ========================================================== */
+
+@media (max-width: 480px) {
+    body {
+        padding: 24px 16px;
+    }
+
+    .card {
+        border-radius: 20px;
+    }
+
+    .icone {
+        width: 76px;
+        height: 76px;
+        margin-top: 28px;
+        margin-bottom: 24px;
+        font-size: 34px;
+    }
+
+    /* Aumenta a área disponível para tocar no botão. */
+    .btn-login {
+        width: 100%;
+    }
+}
+
+/*
+ * Em telas baixas, aproxima o cartão do topo.
+ * A página continua podendo rolar até o conteúdo final.
+ */
+@media (max-height: 600px) {
+    body {
+        align-items: flex-start;
+    }
+}
+
+
+/* ==========================================================
+   10. ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-login {
+        transition: none;
+    }
+
+    .btn-login:hover,
+    .btn-login:active {
+        transform: none;
+    }
 }

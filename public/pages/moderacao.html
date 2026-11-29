@@ -1,14 +1,18 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-tema="escuro">
 
+<!-- O atributo data-tema permite que o CSS aplique o tema selecionado. -->
+<html lang="pt-BR" data-tema="escuro">
 <head>
+    <!-- Permite exibir acentos e caracteres especiais. -->
     <meta charset="UTF-8">
 
+    <!-- Adapta a página à largura do dispositivo. -->
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0"
     >
 
+    <!-- Cor sugerida para a interface do navegador no celular. -->
     <meta
         name="theme-color"
         content="#08080b"
@@ -19,9 +23,21 @@
         content="Central administrativa de moderação do MotorFlex."
     >
 
-    <title>
-        Moderação | MotorFlex Admin
-    </title>
+    <title>Moderação | MotorFlex Admin</title>
+
+
+    <!-- ==========================================================
+         1. RESTAURAÇÃO DO TEMA
+
+         Executa antes do carregamento do CSS para reduzir
+         a troca visual de tema durante a abertura da página.
+
+         O try/catch permite continuar mesmo quando o navegador
+         bloquear o acesso ao armazenamento local.
+
+         Esta preferência visual não representa autenticação
+         nem autorização administrativa.
+         ========================================================== -->
 
     <script>
         try {
@@ -34,11 +50,13 @@
         }
     </script>
 
+    <!-- Ícone da aba do navegador. -->
     <link
         rel="icon"
         href="/imagens/favicon.ico"
     >
 
+    <!-- Antecipa as conexões utilizadas pela fonte Inter. -->
     <link
         rel="preconnect"
         href="https://fonts.googleapis.com"
@@ -55,11 +73,13 @@
         rel="stylesheet"
     >
 
+    <!-- Biblioteca de ícones. -->
     <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     >
 
+    <!-- Estilos específicos da central de moderação. -->
     <link
         rel="stylesheet"
         href="/css/moderacao.css"
@@ -67,12 +87,24 @@
 </head>
 
 <body>
+    <!-- ==========================================================
+         2. ATALHO DE ACESSIBILIDADE
+
+         Permite acessar diretamente o conteúdo pelo teclado.
+         O CSS deve torná-lo visível quando receber foco.
+         ========================================================== -->
+
     <a
         class="skip-link"
         href="#conteudo"
     >
         Pular para o conteúdo
     </a>
+
+
+    <!-- ==========================================================
+         3. CABEÇALHO ADMINISTRATIVO
+         ========================================================== -->
 
     <header
         class="topbar"
@@ -87,6 +119,9 @@
             <em>Admin</em>
         </a>
 
+        <!-- A exibição dos links não concede permissões.
+             As rotas administrativas precisam validar o usuário
+             autenticado e suas autorizações no servidor. -->
         <nav
             class="nav"
             aria-label="Navegação administrativa"
@@ -115,6 +150,7 @@
                 <span>Usuários</span>
             </a>
 
+            <!-- aria-current identifica a página aberta. -->
             <a
                 href="/pages/moderacao.html"
                 class="nav-link ativo"
@@ -141,7 +177,15 @@
             </a>
         </nav>
 
+
+        <!-- ======================================================
+             4. TEMA E MENU DA CONTA
+             ====================================================== -->
+
         <div class="topbar-acoes">
+
+            <!-- O moderacao.js deve alternar data-tema e persistir
+                 a preferência na chave mf_admin_tema. -->
             <button
                 type="button"
                 class="icone-btn"
@@ -149,6 +193,7 @@
                 aria-label="Alternar tema"
                 title="Alternar tema"
             >
+                <!-- A visibilidade dos ícones depende do CSS. -->
                 <i
                     class="fa-solid fa-moon tema-lua"
                     aria-hidden="true"
@@ -161,6 +206,9 @@
             </button>
 
             <div class="usuario-menu">
+
+                <!-- O JavaScript deve atualizar aria-expanded
+                     conforme o menu for aberto ou fechado. -->
                 <button
                     class="usuario-btn"
                     id="btnConfig"
@@ -169,6 +217,7 @@
                     aria-haspopup="true"
                     aria-controls="menuConfig"
                 >
+                    <!-- Inicial ou avatar preenchido pelo JS. -->
                     <span
                         class="av-mini"
                         id="avatarMini"
@@ -186,6 +235,11 @@
                     ></i>
                 </button>
 
+                <!-- Mantido o padrão de menu do arquivo original.
+
+                     O JavaScript deve controlar a visibilidade,
+                     o foco e a navegação pelo teclado compatível
+                     com os papéis menu e menuitem. -->
                 <div
                     class="dropdown-menu"
                     id="menuConfig"
@@ -223,6 +277,7 @@
                         Ver o site
                     </a>
 
+                    <!-- Abre a confirmação de encerramento de sessão. -->
                     <button
                         type="button"
                         id="gatilhoSair"
@@ -241,11 +296,21 @@
         </div>
     </header>
 
+
+    <!-- ==========================================================
+         5. CONTEÚDO PRINCIPAL
+
+         tabindex="-1" permite direcionar o foco a este elemento,
+         sem incluí-lo na sequência normal da tecla Tab.
+         ========================================================== -->
+
     <main
         class="container"
         id="conteudo"
         tabindex="-1"
     >
+
+        <!-- Apresentação da central de moderação. -->
         <section
             class="hero"
             aria-labelledby="tituloPagina"
@@ -272,6 +337,9 @@
             </div>
 
             <div class="hero-acoes">
+
+                <!-- O JavaScript atualiza o horário após
+                     concluir uma consulta com sucesso. -->
                 <span
                     class="atualizado"
                     id="atualizadoEm"
@@ -279,6 +347,8 @@
                     Aguardando atualização
                 </span>
 
+                <!-- Solicita uma nova consulta à fila.
+                     O JS deve tratar carregamento e eventuais falhas. -->
                 <button
                     type="button"
                     class="btn-atualizar"
@@ -294,13 +364,28 @@
             </div>
         </section>
 
+
+        <!-- ======================================================
+             6. INDICADORES DA MODERAÇÃO
+
+             Os valores iniciais utilizam “—” para não apresentar
+             zero como se já fosse um resultado confirmado.
+
+             A definição de cada indicador deve corresponder
+             às consultas implementadas na API.
+             ====================================================== -->
+
         <section
             class="metricas"
             aria-label="Resumo da moderação"
         >
+            <!-- Denúncias que aguardam decisão. -->
             <article class="metrica metrica-pendente">
                 <span>
-                    <i class="fa-solid fa-hourglass-half"></i>
+                    <i
+                        class="fa-solid fa-hourglass-half"
+                        aria-hidden="true"
+                    ></i>
                 </span>
 
                 <div>
@@ -312,9 +397,13 @@
                 </div>
             </article>
 
+            <!-- Resoluções do dia conforme o critério de data da API. -->
             <article class="metrica metrica-hoje">
                 <span>
-                    <i class="fa-solid fa-calendar-check"></i>
+                    <i
+                        class="fa-solid fa-calendar-check"
+                        aria-hidden="true"
+                    ></i>
                 </span>
 
                 <div>
@@ -326,9 +415,13 @@
                 </div>
             </article>
 
+            <!-- Anúncios mantidos após a análise. -->
             <article class="metrica metrica-mantidos">
                 <span>
-                    <i class="fa-solid fa-shield-circle-check"></i>
+                    <i
+                        class="fa-solid fa-shield-circle-check"
+                        aria-hidden="true"
+                    ></i>
                 </span>
 
                 <div>
@@ -340,9 +433,14 @@
                 </div>
             </article>
 
+            <!-- Mantido o ID original, mesmo com o rótulo
+                 apresentado ao usuário como “restringidos”. -->
             <article class="metrica metrica-removidos">
                 <span>
-                    <i class="fa-solid fa-ban"></i>
+                    <i
+                        class="fa-solid fa-ban"
+                        aria-hidden="true"
+                    ></i>
                 </span>
 
                 <div>
@@ -354,6 +452,17 @@
                 </div>
             </article>
         </section>
+
+        <!-- FIM DA PARTE 1 DE 2.
+
+             A parte 2 continua aqui com a fila de denúncias,
+             filtros, paginação, modais e JavaScript.
+
+             Não feche main, body ou html neste ponto. -->
+        
+                <!-- ======================================================
+             7. FILA DE DENÚNCIAS
+             ====================================================== -->
 
         <section
             class="painel-fila"
@@ -370,6 +479,8 @@
                     </h2>
                 </div>
 
+                <!-- Atualizado pelo JavaScript com a quantidade
+                     de resultados da consulta atual. -->
                 <span
                     class="resultado-contagem"
                     id="resultadoContagem"
@@ -378,6 +489,14 @@
                     Carregando…
                 </span>
             </div>
+
+
+            <!-- ==================================================
+                 8. PESQUISA E FILTROS
+
+                 O JavaScript deve interceptar o envio do formulário
+                 e aplicar os parâmetros utilizados pela API.
+                 ================================================== -->
 
             <form
                 class="filtros"
@@ -393,15 +512,20 @@
                         aria-hidden="true"
                     ></i>
 
+                    <!-- aria-label fornece um nome acessível
+                         independente do placeholder e do ícone. -->
                     <input
                         id="campoBusca"
                         name="busca"
                         type="search"
                         autocomplete="off"
                         placeholder="Buscar por veículo ou código"
+                        aria-label="Buscar denúncia por veículo ou código"
                     >
                 </label>
 
+                <!-- Os valores das opções devem corresponder
+                     aos motivos reconhecidos pela API. -->
                 <label
                     class="campo-select"
                     for="filtroMotivo"
@@ -438,6 +562,8 @@
                     </select>
                 </label>
 
+                <!-- Mantidos os identificadores de ordenação
+                     utilizados pelo JavaScript existente. -->
                 <label
                     class="campo-select"
                     for="filtroOrdem"
@@ -458,6 +584,8 @@
                     </select>
                 </label>
 
+                <!-- type="button" exige que o JavaScript
+                     restaure os filtros e atualize a listagem. -->
                 <button
                     type="button"
                     class="btn-limpar"
@@ -466,6 +594,15 @@
                     Limpar
                 </button>
             </form>
+
+
+            <!-- ==================================================
+                 9. FALHA NO CARREGAMENTO
+
+                 Inicialmente oculto pelo atributo hidden.
+                 O JavaScript define a mensagem e apresenta o aviso
+                 quando uma consulta não puder ser concluída.
+                 ================================================== -->
 
             <div
                 class="aviso-erro"
@@ -490,16 +627,50 @@
                 </button>
             </div>
 
+
+            <!-- ==================================================
+                 10. LISTAGEM DAS DENÚNCIAS
+
+                 O JavaScript substitui os placeholders pelos cards,
+                 por um estado vazio ou por uma indicação de falha.
+
+                 aria-busy deve passar para false ao terminar
+                 a tentativa de carregamento.
+
+                 Dados recebidos da API devem ser renderizados
+                 sem permitir a execução de HTML arbitrário.
+                 ================================================== -->
+
             <section
                 class="cards"
                 id="listaDenuncias"
                 aria-live="polite"
                 aria-busy="true"
             >
-                <div class="skeleton-card"></div>
-                <div class="skeleton-card"></div>
-                <div class="skeleton-card"></div>
+                <!-- Placeholders exclusivamente visuais. -->
+                <div
+                    class="skeleton-card"
+                    aria-hidden="true"
+                ></div>
+
+                <div
+                    class="skeleton-card"
+                    aria-hidden="true"
+                ></div>
+
+                <div
+                    class="skeleton-card"
+                    aria-hidden="true"
+                ></div>
             </section>
+
+
+            <!-- ==================================================
+                 11. PAGINAÇÃO
+
+                 O JavaScript atualiza a página atual e desativa
+                 os controles que não tiverem um destino válido.
+                 ================================================== -->
 
             <nav
                 class="paginacao"
@@ -543,6 +714,21 @@
         </section>
     </main>
 
+
+    <!-- ==========================================================
+         12. MODAL DE DECISÃO ADMINISTRATIVA
+
+         O JavaScript deve controlar:
+         - abertura e fechamento;
+         - foco inicial e navegação dentro da janela;
+         - fechamento com Escape;
+         - retorno do foco ao controle de origem;
+         - preenchimento do resumo e validação da justificativa.
+
+         A API deve conferir a autorização administrativa
+         e validar os dados antes de executar a decisão.
+         ========================================================== -->
+
     <div
         class="modal-overlay"
         id="modalAcaoModeracao"
@@ -561,14 +747,21 @@
                 id="btnFecharModal"
                 aria-label="Fechar modal"
             >
-                <i class="fa-solid fa-xmark"></i>
+                <i
+                    class="fa-solid fa-xmark"
+                    aria-hidden="true"
+                ></i>
             </button>
 
+            <!-- O JavaScript pode alterar o ícone conforme a ação. -->
             <div
                 class="modal-icone"
                 id="iconeModalAcao"
             >
-                <i class="fa-solid fa-shield-halved"></i>
+                <i
+                    class="fa-solid fa-shield-halved"
+                    aria-hidden="true"
+                ></i>
             </div>
 
             <p class="modal-eyebrow">
@@ -583,10 +776,22 @@
                 Revise a ação antes de continuar.
             </p>
 
+            <!-- Lista de definições preenchida pelo JavaScript.
+                 Os itens gerados devem utilizar dt e dd para
+                 apresentar cada informação e seu respectivo valor. -->
             <dl
                 class="resumo-decisao"
                 id="resumoDecisao"
             ></dl>
+
+
+            <!-- ==================================================
+                 JUSTIFICATIVA DA DECISÃO
+
+                 maxlength limita a digitação no navegador.
+                 A obrigatoriedade e o tamanho também precisam
+                 ser validados pelo JavaScript e pelo servidor.
+                 ================================================== -->
 
             <label
                 class="campo-justificativa"
@@ -603,6 +808,9 @@
                     placeholder="Descreva de forma objetiva o critério utilizado."
                 ></textarea>
 
+                <!-- Atualizado durante a digitação.
+                     Evita-se aria-live no contador para não anunciar
+                     uma atualização a cada caractere. -->
                 <small>
                     <span id="contadorJustificativa">
                         0
@@ -610,6 +818,7 @@
                 </small>
             </label>
 
+            <!-- Recebe erros de validação ou falhas da operação. -->
             <p
                 class="erro-modal"
                 id="erroModal"
@@ -626,6 +835,12 @@
                     Cancelar
                 </button>
 
+                <!-- Começa desativado.
+                     O JavaScript deve liberar o controle somente
+                     quando os critérios de preenchimento forem válidos.
+
+                     Durante a requisição, deve impedir confirmações
+                     repetidas e aguardar a resposta real da API. -->
                 <button
                     type="button"
                     class="btn-modal btn-confirmar"
@@ -637,6 +852,15 @@
             </div>
         </section>
     </div>
+
+
+    <!-- ==========================================================
+         13. MODAL DE ENCERRAMENTO DA SESSÃO
+
+         Sair deve executar o procedimento de logout do projeto.
+         Quando houver sessão no servidor, ela também precisa
+         ser encerrada; ocultar a interface não encerra a sessão.
+         ========================================================== -->
 
     <div
         class="modal-overlay"
@@ -650,7 +874,10 @@
             aria-labelledby="tituloSair"
         >
             <div class="modal-icone perigo">
-                <i class="fa-solid fa-right-from-bracket"></i>
+                <i
+                    class="fa-solid fa-right-from-bracket"
+                    aria-hidden="true"
+                ></i>
             </div>
 
             <h3 id="tituloSair">
@@ -682,6 +909,14 @@
         </section>
     </div>
 
+
+    <!-- ==========================================================
+         14. NOTIFICAÇÕES TEMPORÁRIAS
+
+         Recebe os avisos gerados pelo JavaScript.
+         As atualizações são anunciadas sem deslocar o foco.
+         ========================================================== -->
+
     <div
         class="toast-area"
         id="toastArea"
@@ -689,7 +924,17 @@
         aria-atomic="true"
     ></div>
 
+
+    <!-- ==========================================================
+         15. JAVASCRIPT DA PÁGINA
+
+         Carregado após o HTML para encontrar os elementos existentes.
+
+         Responsável pelos comportamentos implementados no projeto:
+         tema, menu da conta, carregamento da fila, filtros,
+         paginação, decisões administrativas, modais e logout.
+         ========================================================== -->
+
     <script src="/js/moderacao.js"></script>
 </body>
-
 </html>

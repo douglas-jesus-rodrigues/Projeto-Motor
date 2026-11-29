@@ -1,207 +1,953 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!-- Permite exibir acentos e caracteres especiais. -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Adapta a página à largura de computadores e celulares. -->
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
     <meta name="theme-color" content="#08080a">
+
     <title>Painel do Cliente | MotorFlex</title>
 
-    <link rel="icon" href="/imagens/favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
-    <link rel="stylesheet" href="/css/painel-cliente.css">
-</head>
-<body>
+    <!-- Ícone da aba do navegador. -->
+    <link
+        rel="icon"
+        href="/imagens/favicon.ico"
+    >
 
-    <!-- Ícones (sprite) -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-        <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></symbol>
-        <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14M3 13l2-6h14l2 6v4H3z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></symbol>
-        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
-        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
-        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
-        <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
-        <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
-        <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
-        <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></symbol>
-        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
-        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-        <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+    <!-- Antecipa as conexões utilizadas pela fonte Inter. -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Biblioteca de ícones utilizada em menus e atalhos. -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    >
+
+    <!-- Estilos da ferramenta de recorte da foto.
+         A biblioteca JavaScript correspondente carrega ao final. -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css"
+    >
+
+    <!-- Estilos específicos do painel do cliente. -->
+    <link
+        rel="stylesheet"
+        href="/css/painel-cliente.css"
+    >
+</head>
+
+<body>
+    <!-- ==========================================================
+         1. BIBLIOTECA LOCAL DE ÍCONES SVG
+
+         Cada symbol define um desenho reutilizado por <use>.
+         Os identificadores também podem ser usados pelo JavaScript
+         ao criar os componentes dinâmicos.
+
+         As dimensões zeradas evitam ocupar espaço na página.
+         ========================================================== -->
+
+    <svg
+        width="0"
+        height="0"
+        style="position:absolute"
+        aria-hidden="true"
+        focusable="false"
+    >
+        <symbol id="i-home" viewBox="0 0 24 24">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <path d="M9 22V12h6v10"></path>
+        </symbol>
+
+        <symbol id="i-car" viewBox="0 0 24 24">
+            <path d="M5 17h14M3 13l2-6h14l2 6v4H3z"></path>
+            <circle cx="7.5" cy="17" r="1.5"></circle>
+            <circle cx="16.5" cy="17" r="1.5"></circle>
+        </symbol>
+
+        <symbol id="i-plus" viewBox="0 0 24 24">
+            <path d="M12 5v14M5 12h14"></path>
+        </symbol>
+
+        <symbol id="i-heart" viewBox="0 0 24 24">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path>
+        </symbol>
+
+        <symbol id="i-chat" viewBox="0 0 24 24">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </symbol>
+
+        <symbol id="i-eye" viewBox="0 0 24 24">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+        </symbol>
+
+        <symbol id="i-user" viewBox="0 0 24 24">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+        </symbol>
+
+        <symbol id="i-logout" viewBox="0 0 24 24">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path>
+        </symbol>
+
+        <symbol id="i-camera" viewBox="0 0 24 24">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+            <circle cx="12" cy="13" r="4"></circle>
+        </symbol>
+
+        <symbol id="i-trash" viewBox="0 0 24 24">
+            <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path>
+        </symbol>
+
+        <symbol id="i-chevron" viewBox="0 0 24 24">
+            <path d="m6 9 6 6 6-6"></path>
+        </symbol>
+
+        <symbol id="i-arrow" viewBox="0 0 24 24">
+            <path d="M5 12h14M12 5l7 7-7 7"></path>
+        </symbol>
+
+        <symbol id="i-check" viewBox="0 0 24 24">
+            <path d="M20 6 9 17l-5-5"></path>
+        </symbol>
+
+        <symbol id="i-alert" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 8v4M12 16h.01"></path>
+        </symbol>
     </svg>
 
+
+    <!-- ==========================================================
+         2. CABEÇALHO E NAVEGAÇÃO
+         ========================================================== -->
+
     <header class="topbar">
-        <a class="brand" href="/pages/index.html" aria-label="MotorFlex - Início">Motor<span>Flex</span></a>
+        <a
+            class="brand"
+            href="/pages/index.html"
+            aria-label="MotorFlex - Início"
+        >
+            Motor<span>Flex</span>
+        </a>
 
-        <nav class="nav" aria-label="Principal">
-            <a href="/pages/index.html" class="nav-link"><svg class="i"><use href="#i-home"/></svg><span>Inicio</span></a>
-            <a href="/pages/catalogo.html" class="nav-link"><svg class="i"><use href="#i-car"/></svg><span>Catálogo</span></a>
-        </nav>
+        <nav
+            class="nav"
+            aria-label="Principal"
+        >
+            <a
+                href="/pages/index.html"
+                class="nav-link"
+            >
+                <svg class="i" aria-hidden="true">
+                    <use href="#i-home"></use>
+                </svg>
 
-        <div class="topbar-acoes">
-            <a href="/pages/catalogo.html?tab=cadastrar" class="btn-cta"><svg class="i"><use href="#i-plus"/></svg><span>Anunciar carro</span></a>
-
-            <a href="/pages/mensagens.html" class="icone-btn" aria-label="Mensagens" title="Mensagens">
-                <svg class="i"><use href="#i-chat"/></svg>
-                <span class="ponto" id="pontoMsg" hidden>0</span>
+                <span>Início</span>
             </a>
 
+            <a
+                href="/pages/catalogo.html"
+                class="nav-link"
+            >
+                <svg class="i" aria-hidden="true">
+                    <use href="#i-car"></use>
+                </svg>
+
+                <span>Catálogo</span>
+            </a>
+        </nav>
+
+
+        <!-- ======================================================
+             3. AÇÕES DO CABEÇALHO
+             ====================================================== -->
+
+        <div class="topbar-acoes">
+            <!-- O catálogo deve interpretar tab=cadastrar
+                 e apresentar o formulário de anúncio. -->
+            <a
+                href="/pages/catalogo.html?tab=cadastrar"
+                class="btn-cta"
+            >
+                <svg class="i" aria-hidden="true">
+                    <use href="#i-plus"></use>
+                </svg>
+
+                <span>Anunciar carro</span>
+            </a>
+
+            <a
+                href="/pages/mensagens.html"
+                class="icone-btn"
+                aria-label="Mensagens"
+                title="Mensagens"
+            >
+                <svg class="i" aria-hidden="true">
+                    <use href="#i-chat"></use>
+                </svg>
+
+                <!-- O JavaScript atualiza a quantidade e remove
+                     hidden quando houver mensagens novas. -->
+                <span
+                    class="ponto"
+                    id="pontoMsg"
+                    hidden
+                >
+                    0
+                </span>
+            </a>
+
+
+            <!-- ==============================================
+                 MENU DA CONTA
+                 ============================================== -->
+
             <div class="usuario-menu nav-item-dropdown">
-                <button class="usuario-btn btn-config" id="btnConfig" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menuConfig">
-                    <img id="miniAvatar" alt="" width="32" height="32">
-                    <span id="miniNome">Cliente</span>
-                    <svg class="i seta"><use href="#i-chevron"/></svg>
+                <!-- aria-expanded deve acompanhar o estado do menu. -->
+                <button
+                    class="usuario-btn btn-config"
+                    id="btnConfig"
+                    type="button"
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                    aria-controls="menuConfig"
+                >
+                    <!-- O endereço da imagem é preenchido pelo JS.
+                         alt vazio evita repetir o nome ao lado. -->
+                    <img
+                        id="miniAvatar"
+                        alt=""
+                        width="32"
+                        height="32"
+                    >
+
+                    <span id="miniNome">
+                        Cliente
+                    </span>
+
+                    <svg
+                        class="i seta"
+                        aria-hidden="true"
+                    >
+                        <use href="#i-chevron"></use>
+                    </svg>
                 </button>
-                <div class="dropdown-menu" id="menuConfig" role="menu">
-                    <a href="/pages/perfil.html" role="menuitem"><i class="fa-solid fa-id-card"></i> Meus dados</a>
-                    <a href="/pages/meus-anuncios.html" role="menuitem"><i class="fa-solid fa-car"></i> Meus anúncios</a>
-                    <a href="/pages/favoritos.html" role="menuitem"><i class="fa-solid fa-heart"></i> Favoritos</a>
-                    <a href="#" id="gatilhoSair" class="sair-item" role="menuitem"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+
+                <!-- A navegação por teclado e o gerenciamento
+                     do foco devem acompanhar o padrão de menu. -->
+                <div
+                    class="dropdown-menu"
+                    id="menuConfig"
+                    role="menu"
+                >
+                    <a
+                        href="/pages/perfil.html"
+                        role="menuitem"
+                    >
+                        <i
+                            class="fa-solid fa-id-card"
+                            aria-hidden="true"
+                        ></i>
+
+                        Meus dados
+                    </a>
+
+                    <a
+                        href="/pages/meus-anuncios.html"
+                        role="menuitem"
+                    >
+                        <i
+                            class="fa-solid fa-car"
+                            aria-hidden="true"
+                        ></i>
+
+                        Meus anúncios
+                    </a>
+
+                    <a
+                        href="/pages/favoritos.html"
+                        role="menuitem"
+                    >
+                        <i
+                            class="fa-solid fa-heart"
+                            aria-hidden="true"
+                        ></i>
+
+                        Favoritos
+                    </a>
+
+                    <!-- O JavaScript deve impedir a navegação
+                         para "#" e abrir a confirmação de saída. -->
+                    <a
+                        href="#"
+                        id="gatilhoSair"
+                        class="sair-item"
+                        role="menuitem"
+                    >
+                        <i
+                            class="fa-solid fa-right-from-bracket"
+                            aria-hidden="true"
+                        ></i>
+
+                        Sair
+                    </a>
                 </div>
             </div>
         </div>
     </header>
 
+
+    <!-- ==========================================================
+         4. CONTEÚDO PRINCIPAL
+         ========================================================== -->
+
     <main class="container">
 
-        <!-- PERFIL -->
-        <section class="hero" aria-label="Seu perfil">
+        <!-- ======================================================
+             5. APRESENTAÇÃO DO PERFIL
+             ====================================================== -->
+
+        <section
+            class="hero"
+            aria-label="Seu perfil"
+        >
             <div class="perfil-avatar-wrapper">
                 <div class="perfil-avatar">
-                    <img id="imgPerfil" src="https://ui-avatars.com/api/?name=Cliente&background=181824&color=ff1e27&size=150" alt="Foto de perfil">
+
+                    <!-- Avatar inicial preservado do original.
+                         O JavaScript deve substituir o endereço
+                         quando o usuário possuir uma foto própria. -->
+                    <img
+                        id="imgPerfil"
+                        src="https://ui-avatars.com/api/?name=Cliente&background=181824&color=ff1e27&size=150"
+                        alt="Foto de perfil"
+                    >
                 </div>
 
-                <label for="inputFotoPerfil" class="btn-foto btn-trocar-foto" title="Alterar foto">
-                    <svg class="i"><use href="#i-camera"/></svg>
+                <!-- Mantido o label como acionador do seletor.
+                     A acessibilidade por teclado depende de um
+                     controle focável ou tratamento adicional no JS. -->
+                <label
+                    for="inputFotoPerfil"
+                    class="btn-foto btn-trocar-foto"
+                    title="Alterar foto"
+                    aria-label="Alterar foto de perfil"
+                >
+                    <svg class="i" aria-hidden="true">
+                        <use href="#i-camera"></use>
+                    </svg>
                 </label>
-                <input type="file" id="inputFotoPerfil" accept="image/jpeg,image/png,image/webp" hidden>
 
-                <button type="button" id="btnRemoverFoto" class="btn-foto btn-remover-foto" title="Remover foto" aria-label="Remover foto">
-                    <svg class="i"><use href="#i-trash"/></svg>
+                <!-- accept orienta a seleção, mas não garante
+                     que o arquivo seja uma imagem válida.
+                     A API também deve validar formato e tamanho. -->
+                <input
+                    type="file"
+                    id="inputFotoPerfil"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden
+                >
+
+                <!-- Abre o modal de confirmação da remoção. -->
+                <button
+                    type="button"
+                    id="btnRemoverFoto"
+                    class="btn-foto btn-remover-foto"
+                    title="Remover foto"
+                    aria-label="Remover foto"
+                >
+                    <svg class="i" aria-hidden="true">
+                        <use href="#i-trash"></use>
+                    </svg>
                 </button>
             </div>
 
+
+            <!-- Dados atualizados após identificar a conta.
+                 A API deve retornar somente as informações
+                 autorizadas para o usuário autenticado. -->
             <div class="hero-texto">
-                <p class="saudacao" id="saudacao">Bem-vindo de volta</p>
-                <h1 id="nomeUsuario">Cliente</h1>
-                <p class="hero-sub">Acompanhe seus anúncios, favoritos e conversas em um só lugar.</p>
+                <p
+                    class="saudacao"
+                    id="saudacao"
+                >
+                    Bem-vindo de volta
+                </p>
+
+                <h1 id="nomeUsuario">
+                    Cliente
+                </h1>
+
+                <p class="hero-sub">
+                    Acompanhe seus anúncios, favoritos
+                    e conversas em um só lugar.
+                </p>
+
                 <div class="hero-tags">
-                    <span class="tag tag-conta">Conta Individual</span>
-                    <span class="tag tag-desde" id="tagDesde" hidden></span>
+                    <span class="tag tag-conta">
+                        Conta Individual
+                    </span>
+
+                    <!-- Pode exibir a data de cadastro ou o tempo
+                         de conta, conforme a implementação do JS. -->
+                    <span
+                        class="tag tag-desde"
+                        id="tagDesde"
+                        hidden
+                    ></span>
                 </div>
             </div>
 
+
+            <!-- Ações principais disponíveis no painel. -->
             <div class="hero-acoes">
-                <a href="/pages/catalogo.html?tab=cadastrar" class="btn-primario"><svg class="i"><use href="#i-plus"/></svg> Anunciar carro</a>
-                <a href="/pages/catalogo.html" class="btn-secundario">Explorar catálogo</a>
+                <a
+                    href="/pages/catalogo.html?tab=cadastrar"
+                    class="btn-primario"
+                >
+                    <svg class="i" aria-hidden="true">
+                        <use href="#i-plus"></use>
+                    </svg>
+
+                    Anunciar carro
+                </a>
+
+                <a
+                    href="/pages/catalogo.html"
+                    class="btn-secundario"
+                >
+                    Explorar catálogo
+                </a>
             </div>
         </section>
 
-        <!-- INDICADORES -->
-        <section class="stats" aria-label="Resumo da conta">
-            <a class="stat" href="/pages/meus-anuncios.html">
-                <span class="stat-icone"><svg class="i"><use href="#i-car"/></svg></span>
-                <span class="stat-info"><strong data-stat="anuncios">—</strong><small>Anúncios</small></span>
+        <!-- FIM DA PARTE 1 DE 2.
+
+             A parte 2 continua aqui com indicadores, listas,
+             checklist do perfil, atalhos, modais e scripts.
+
+             Não feche main, body ou html neste ponto. -->
+
+                <!-- ======================================================
+             6. INDICADORES DA CONTA
+
+             Os atributos data-stat identificam os valores
+             atualizados pelo painel-cliente.js.
+
+             O símbolo “—” indica que o dado ainda não foi carregado.
+             ====================================================== -->
+
+        <section
+            class="stats"
+            aria-label="Resumo da conta"
+        >
+            <!-- Quantidade de anúncios do usuário. -->
+            <a
+                class="stat"
+                href="/pages/meus-anuncios.html"
+            >
+                <span class="stat-icone">
+                    <svg class="i" aria-hidden="true">
+                        <use href="#i-car"></use>
+                    </svg>
+                </span>
+
+                <span class="stat-info">
+                    <strong data-stat="anuncios">—</strong>
+                    <small>Anúncios</small>
+                </span>
             </a>
-            <a class="stat" href="/pages/meus-anuncios.html">
-                <span class="stat-icone"><svg class="i"><use href="#i-eye"/></svg></span>
-                <span class="stat-info"><strong data-stat="views">—</strong><small>Visualizações</small></span>
+
+            <!-- Visualizações dos anúncios, conforme o cálculo da API. -->
+            <a
+                class="stat"
+                href="/pages/meus-anuncios.html"
+            >
+                <span class="stat-icone">
+                    <svg class="i" aria-hidden="true">
+                        <use href="#i-eye"></use>
+                    </svg>
+                </span>
+
+                <span class="stat-info">
+                    <strong data-stat="views">—</strong>
+                    <small>Visualizações</small>
+                </span>
             </a>
-            <a class="stat" href="/pages/mensagens.html">
-                <span class="stat-icone"><svg class="i"><use href="#i-chat"/></svg></span>
-                <span class="stat-info"><strong data-stat="naolidas">—</strong><small>Mensagens novas</small></span>
+
+            <!-- Quantidade de mensagens novas. -->
+            <a
+                class="stat"
+                href="/pages/mensagens.html"
+            >
+                <span class="stat-icone">
+                    <svg class="i" aria-hidden="true">
+                        <use href="#i-chat"></use>
+                    </svg>
+                </span>
+
+                <span class="stat-info">
+                    <strong data-stat="naolidas">—</strong>
+                    <small>Mensagens novas</small>
+                </span>
             </a>
-            <a class="stat" href="/pages/favoritos.html">
-                <span class="stat-icone"><svg class="i"><use href="#i-heart"/></svg></span>
-                <span class="stat-info"><strong data-stat="favoritos">—</strong><small>Favoritos</small></span>
+
+            <!-- Quantidade de veículos salvos como favoritos. -->
+            <a
+                class="stat"
+                href="/pages/favoritos.html"
+            >
+                <span class="stat-icone">
+                    <svg class="i" aria-hidden="true">
+                        <use href="#i-heart"></use>
+                    </svg>
+                </span>
+
+                <span class="stat-info">
+                    <strong data-stat="favoritos">—</strong>
+                    <small>Favoritos</small>
+                </span>
             </a>
         </section>
 
+
+        <!-- ======================================================
+             7. PAINÉIS PRINCIPAIS E COLUNA LATERAL
+             A distribuição das colunas é definida pelo CSS.
+             ====================================================== -->
+
         <div class="grade">
-            <!-- COLUNA PRINCIPAL -->
+
+            <!-- Coluna principal com anúncios e conversas recentes. -->
             <div class="coluna">
+
+                <!-- ==============================================
+                     ANÚNCIOS RECENTES
+                     ============================================== -->
+
                 <section class="painel">
                     <header class="painel-topo">
                         <h2>Meus anúncios recentes</h2>
-                        <a href="/pages/meus-anuncios.html" class="ver-tudo">Ver todos <svg class="i"><use href="#i-arrow"/></svg></a>
+
+                        <a
+                            href="/pages/meus-anuncios.html"
+                            class="ver-tudo"
+                        >
+                            Ver todos
+
+                            <svg class="i" aria-hidden="true">
+                                <use href="#i-arrow"></use>
+                            </svg>
+                        </a>
                     </header>
-                    <div class="lista" id="listaAnuncios"><div class="skeleton-linha"></div><div class="skeleton-linha"></div></div>
+
+                    <!-- O JavaScript substitui os placeholders
+                         pelos anúncios, estado vazio ou erro. -->
+                    <div
+                        class="lista"
+                        id="listaAnuncios"
+                    >
+                        <div
+                            class="skeleton-linha"
+                            aria-hidden="true"
+                        ></div>
+
+                        <div
+                            class="skeleton-linha"
+                            aria-hidden="true"
+                        ></div>
+                    </div>
                 </section>
+
+
+                <!-- ==============================================
+                     CONVERSAS RECENTES
+                     ============================================== -->
 
                 <section class="painel">
                     <header class="painel-topo">
                         <h2>Conversas recentes</h2>
-                        <a href="/pages/mensagens.html" class="ver-tudo">Abrir mensagens <svg class="i"><use href="#i-arrow"/></svg></a>
+
+                        <a
+                            href="/pages/mensagens.html"
+                            class="ver-tudo"
+                        >
+                            Abrir mensagens
+
+                            <svg class="i" aria-hidden="true">
+                                <use href="#i-arrow"></use>
+                            </svg>
+                        </a>
                     </header>
-                    <div class="lista" id="listaConversas"><div class="skeleton-linha"></div><div class="skeleton-linha"></div></div>
+
+                    <!-- A API deve retornar apenas conversas
+                         das quais o usuário autenticado participa. -->
+                    <div
+                        class="lista"
+                        id="listaConversas"
+                    >
+                        <div
+                            class="skeleton-linha"
+                            aria-hidden="true"
+                        ></div>
+
+                        <div
+                            class="skeleton-linha"
+                            aria-hidden="true"
+                        ></div>
+                    </div>
                 </section>
             </div>
 
-            <!-- COLUNA LATERAL -->
+
+            <!-- ==================================================
+                 8. COLUNA LATERAL
+                 ================================================== -->
+
             <aside class="coluna">
-                <section class="painel" aria-label="Completar perfil">
-                    <header class="painel-topo"><h2>Complete seu perfil</h2><span class="percentual" id="percentual">0%</span></header>
-                    <div class="barra"><span id="barraProgresso"></span></div>
-                    <ul class="checklist" id="checklist"></ul>
+
+                <!-- Progresso calculado pelo JavaScript conforme
+                     os critérios de preenchimento do perfil. -->
+                <section
+                    class="painel"
+                    aria-label="Completar perfil"
+                >
+                    <header class="painel-topo">
+                        <h2>Complete seu perfil</h2>
+
+                        <span
+                            class="percentual"
+                            id="percentual"
+                        >
+                            0%
+                        </span>
+                    </header>
+
+                    <!-- O JavaScript atualiza a largura do span. -->
+                    <div class="barra">
+                        <span id="barraProgresso"></span>
+                    </div>
+
+                    <!-- Recebe os itens concluídos e pendentes.
+                         O JavaScript aplica as classes visuais
+                         correspondentes a cada etapa. -->
+                    <ul
+                        class="checklist"
+                        id="checklist"
+                    ></ul>
                 </section>
 
-                <section class="painel atalhos" aria-label="Atalhos">
-                    <header class="painel-topo"><h2>Atalhos</h2></header>
-                    <a class="atalho" href="/pages/favoritos.html"><i class="fa-solid fa-heart"></i><span>Meus favoritos</span><svg class="i seta-a"><use href="#i-arrow"/></svg></a>
-                    <a class="atalho" href="/pages/meus-anuncios.html"><i class="fa-solid fa-car"></i><span>Gerenciar anúncios</span><svg class="i seta-a"><use href="#i-arrow"/></svg></a>
-                    <a class="atalho" href="/pages/mensagens.html"><i class="fa-solid fa-comments"></i><span>Mensagens</span><svg class="i seta-a"><use href="#i-arrow"/></svg></a>
-                    <a class="atalho" href="/pages/perfil.html"><i class="fa-solid fa-id-card"></i><span>Meus dados</span><svg class="i seta-a"><use href="#i-arrow"/></svg></a>
+
+                <!-- ==============================================
+                     ATALHOS DA CONTA
+                     ============================================== -->
+
+                <section
+                    class="painel atalhos"
+                    aria-label="Atalhos"
+                >
+                    <header class="painel-topo">
+                        <h2>Atalhos</h2>
+                    </header>
+
+                    <a
+                        class="atalho"
+                        href="/pages/favoritos.html"
+                    >
+                        <i
+                            class="fa-solid fa-heart"
+                            aria-hidden="true"
+                        ></i>
+
+                        <span>Meus favoritos</span>
+
+                        <svg
+                            class="i seta-a"
+                            aria-hidden="true"
+                        >
+                            <use href="#i-arrow"></use>
+                        </svg>
+                    </a>
+
+                    <a
+                        class="atalho"
+                        href="/pages/meus-anuncios.html"
+                    >
+                        <i
+                            class="fa-solid fa-car"
+                            aria-hidden="true"
+                        ></i>
+
+                        <span>Gerenciar anúncios</span>
+
+                        <svg
+                            class="i seta-a"
+                            aria-hidden="true"
+                        >
+                            <use href="#i-arrow"></use>
+                        </svg>
+                    </a>
+
+                    <a
+                        class="atalho"
+                        href="/pages/mensagens.html"
+                    >
+                        <i
+                            class="fa-solid fa-comments"
+                            aria-hidden="true"
+                        ></i>
+
+                        <span>Mensagens</span>
+
+                        <svg
+                            class="i seta-a"
+                            aria-hidden="true"
+                        >
+                            <use href="#i-arrow"></use>
+                        </svg>
+                    </a>
+
+                    <a
+                        class="atalho"
+                        href="/pages/perfil.html"
+                    >
+                        <i
+                            class="fa-solid fa-id-card"
+                            aria-hidden="true"
+                        ></i>
+
+                        <span>Meus dados</span>
+
+                        <svg
+                            class="i seta-a"
+                            aria-hidden="true"
+                        >
+                            <use href="#i-arrow"></use>
+                        </svg>
+                    </a>
                 </section>
             </aside>
         </div>
     </main>
 
-    <!-- Confirmar saída -->
-    <div class="modal-overlay" id="modalSairContainer" role="dialog" aria-modal="true" aria-labelledby="tituloSair">
+
+    <!-- ==========================================================
+         9. MODAL DE CONFIRMAÇÃO DE SAÍDA
+
+         Mantido o mecanismo original sem adicionar hidden:
+         a visibilidade depende do CSS e das classes usadas pelo JS.
+
+         O JavaScript deve gerenciar foco, fechamento com Escape
+         e retorno do foco ao controle que abriu a janela.
+         ========================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="modalSairContainer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloSair"
+    >
         <div class="modal-container">
-            <span class="modal-icone"><i class="fa-solid fa-right-from-bracket"></i></span>
-            <h3 id="tituloSair">Confirmar saída</h3>
-            <p>Tem certeza que deseja encerrar sua sessão na MotorFlex?</p>
+            <span class="modal-icone">
+                <i
+                    class="fa-solid fa-right-from-bracket"
+                    aria-hidden="true"
+                ></i>
+            </span>
+
+            <h3 id="tituloSair">
+                Confirmar saída
+            </h3>
+
+            <p>
+                Tem certeza que deseja encerrar
+                sua sessão na MotorFlex?
+            </p>
+
             <div class="modal-botoes">
-                <button class="btn-modal btn-cancelar" id="btnCancelarSair" type="button">Cancelar</button>
-                <button class="btn-modal btn-confirmar-sair" id="btnSair" type="button">Sim, sair</button>
+                <button
+                    class="btn-modal btn-cancelar"
+                    id="btnCancelarSair"
+                    type="button"
+                >
+                    Cancelar
+                </button>
+
+                <!-- O logout deve encerrar a sessão no servidor
+                     quando o projeto utilizar sessões persistentes. -->
+                <button
+                    class="btn-modal btn-confirmar-sair"
+                    id="btnSair"
+                    type="button"
+                >
+                    Sim, sair
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- Confirmar remoção da foto -->
-    <div class="modal-overlay" id="modalRemoverFoto" role="dialog" aria-modal="true" aria-labelledby="tituloRemover">
+
+    <!-- ==========================================================
+         10. MODAL DE REMOÇÃO DA FOTO
+
+         A remoção deve ser autorizada no servidor para a conta
+         autenticada e confirmada pela resposta da API.
+         ========================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="modalRemoverFoto"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloRemover"
+    >
         <div class="modal-container">
-            <span class="modal-icone"><i class="fa-solid fa-trash"></i></span>
-            <h3 id="tituloRemover">Remover foto de perfil?</h3>
-            <p>Sua foto atual será apagada e substituída pelo avatar padrão com as suas iniciais.</p>
+            <span class="modal-icone">
+                <i
+                    class="fa-solid fa-trash"
+                    aria-hidden="true"
+                ></i>
+            </span>
+
+            <h3 id="tituloRemover">
+                Remover foto de perfil?
+            </h3>
+
+            <p>
+                Sua foto atual será apagada e substituída
+                pelo avatar padrão com as suas iniciais.
+            </p>
+
             <div class="modal-botoes">
-                <button class="btn-modal btn-cancelar" id="btnNaoRemover" type="button">Cancelar</button>
-                <button class="btn-modal btn-confirmar-sair" id="btnSimRemover" type="button">Sim, remover</button>
+                <button
+                    class="btn-modal btn-cancelar"
+                    id="btnNaoRemover"
+                    type="button"
+                >
+                    Cancelar
+                </button>
+
+                <!-- Durante a requisição, o JavaScript deve impedir
+                     confirmações repetidas e tratar possíveis falhas. -->
+                <button
+                    class="btn-modal btn-confirmar-sair"
+                    id="btnSimRemover"
+                    type="button"
+                >
+                    Sim, remover
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- Recorte da foto -->
-    <div class="modal-overlay" id="modalRecorte" role="dialog" aria-modal="true" aria-labelledby="tituloRecorte">
+
+    <!-- ==========================================================
+         11. MODAL DE RECORTE DA FOTO
+
+         A biblioteca Cropper.js fornece a ferramenta de recorte.
+         Sua criação, configuração e encerramento dependem
+         da implementação no painel-cliente.js.
+         ========================================================== -->
+
+    <div
+        class="modal-overlay"
+        id="modalRecorte"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloRecorte"
+    >
         <div class="modal-container modal-recorte">
-            <h3 id="tituloRecorte">Ajustar foto de perfil</h3>
-            <p>Arraste e ajuste a área de recorte.</p>
-            <div class="recorte-area"><img id="imagemParaCortar" alt="Imagem para recortar"></div>
+            <h3 id="tituloRecorte">
+                Ajustar foto de perfil
+            </h3>
+
+            <p>
+                Arraste e ajuste a área de recorte.
+            </p>
+
+            <!-- O JavaScript define a imagem selecionada antes
+                 de inicializar a ferramenta de recorte. -->
+            <div class="recorte-area">
+                <img
+                    id="imagemParaCortar"
+                    alt="Imagem para recortar"
+                >
+            </div>
+
             <div class="modal-botoes">
-                <button class="btn-modal btn-cancelar" id="btnCancelarRecorte" type="button">Cancelar</button>
-                <button class="btn-modal btn-confirmar-sair" id="btnConfirmarRecorte" type="button">Cortar e enviar</button>
+                <button
+                    class="btn-modal btn-cancelar"
+                    id="btnCancelarRecorte"
+                    type="button"
+                >
+                    Cancelar
+                </button>
+
+                <!-- O JavaScript gera o arquivo recortado e envia
+                     para a API. O servidor deve validar novamente
+                     o arquivo e a identidade do usuário. -->
+                <button
+                    class="btn-modal btn-confirmar-sair"
+                    id="btnConfirmarRecorte"
+                    type="button"
+                >
+                    Cortar e enviar
+                </button>
             </div>
         </div>
     </div>
 
-    <div class="toast-area" id="toastArea" aria-live="polite"></div>
+
+    <!-- ==========================================================
+         12. NOTIFICAÇÕES TEMPORÁRIAS
+
+         Recebe os avisos gerados pelo JavaScript.
+         As atualizações são anunciadas sem deslocar o foco.
+         ========================================================== -->
+
+    <div
+        class="toast-area"
+        id="toastArea"
+        aria-live="polite"
+    ></div>
+
+
+    <!-- ==========================================================
+         13. SCRIPTS
+
+         Cropper.js precisa carregar antes do script do painel
+         quando este utiliza o objeto global Cropper.
+         ========================================================== -->
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+    <!-- Controla perfil, indicadores, listas, menu, modais,
+         seleção de imagem, recorte, envio e remoção da foto. -->
     <script src="/js/painel-cliente.js"></script>
 </body>
 </html>
+

@@ -1,153 +1,1216 @@
-/* =========================================
+/* ==========================================================
    MOTORFLEX — EDITAR ANÚNCIO
-========================================= */
-:root{
-    --bg:#060606; --card:#111113; --card2:#16161a; --input:rgba(255,255,255,.04);
-    --primary:#e50914; --primary-h:#ff1e27; --glow:rgba(229,9,20,.25);
-    --txt:#fff; --mut:#9ca3af; --dim:#6b7280;
-    --line:rgba(255,255,255,.08); --ok:#22c55e; --warn:#f5b301;
-    --r-sm:10px; --r-md:14px; --r-lg:20px;
-    --ease:all .25s cubic-bezier(.4,0,.2,1);
-    color-scheme:dark;
+   PARTE 1 DE 2
+
+   Comentários adicionados sem alterar os estilos originais.
+   ========================================================== */
+
+
+/* ==========================================================
+   1. VARIÁVEIS DO TEMA
+   ========================================================== */
+
+:root {
+    /* Fundo da página, dos cards e dos campos. */
+    --bg: #060606;
+    --card: #111113;
+    --card2: #16161a;
+    --input: rgba(255,255,255,.04);
+
+    /* Cor principal, variação de hover e brilho de foco. */
+    --primary: #e50914;
+    --primary-h: #ff1e27;
+    --glow: rgba(229,9,20,.25);
+
+    /* Texto principal, secundário e discreto. */
+    --txt: #fff;
+    --mut: #9ca3af;
+    --dim: #6b7280;
+
+    /* Borda e cores dos indicadores de estado. */
+    --line: rgba(255,255,255,.08);
+    --ok: #22c55e;
+    --warn: #f5b301;
+
+    /* Arredondamentos compartilhados. */
+    --r-sm: 10px;
+    --r-md: 14px;
+    --r-lg: 20px;
+
+    /* Transição utilizada nos elementos interativos. */
+    --ease: all .25s cubic-bezier(.4,0,.2,1);
+
+    /* Adapta controles nativos compatíveis ao tema escuro. */
+    color-scheme: dark;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{min-height:100vh;color:var(--txt);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;
-    background-color:var(--bg);
-    background-image:radial-gradient(circle at 50% -5%,rgba(229,9,20,.09),transparent 50%),
-        linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);
-    background-size:100% 100%,36px 36px,36px 36px;background-attachment:fixed}
-a{color:inherit;text-decoration:none}
-button,input,select,textarea{font-family:inherit}
 
-/* ---------- Topbar ---------- */
-.topbar{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;height:64px;padding:0 24px;
-    background:rgba(6,6,6,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.voltar{justify-self:start;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;font-size:.84rem;font-weight:600;color:var(--mut);
-    background:var(--card);border:1px solid var(--line);border-radius:50px;transition:var(--ease)}
-.voltar:hover{color:#fff;background:var(--primary);border-color:var(--primary);box-shadow:0 0 18px rgba(229,9,20,.35)}
-.voltar svg{transition:transform .2s}.voltar:hover svg{transform:translateX(-3px)}
-.marca{font-size:1.35rem;font-weight:800;letter-spacing:-.4px}.marca span{color:var(--primary)}
-.estado-salvo{justify-self:end;display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;color:var(--dim)}
-.estado-salvo::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--dim);transition:var(--ease)}
-.estado-salvo.sujo{color:var(--warn)}.estado-salvo.sujo::before{background:var(--warn);box-shadow:0 0 10px var(--warn)}
 
-/* ---------- Layout ---------- */
-.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:start;max-width:1120px;margin:0 auto;padding:32px 20px 60px}
-.lateral{position:sticky;top:88px;display:flex;flex-direction:column;gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+/* ==========================================================
+   2. CONFIGURAÇÕES GERAIS
+   ========================================================== */
 
-/* ---------- Foto ---------- */
-.foto-card{padding:14px;animation:subir .4s ease both}
-.foto-frame{position:relative;aspect-ratio:4/3;overflow:hidden;cursor:pointer;background:var(--card2);border:1px dashed rgba(255,255,255,.14);border-radius:var(--r-md);transition:var(--ease);outline:none}
-.foto-frame:hover,.foto-frame:focus-visible,.foto-frame.arrastando{border-color:var(--primary);box-shadow:0 0 0 4px var(--glow)}
-.foto-frame img{width:100%;height:100%;object-fit:cover;display:block}
-.foto-vazia{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--dim);font-size:.85rem;font-weight:600}
-.foto-badge{position:absolute;top:10px;left:10px;padding:4px 12px;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--ok);border-radius:50px;box-shadow:0 4px 12px rgba(0,0,0,.4)}
-.foto-overlay{position:absolute;inset:0;display:grid;place-items:end center;padding:14px;opacity:0;transition:var(--ease);background:linear-gradient(to top,rgba(0,0,0,.75),transparent 55%)}
-.foto-overlay span{padding:7px 14px;font-size:.78rem;font-weight:600;background:rgba(0,0,0,.55);border:1px solid var(--line);border-radius:50px}
-.foto-frame:hover .foto-overlay,.foto-frame:focus-visible .foto-overlay,.foto-frame.arrastando .foto-overlay{opacity:1}
-.foto-acoes{display:flex;gap:10px;margin-top:12px}
-.dica{margin-top:10px;font-size:.75rem;line-height:1.45;color:var(--dim)}
-
-.btn-outline,.btn-ghost{flex:1;height:42px;cursor:pointer;font-size:.86rem;font-weight:700;border-radius:var(--r-sm);transition:var(--ease)}
-.btn-outline{color:#fff;background:rgba(229,9,20,.12);border:1px solid var(--primary)}
-.btn-outline:hover{background:var(--primary)}
-.btn-ghost{flex:0 0 auto;padding:0 18px;color:var(--mut);background:transparent;border:1px solid var(--line)}
-.btn-ghost:hover{color:#fff;background:rgba(255,255,255,.06)}
-
-/* ---------- Resumo ---------- */
-.resumo{padding:20px;animation:subir .4s .05s ease both}
-.resumo-rotulo{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--primary)}
-.resumo h2{margin-top:6px;font-size:1.25rem;font-weight:800;line-height:1.25;word-break:break-word}
-.resumo-versao{margin-top:2px;font-size:.85rem;color:var(--mut)}
-.resumo-preco{display:block;margin:12px 0;font-size:1.6rem;font-weight:800;color:#ff5c63;letter-spacing:-.5px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:5px 12px;font-size:.74rem;font-weight:600;color:#d5d5dc;background:var(--card2);border:1px solid var(--line);border-radius:50px}
-
-/* ---------- Formulário ---------- */
-#form-editar-anuncio{display:flex;flex-direction:column;gap:18px;min-width:0}
-.form-header{margin-bottom:4px}
-.header-badge{display:inline-block;margin-bottom:12px;padding:6px 14px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ff4d55;background:rgba(229,9,20,.1);border:1px solid rgba(229,9,20,.25);border-radius:50px}
-.form-header h1{font-size:2rem;font-weight:800;letter-spacing:-.6px}
-.form-header p{margin-top:4px;color:var(--mut);font-size:.95rem}
-
-.secao{padding:24px;animation:subir .4s ease both}
-.secao:nth-of-type(2){animation-delay:.05s}.secao:nth-of-type(3){animation-delay:.1s}.secao:nth-of-type(4){animation-delay:.15s}
-.secao-titulo{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:14px;font-size:1.02rem;font-weight:700;border-bottom:1px solid var(--line)}
-.secao-titulo i{font-style:normal;width:34px;height:34px;display:grid;place-items:center;font-size:1rem;background:rgba(229,9,20,.1);border:1px solid rgba(229,9,20,.25);border-radius:10px}
-
-.input-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.full-width{grid-column:1/-1}
-.input-group{display:flex;flex-direction:column;min-width:0}
-label{margin-bottom:8px;font-size:.72rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
-
-input,select,textarea{width:100%;padding:13px 16px;font-size:.95rem;color:var(--txt);outline:none;background-color:var(--input);border:1px solid var(--line);border-radius:var(--r-sm);transition:var(--ease)}
-input::placeholder,textarea::placeholder{color:rgba(255,255,255,.22)}
-input:hover,select:hover,textarea:hover{border-color:rgba(255,255,255,.16)}
-input:focus,select:focus,textarea:focus{border-color:var(--primary);background-color:rgba(229,9,20,.03);box-shadow:0 0 0 4px var(--glow)}
-textarea{resize:vertical;min-height:120px;line-height:1.5}
-.contador{align-self:flex-end;margin-top:6px;font-size:.72rem;color:var(--dim)}
-
-.input-group.invalido input,.input-group.invalido select{border-color:var(--primary);box-shadow:0 0 0 4px var(--glow)}
-.msg-erro{margin-top:6px;font-size:.78rem;font-weight:500;color:#ff6b73}
-
-select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:40px;
-    background-image:url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;background-position:right 16px center}
-select option{background:#151515;color:#fff}
-
-.stepper{position:relative;display:flex;align-items:center}
-.stepper input{padding-right:54px}
-.stepper-btns{position:absolute;right:5px;top:5px;bottom:5px;width:36px;display:flex;flex-direction:column;gap:2px}
-.btn-step{flex:1;display:grid;place-items:center;cursor:pointer;font-size:.55rem;color:var(--mut);background:rgba(255,255,255,.06);border:0;border-radius:5px;transition:var(--ease)}
-.btn-step:hover{color:#fff;background:var(--primary)}.btn-step:active{transform:scale(.94)}
-
-.prefixo{position:relative}
-.prefixo span{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-weight:700;color:#ff5c63;pointer-events:none}
-.prefixo input{padding-left:44px}
-.destaque-preco input{font-size:1.1rem;font-weight:800;color:#ff5c63}
-
-/* ---------- Ações ---------- */
-.form-actions{position:sticky;bottom:0;z-index:20;display:flex;justify-content:flex-end;gap:14px;margin-top:6px;padding:16px 0 calc(16px + env(safe-area-inset-bottom));
-    background:linear-gradient(to top,var(--bg) 60%,transparent)}
-.btn-secundario,.btn-primario{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:150px;height:48px;padding:0 28px;cursor:pointer;font-size:.95rem;font-weight:700;border-radius:var(--r-sm);transition:var(--ease)}
-.btn-secundario{color:var(--mut);background:transparent;border:1px solid var(--line)}
-.btn-secundario:hover{color:#fff;background:rgba(255,255,255,.06)}
-.btn-primario{color:#fff;border:0;background:linear-gradient(135deg,var(--primary),#b80710);box-shadow:0 6px 18px rgba(229,9,20,.35)}
-.btn-primario:hover:not(:disabled){background:linear-gradient(135deg,var(--primary-h),#cc0a12);transform:translateY(-2px)}
-.btn-primario:disabled{opacity:.7;cursor:wait}
-.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:gira .7s linear infinite}
-
-/* ---------- Carregando (skeleton) ---------- */
-.carregando .secao input,.carregando .secao select,.carregando .secao textarea{color:transparent;pointer-events:none;
-    background:linear-gradient(90deg,#17171c 25%,#22222a 50%,#17171c 75%);background-size:200% 100%;animation:brilho 1.3s infinite linear}
-
-/* ---------- Toast ---------- */
-.toast-area{position:fixed;right:24px;bottom:24px;z-index:9999;display:flex;flex-direction:column;gap:10px}
-.toast{display:flex;align-items:center;gap:10px;max-width:360px;padding:14px 20px;font-size:.9rem;font-weight:600;color:#fff;background:#166534;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.55);opacity:0;transform:translateY(16px);transition:var(--ease)}
-.toast.erro{background:#b80710}.toast.on{opacity:1;transform:none}
-
-/* ---------- Animações ---------- */
-@keyframes subir{from{opacity:0;transform:translateY(14px)}}
-@keyframes gira{to{transform:rotate(360deg)}}
-@keyframes brilho{to{background-position:-200% 0}}
-
-/* ---------- Responsivo ---------- */
-@media (max-width:920px){
-    .layout{grid-template-columns:1fr;padding:20px 14px 40px}
-    .lateral{position:static;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+/* Remove espaços padrão e inclui bordas no cálculo das dimensões. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-@media (max-width:650px){
-    .topbar{grid-template-columns:auto 1fr;padding:0 14px}
-    .marca{display:none}.voltar span{display:none}.voltar{padding:0 14px}
-    .estado-salvo{justify-self:end}
-    .lateral{grid-template-columns:1fr}
-    .input-grid{grid-template-columns:1fr}
-    .secao{padding:20px 16px}.form-header h1{font-size:1.6rem}
-    .form-actions{flex-direction:column-reverse}
-    .btn-secundario,.btn-primario{width:100%}
-    .toast-area{left:14px;right:14px;bottom:14px}
+
+/* Oculta elementos que receberam o atributo hidden. */
+[hidden] {
+    display: none !important;
 }
-@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Suaviza a navegação por âncoras e outras rolagens compatíveis. */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Configura tipografia e fundo da página. */
+body {
+    min-height: 100vh;
+    color: var(--txt);
+
+    font-family:
+        'Inter',
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+
+    -webkit-font-smoothing: antialiased;
+
+    background-color: var(--bg);
+
+    /*
+     * Combina um brilho vermelho com duas camadas de linhas,
+     * formando uma grade discreta no fundo.
+     */
+    background-image:
+        radial-gradient(
+            circle at 50% -5%,
+            rgba(229,9,20,.09),
+            transparent 50%
+        ),
+        linear-gradient(
+            rgba(255,255,255,.015) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.015) 1px,
+            transparent 1px
+        );
+
+    /* A primeira medida atende ao brilho; as demais, à grade. */
+    background-size:
+        100% 100%,
+        36px 36px,
+        36px 36px;
+
+    background-attachment: fixed;
+}
+
+/* Faz os links herdarem a cor e retira o sublinhado padrão. */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Mantém a família de fontes consistente nos controles. */
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+
+/* ==========================================================
+   3. BARRA SUPERIOR
+   ========================================================== */
+
+/*
+ * Organiza botão voltar, marca e indicador de alterações.
+ * O posicionamento sticky mantém a barra no topo ao rolar.
+ */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+
+    height: 64px;
+    padding: 0 24px;
+
+    background: rgba(6,6,6,.85);
+
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid var(--line);
+}
+
+/* Botão de retorno alinhado à esquerda. */
+.voltar {
+    justify-self: start;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    height: 38px;
+    padding: 0 16px;
+
+    font-size: .84rem;
+    font-weight: 600;
+    color: var(--mut);
+
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 50px;
+
+    transition: var(--ease);
+}
+
+/* Realça o botão voltar durante o hover. */
+.voltar:hover {
+    color: #fff;
+    background: var(--primary);
+    border-color: var(--primary);
+
+    box-shadow: 0 0 18px rgba(229,9,20,.35);
+}
+
+/* Prepara o deslocamento do ícone de seta. */
+.voltar svg {
+    transition: transform .2s;
+}
+
+/* Move a seta levemente para a esquerda. */
+.voltar:hover svg {
+    transform: translateX(-3px);
+}
+
+/* Nome da plataforma na barra superior. */
+.marca {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -.4px;
+}
+
+/* Destaca o trecho da marca envolvido por span. */
+.marca span {
+    color: var(--primary);
+}
+
+/* Indicador textual de alterações, alinhado à direita. */
+.estado-salvo {
+    justify-self: end;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--dim);
+}
+
+/* Círculo que acompanha o estado de salvamento. */
+.estado-salvo::before {
+    content: '';
+
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+
+    background: var(--dim);
+    transition: var(--ease);
+}
+
+/*
+ * A classe sujo indica alterações ainda não salvas.
+ * A aplicação dessa classe é responsabilidade do JavaScript.
+ */
+.estado-salvo.sujo {
+    color: var(--warn);
+}
+
+.estado-salvo.sujo::before {
+    background: var(--warn);
+    box-shadow: 0 0 10px var(--warn);
+}
+
+
+/* ==========================================================
+   4. ESTRUTURA PRINCIPAL
+   ========================================================== */
+
+/* Divide a página entre a lateral e o formulário de edição. */
+.layout {
+    display: grid;
+    grid-template-columns: 340px minmax(0,1fr);
+    gap: 24px;
+    align-items: start;
+
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+}
+
+/* Mantém foto e resumo próximos ao topo durante a rolagem. */
+.lateral {
+    position: sticky;
+    top: 88px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Aparência compartilhada pelos cards. */
+.card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+
+    box-shadow: 0 18px 40px rgba(0,0,0,.45);
+}
+
+
+/* ==========================================================
+   5. FOTO DO ANÚNCIO
+   ========================================================== */
+
+/* Espaçamento e animação de entrada do card da foto. */
+.foto-card {
+    padding: 14px;
+    animation: subir .4s ease both;
+}
+
+/*
+ * Área interativa da imagem.
+ * A proporção 4:3 define sua altura a partir da largura.
+ */
+.foto-frame {
+    position: relative;
+    aspect-ratio: 4/3;
+
+    overflow: hidden;
+    cursor: pointer;
+
+    background: var(--card2);
+    border: 1px dashed rgba(255,255,255,.14);
+    border-radius: var(--r-md);
+
+    transition: var(--ease);
+    outline: none;
+}
+
+/*
+ * Destaca a área no hover, no foco de teclado e durante
+ * o arraste de arquivo identificado pela classe arrastando.
+ */
+.foto-frame:hover,
+.foto-frame:focus-visible,
+.foto-frame.arrastando {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--glow);
+}
+
+/* Preenche o enquadramento preservando a proporção da imagem. */
+.foto-frame img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    display: block;
+}
+
+/* Mensagem e ícone apresentados quando não há foto. */
+.foto-vazia {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    color: var(--dim);
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+/* Etiqueta posicionada sobre a foto. */
+.foto-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+
+    padding: 4px 12px;
+
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+
+    color: #fff;
+    background: var(--ok);
+    border-radius: 50px;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,.4);
+}
+
+/*
+ * Camada de orientação sobre a foto.
+ * Começa transparente e aparece durante a interação.
+ */
+.foto-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: end center;
+
+    padding: 14px;
+    opacity: 0;
+    transition: var(--ease);
+
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,.75),
+        transparent 55%
+    );
+}
+
+/* Texto de orientação dentro da camada sobreposta. */
+.foto-overlay span {
+    padding: 7px 14px;
+
+    font-size: .78rem;
+    font-weight: 600;
+
+    background: rgba(0,0,0,.55);
+    border: 1px solid var(--line);
+    border-radius: 50px;
+}
+
+/* Revela a orientação em todos os estados interativos previstos. */
+.foto-frame:hover .foto-overlay,
+.foto-frame:focus-visible .foto-overlay,
+.foto-frame.arrastando .foto-overlay {
+    opacity: 1;
+}
+
+/* Alinha as ações relacionadas à imagem. */
+.foto-acoes {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+/* Texto auxiliar abaixo dos controles da foto. */
+.dica {
+    margin-top: 10px;
+    font-size: .75rem;
+    line-height: 1.45;
+    color: var(--dim);
+}
+
+
+/* ==========================================================
+   6. BOTÕES DA FOTO
+   ========================================================== */
+
+/* Configurações compartilhadas pelos botões da área da imagem. */
+.btn-outline,
+.btn-ghost {
+    flex: 1;
+    height: 42px;
+
+    cursor: pointer;
+    font-size: .86rem;
+    font-weight: 700;
+
+    border-radius: var(--r-sm);
+    transition: var(--ease);
+}
+
+/* Botão de destaque com contorno vermelho. */
+.btn-outline {
+    color: #fff;
+    background: rgba(229,9,20,.12);
+    border: 1px solid var(--primary);
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+}
+
+/* Botão secundário que mantém a largura baseada no conteúdo. */
+.btn-ghost {
+    flex: 0 0 auto;
+    padding: 0 18px;
+
+    color: var(--mut);
+    background: transparent;
+    border: 1px solid var(--line);
+}
+
+.btn-ghost:hover {
+    color: #fff;
+    background: rgba(255,255,255,.06);
+}
+
+
+/* ==========================================================
+   7. RESUMO DO ANÚNCIO
+   ========================================================== */
+
+/* Card com prévia textual dos dados do veículo. */
+.resumo {
+    padding: 20px;
+
+    /* Pequeno atraso em relação à animação do card da foto. */
+    animation: subir .4s .05s ease both;
+}
+
+/* Identificação acima do nome do veículo. */
+.resumo-rotulo {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+/* Nome do veículo, permitindo quebra de palavras longas. */
+.resumo h2 {
+    margin-top: 6px;
+
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.25;
+
+    word-break: break-word;
+}
+
+/* Versão ou complemento do modelo. */
+.resumo-versao {
+    margin-top: 2px;
+    font-size: .85rem;
+    color: var(--mut);
+}
+
+/* Valor do veículo com destaque no resumo. */
+.resumo-preco {
+    display: block;
+    margin: 12px 0;
+
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #ff5c63;
+    letter-spacing: -.5px;
+}
+
+/* Agrupa as características resumidas e permite quebra de linha. */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Marcador individual de uma característica do veículo. */
+.chip {
+    padding: 5px 12px;
+
+    font-size: .74rem;
+    font-weight: 600;
+    color: #d5d5dc;
+
+    background: var(--card2);
+    border: 1px solid var(--line);
+    border-radius: 50px;
+}
+
+/* ==========================================================
+   FIM DA PARTE 1 DE 2
+
+   A parte 2 começa no formulário e inclui campos, botões,
+   carregamento, notificações, animações e responsividade.
+   ========================================================== */
+
+/* ==========================================================
+   MOTORFLEX — EDITAR ANÚNCIO
+   PARTE 2 DE 2
+   ========================================================== */
+
+
+/* ==========================================================
+   8. ESTRUTURA DO FORMULÁRIO
+   ========================================================== */
+
+/* Empilha as seções e permite que o formulário encolha no grid. */
+#form-editar-anuncio {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+/* Espaçamento abaixo da apresentação do formulário. */
+.form-header {
+    margin-bottom: 4px;
+}
+
+/* Etiqueta de identificação acima do título. */
+.header-badge {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 6px 14px;
+
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+
+    color: #ff4d55;
+    background: rgba(229,9,20,.1);
+    border: 1px solid rgba(229,9,20,.25);
+    border-radius: 50px;
+}
+
+/* Título principal da edição do anúncio. */
+.form-header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -.6px;
+}
+
+/* Texto explicativo abaixo do título. */
+.form-header p {
+    margin-top: 4px;
+    color: var(--mut);
+    font-size: .95rem;
+}
+
+/* Espaçamento interno e entrada animada de cada seção. */
+.secao {
+    padding: 24px;
+    animation: subir .4s ease both;
+}
+
+/*
+ * Aplica atrasos progressivos às seções.
+ * nth-of-type considera a posição entre elementos da mesma tag.
+ */
+.secao:nth-of-type(2) {
+    animation-delay: .05s;
+}
+
+.secao:nth-of-type(3) {
+    animation-delay: .1s;
+}
+
+.secao:nth-of-type(4) {
+    animation-delay: .15s;
+}
+
+/* Alinha ícone e título, separando-os dos campos por uma borda. */
+.secao-titulo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+
+    font-size: 1.02rem;
+    font-weight: 700;
+
+    border-bottom: 1px solid var(--line);
+}
+
+/* Moldura do ícone ou identificador da seção. */
+.secao-titulo i {
+    font-style: normal;
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 1rem;
+    background: rgba(229,9,20,.1);
+    border: 1px solid rgba(229,9,20,.25);
+    border-radius: 10px;
+}
+
+
+/* ==========================================================
+   9. CAMPOS DO FORMULÁRIO
+   ========================================================== */
+
+/* Distribui os campos em duas colunas de mesma largura. */
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px;
+}
+
+/* Faz o campo ocupar todas as colunas disponíveis. */
+.full-width {
+    grid-column: 1/-1;
+}
+
+/* Organiza rótulo, controle e mensagem verticalmente. */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* Identificações dos campos. */
+label {
+    margin-bottom: 8px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--mut);
+}
+
+/* Aparência compartilhada pelos controles. */
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px 16px;
+
+    font-size: .95rem;
+    color: var(--txt);
+
+    /* O destaque de foco é definido nas regras abaixo. */
+    outline: none;
+
+    background-color: var(--input);
+    border: 1px solid var(--line);
+    border-radius: var(--r-sm);
+
+    transition: var(--ease);
+}
+
+/* Texto de exemplo exibido nos campos vazios. */
+input::placeholder,
+textarea::placeholder {
+    color: rgba(255,255,255,.22);
+}
+
+/* Reforça a borda quando o ponteiro passa sobre o controle. */
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: rgba(255,255,255,.16);
+}
+
+/* Identifica o controle que está recebendo interação. */
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    background-color: rgba(229,9,20,.03);
+    box-shadow: 0 0 0 4px var(--glow);
+}
+
+/* Campo de descrição com redimensionamento apenas vertical. */
+textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.5;
+}
+
+/* Contador de caracteres alinhado à direita. */
+.contador {
+    align-self: flex-end;
+    margin-top: 6px;
+    font-size: .72rem;
+    color: var(--dim);
+}
+
+
+/* ==========================================================
+   10. VALIDAÇÃO DOS CAMPOS
+   ========================================================== */
+
+/* Destaca os controles de grupos marcados como inválidos. */
+.input-group.invalido input,
+.input-group.invalido select {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--glow);
+}
+
+/* Mensagem de validação apresentada abaixo do campo. */
+.msg-erro {
+    margin-top: 6px;
+    font-size: .78rem;
+    font-weight: 500;
+    color: #ff6b73;
+}
+
+
+/* ==========================================================
+   11. SELETORES
+   ========================================================== */
+
+/*
+ * Retira a seta nativa e utiliza um SVG incorporado ao CSS.
+ * O preenchimento à direita reserva espaço para a nova seta.
+ */
+select {
+    appearance: none;
+    -webkit-appearance: none;
+
+    cursor: pointer;
+    padding-right: 40px;
+
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m1 1 5 5 5-5'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+}
+
+/* Aparência das opções nos navegadores que permitem estilização. */
+select option {
+    background: #151515;
+    color: #fff;
+}
+
+
+/* ==========================================================
+   12. CONTROLES DE INCREMENTO E DECREMENTO
+   ========================================================== */
+
+/* Define a referência de posição dos botões sobre o input. */
+.stepper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Reserva espaço para os botões na lateral direita. */
+.stepper input {
+    padding-right: 54px;
+}
+
+/* Empilha os botões de aumentar e diminuir o valor. */
+.stepper-btns {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+    bottom: 5px;
+
+    width: 36px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Aparência de cada botão do controle numérico. */
+.btn-step {
+    flex: 1;
+
+    display: grid;
+    place-items: center;
+
+    cursor: pointer;
+    font-size: .55rem;
+    color: var(--mut);
+
+    background: rgba(255,255,255,.06);
+    border: 0;
+    border-radius: 5px;
+
+    transition: var(--ease);
+}
+
+.btn-step:hover {
+    color: #fff;
+    background: var(--primary);
+}
+
+/* Retorno visual de pressão durante o clique. */
+.btn-step:active {
+    transform: scale(.94);
+}
+
+
+/* ==========================================================
+   13. CAMPO DE PREÇO
+   ========================================================== */
+
+/* Define a referência de posição do símbolo monetário. */
+.prefixo {
+    position: relative;
+}
+
+/* Posiciona o símbolo de moeda dentro da área do campo. */
+.prefixo span {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    font-weight: 700;
+    color: #ff5c63;
+
+    /* Permite clicar no input através do símbolo. */
+    pointer-events: none;
+}
+
+/* Reserva espaço à esquerda para o símbolo monetário. */
+.prefixo input {
+    padding-left: 44px;
+}
+
+/* Destaca visualmente o valor do anúncio. */
+.destaque-preco input {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #ff5c63;
+}
+
+
+/* ==========================================================
+   14. AÇÕES DO FORMULÁRIO
+   ========================================================== */
+
+/*
+ * Mantém as ações próximas à borda inferior durante a rolagem.
+ * safe-area-inset-bottom considera a área reservada do dispositivo.
+ */
+.form-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+
+    margin-top: 6px;
+    padding: 16px 0 calc(16px + env(safe-area-inset-bottom));
+
+    background: linear-gradient(
+        to top,
+        var(--bg) 60%,
+        transparent
+    );
+}
+
+/* Dimensões e alinhamento dos botões principais do formulário. */
+.btn-secundario,
+.btn-primario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-width: 150px;
+    height: 48px;
+    padding: 0 28px;
+
+    cursor: pointer;
+    font-size: .95rem;
+    font-weight: 700;
+
+    border-radius: var(--r-sm);
+    transition: var(--ease);
+}
+
+/* Botão de ação secundária, como cancelar. */
+.btn-secundario {
+    color: var(--mut);
+    background: transparent;
+    border: 1px solid var(--line);
+}
+
+.btn-secundario:hover {
+    color: #fff;
+    background: rgba(255,255,255,.06);
+}
+
+/* Botão principal de salvamento. */
+.btn-primario {
+    color: #fff;
+    border: 0;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        #b80710
+    );
+
+    box-shadow: 0 6px 18px rgba(229,9,20,.35);
+}
+
+/* Aplica o efeito de hover somente quando o botão está habilitado. */
+.btn-primario:hover:not(:disabled) {
+    background: linear-gradient(
+        135deg,
+        var(--primary-h),
+        #cc0a12
+    );
+
+    transform: translateY(-2px);
+}
+
+/* Indica que o botão está indisponível durante uma operação. */
+.btn-primario:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+/* Indicador circular de processamento. */
+.spinner {
+    width: 16px;
+    height: 16px;
+
+    border: 2px solid rgba(255,255,255,.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+
+    animation: gira .7s linear infinite;
+}
+
+
+/* ==========================================================
+   15. ESTADO DE CARREGAMENTO
+   ========================================================== */
+
+/*
+ * Simula blocos de carregamento nos campos.
+ * A classe carregando deve ser aplicada a um ancestral.
+ */
+.carregando .secao input,
+.carregando .secao select,
+.carregando .secao textarea {
+    color: transparent;
+
+    /* Impede interação pelo ponteiro durante esse estado visual. */
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        #17171c 25%,
+        #22222a 50%,
+        #17171c 75%
+    );
+
+    background-size: 200% 100%;
+    animation: brilho 1.3s infinite linear;
+}
+
+
+/* ==========================================================
+   16. NOTIFICAÇÕES TEMPORÁRIAS
+   ========================================================== */
+
+/* Empilha as mensagens no canto inferior direito. */
+.toast-area {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 9999;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/*
+ * Aparência da mensagem.
+ * Começa transparente e deslocada para a transição de entrada.
+ */
+.toast {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    max-width: 360px;
+    padding: 14px 20px;
+
+    font-size: .9rem;
+    font-weight: 600;
+    color: #fff;
+
+    background: #166534;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.55);
+
+    opacity: 0;
+    transform: translateY(16px);
+
+    transition: var(--ease);
+}
+
+/* Variação utilizada para mensagens de erro. */
+.toast.erro {
+    background: #b80710;
+}
+
+/* Exibe a mensagem quando o JavaScript adiciona a classe on. */
+.toast.on {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* ==========================================================
+   17. ANIMAÇÕES
+   ========================================================== */
+
+/*
+ * Entrada com deslocamento vertical.
+ * O estado final utiliza os valores normais do elemento.
+ */
+@keyframes subir {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}
+
+/* Rotação contínua do indicador de processamento. */
+@keyframes gira {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Desloca o gradiente dos campos em carregamento. */
+@keyframes brilho {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+
+/* ==========================================================
+   18. RESPONSIVIDADE — ATÉ 920 PX
+   ========================================================== */
+
+@media (max-width: 920px) {
+    /* Empilha a lateral e o formulário. */
+    .layout {
+        grid-template-columns: 1fr;
+        padding: 20px 14px 40px;
+    }
+
+    /* Apresenta foto e resumo lado a lado, sem posição fixa. */
+    .lateral {
+        position: static;
+
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+}
+
+
+/* ==========================================================
+   19. RESPONSIVIDADE — ATÉ 650 PX
+   ========================================================== */
+
+@media (max-width: 650px) {
+    /* Reduz a barra superior para duas colunas. */
+    .topbar {
+        grid-template-columns: auto 1fr;
+        padding: 0 14px;
+    }
+
+    /* Oculta a marca para liberar espaço na barra. */
+    .marca {
+        display: none;
+    }
+
+    /* Oculta o texto do botão voltar, mantendo o restante. */
+    .voltar span {
+        display: none;
+    }
+
+    .voltar {
+        padding: 0 14px;
+    }
+
+    /* Mantém o indicador de alterações à direita. */
+    .estado-salvo {
+        justify-self: end;
+    }
+
+    /* Empilha foto e resumo. */
+    .lateral {
+        grid-template-columns: 1fr;
+    }
+
+    /* Apresenta um campo por linha. */
+    .input-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Reduz os espaços internos das seções. */
+    .secao {
+        padding: 20px 16px;
+    }
+
+    .form-header h1 {
+        font-size: 1.6rem;
+    }
+
+    /*
+     * Empilha as ações em ordem visual inversa.
+     * A ordem dos elementos no HTML permanece a mesma.
+     */
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    /* Amplia a área de toque dos botões. */
+    .btn-secundario,
+    .btn-primario {
+        width: 100%;
+    }
+
+    /* Ajusta a área das notificações às margens da tela. */
+    .toast-area {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+    }
+}
+
+
+/* ==========================================================
+   20. ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ========================================================== */
+
+/* Reduz a duração dos efeitos conforme a preferência do dispositivo. */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* ==========================================================
+   FIM DA PARTE 2 DE 2 — ARQUIVO ENCERRADO
+   ========================================================== */

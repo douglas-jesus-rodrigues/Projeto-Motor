@@ -1,347 +1,1804 @@
 /* ==========================================================================
-   USUÁRIOS (ADMIN) — MotorFlex Design System (v2.1 com Input de Segurança)
+   MOTORFLEX — ADMINISTRAÇÃO DE USUÁRIOS
+
+   PARTE 1 DE 2
+
+   Organização:
+   1. Variáveis visuais
+   2. Base e acessibilidade
+   3. Ícones
+   4. Cabeçalho
+   5. Conteúdo principal
+   6. Indicadores
+   7. Pesquisa e filtros
+
+   Os seletores existentes foram preservados para manter a integração
+   com o HTML e os eventos do JavaScript.
    ========================================================================== */
+
+
+/* ==========================================================================
+   1. VARIÁVEIS VISUAIS
+   ========================================================================== */
+
 :root {
-    --primary: #ff1f2d;
-    --primary-hover: #e00b18;
-    --primary-glow: rgba(255, 31, 45, 0.22);
-    --bg: #070709;
-    --surface: #101015;
-    --surface-hover: #17171e;
-    --surface-2: #15151c;
-    --text: #f8f8fc;
-    --text-muted: #9494a0;
-    --border: rgba(255, 255, 255, 0.07);
-    --border-hover: rgba(255, 255, 255, 0.16);
-    --radius: 16px;
-    --radius-sm: 10px;
-    --ease: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    
-    --c-admin: #ff4b55;
-    --c-empresa: #f5a524;
-    --c-individual: #38bdf8;
-    
     color-scheme: dark;
+
+    /* Identidade principal da MotorFlex. */
+    --primary: #f2192b;
+    --primary-hover: #cc1020;
+    --primary-glow: rgba(242, 25, 43, 0.18);
+    --primary-soft: rgba(242, 25, 43, 0.1);
+
+    /* Fundos com diferenças sutis para separar os componentes. */
+    --bg: #08090c;
+    --surface: #111319;
+    --surface-hover: #1b1e27;
+    --surface-2: #171a22;
+    --input-bg: #0d0f15;
+
+    /* Textos com maior contraste sobre os fundos escuros. */
+    --text: #f6f7fb;
+    --text-muted: #acb2c1;
+    --text-dim: #858d9f;
+
+    /* Divisórias e estados de interação. */
+    --border: rgba(255, 255, 255, 0.1);
+    --border-hover: rgba(255, 255, 255, 0.22);
+    --focus: #ff8993;
+
+    /* Cores dos tipos de conta. */
+    --c-admin: #ff7a86;
+    --c-empresa: #f8c46a;
+    --c-individual: #71d1fc;
+
+    /* Cores auxiliares para confirmação e falhas. */
+    --success: #a7f3d0;
+    --error: #ffd1d8;
+
+    /* Dimensões compartilhadas. */
+    --radius: 18px;
+    --radius-sm: 11px;
+    --control-height: 48px;
+
+    /* Sombras para separar superfícies sem excesso de brilho. */
+    --shadow:
+        0 16px 44px rgba(0, 0, 0, 0.25);
+
+    --shadow-modal:
+        0 28px 90px rgba(0, 0, 0, 0.55);
+
+    /* Mantida para compatibilidade com regras que usam --ease. */
+    --ease: 180ms cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-[hidden] { display: none !important; }
+
+/* ==========================================================================
+   2. BASE DA PÁGINA
+   ========================================================================== */
+
+/* Inclui bordas e preenchimentos nas dimensões declaradas.
+   Os pseudo-elementos seguem a mesma regra. */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: var(--bg);
+
+    /* Ajuda a manter os elementos focados abaixo do cabeçalho fixo. */
+    scroll-padding-top: 96px;
+}
+
+/* O JavaScript pode usar hidden para controlar avisos e modais. */
+[hidden] {
+    display: none !important;
+}
 
 body {
     min-height: 100vh;
+    min-height: 100svh;
     color: var(--text);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family:
+        "Inter",
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        sans-serif;
+    font-size: 16px;
     line-height: 1.5;
-    background-color: var(--bg);
-    background-image: 
-        radial-gradient(circle at 10% 5%, rgba(255, 31, 45, 0.07) 0%, transparent 45%),
-        radial-gradient(circle at 90% 95%, rgba(56, 189, 248, 0.04) 0%, transparent 45%);
-    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+
+    /* Iluminação discreta, preservando o foco nas informações. */
+    background:
+        radial-gradient(
+            ellipse at 8% 0%,
+            rgba(242, 25, 43, 0.085),
+            transparent 40rem
+        ),
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(56, 189, 248, 0.035),
+            transparent 38rem
+        ),
+        var(--bg);
 }
 
-a { color: inherit; text-decoration: none; }
-button, input { font-family: inherit; }
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-/* ---------- Correção e Alinhamento Global de Ícones ---------- */
-i, span > i, .stat-icone i, .badge i, .btn-acao i, .search-box i, .topnav a i, .voltar i, .hero h1 i, .modal-icone i {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+button,
+input {
+    font: inherit;
+}
+
+button {
+    color: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+    touch-action: manipulation;
+}
+
+::selection {
+    color: #ffffff;
+    background: #9e1724;
+}
+
+/* Destaque consistente durante a navegação pelo teclado.
+   Não depende do efeito de hover do mouse. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+.table-responsive:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
+/* A regra só terá efeito se o JavaScript aplicar uma dessas classes
+   ao abrir uma janela. Não altera o comportamento atual por si só. */
+body.sem-scroll,
+body.modal-aberto {
+    overflow: hidden;
+}
+
+
+/* ==========================================================================
+   3. ALINHAMENTO DOS ÍCONES
+   ========================================================================== */
+
+/* Limita o ajuste aos componentes da página.
+   Evita transformar todos os elementos <i> do site em flex,
+   o que poderia afetar textos ou outras páginas. */
+.stat-icone i,
+.badge i,
+.btn-acao i,
+.search-box i,
+.topnav a i,
+.voltar i,
+.hero h1 i,
+.modal-icone i,
+.toast i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
     font-style: normal;
     line-height: 1;
-    flex-shrink: 0;
 }
 
-/* ---------- Topbar ---------- */
+/* Evita que o desenho do ícone capture o clique no lugar do botão.
+   O evento continua chegando ao elemento interativo que o contém. */
+.btn-acao i,
+.topnav a i,
+.voltar i,
+.chip i,
+.btn-modal i {
+    pointer-events: none;
+}
+
+
+/* ==========================================================================
+   4. CABEÇALHO
+   ========================================================================== */
+
 .topbar {
-    position: sticky; top: 0; z-index: 100; height: 72px; padding: 0 32px;
-    display: flex; align-items: center; justify-content: space-between;
-    background: rgba(7, 7, 9, 0.82); backdrop-filter: blur(16px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    min-height: 72px;
+    padding: 12px clamp(16px, 3vw, 40px);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
     border-bottom: 1px solid var(--border);
+
+    /* Fundo opaco como alternativa para navegadores sem desfoque. */
+    background: #0c0e13;
 }
 
-.logo { 
-    font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; 
-    display: inline-flex; align-items: center; gap: 8px; 
-}
-.logo span { color: var(--primary); }
-.logo small { 
-    color: var(--text-muted); font-size: 0.78rem; font-weight: 500; 
-    letter-spacing: 0.2px; padding-left: 12px; border-left: 1px solid var(--border); 
+/* Aplica a transparência apenas quando o desfoque é suportado. */
+@supports (
+    (backdrop-filter: blur(16px)) or
+    (-webkit-backdrop-filter: blur(16px))
+) {
+    .topbar {
+        background: rgba(8, 9, 12, 0.88);
+        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(16px);
+    }
 }
 
-.topnav { display: flex; align-items: center; gap: 6px; }
+/* Marca e identificação da área administrativa. */
+.logo {
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    font-size: 1.4rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.6px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+/* Informação complementar separada por uma divisória. */
+.logo small {
+    padding-left: 12px;
+    border-left: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+.topnav {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 6px;
+}
+
 .topnav a {
-    display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: var(--radius-sm);
-    color: var(--text-muted); font-size: 0.88rem; font-weight: 500; transition: var(--ease);
+    min-height: 44px;
+    padding: 10px 15px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    transition:
+        color var(--ease),
+        background-color var(--ease),
+        border-color var(--ease);
 }
-.topnav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
 
-/* ---------- Layout Principal ---------- */
-.wrap { max-width: 1200px; margin: 0 auto; padding: 36px 24px 80px; }
+.topnav a:hover {
+    border-color: var(--border);
+    background: rgba(255, 255, 255, 0.045);
+    color: var(--text);
+}
 
+/* Permite sinalizar a página atual com um atributo nativo do HTML. */
+.topnav a[aria-current="page"] {
+    border-color: rgba(242, 25, 43, 0.24);
+    background: var(--primary-soft);
+    color: #ff9da7;
+}
+
+
+/* ==========================================================================
+   5. CONTEÚDO PRINCIPAL
+   ========================================================================== */
+
+.wrap {
+    width: 100%;
+    max-width: 1248px;
+    margin: 0 auto;
+    padding: 30px 24px 72px;
+}
+
+/* Ação de retorno com área confortável para toque. */
 .voltar {
-    display: inline-flex; align-items: center; gap: 8px; margin-bottom: 24px; padding: 8px 16px;
-    font-size: 0.85rem; font-weight: 600; color: var(--text-muted);
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); transition: var(--ease);
+    width: fit-content;
+    min-height: 42px;
+    margin-bottom: 22px;
+    padding: 9px 14px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    font-weight: 650;
+
+    transition:
+        color var(--ease),
+        border-color var(--ease),
+        background-color var(--ease);
 }
-.voltar:hover { color: var(--text); border-color: var(--border-hover); background: var(--surface-hover); transform: translateX(-3px); }
 
-.hero { margin-bottom: 28px; }
-.hero h1 { display: flex; align-items: center; gap: 12px; font-size: 1.8rem; font-weight: 800; letter-spacing: -0.7px; }
-.hero h1 i { color: var(--primary); font-size: 1.35rem; }
-.hero p { color: var(--text-muted); font-size: 0.95rem; margin-top: 6px; max-width: 620px; }
+.voltar:hover {
+    border-color: var(--border-hover);
+    background: var(--surface-hover);
+    color: var(--text);
+}
 
-/* ---------- Cards de Estatísticas (Stats) ---------- */
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 32px; }
+/* Move apenas o ícone, evitando deslocar todo o botão. */
+.voltar i {
+    transition: transform var(--ease);
+}
+
+.voltar:hover i {
+    transform: translateX(-3px);
+}
+
+/* A apresentação permanece compacta para priorizar a listagem. */
+.hero {
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: clamp(1.45rem, 3vw, 2rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+    overflow-wrap: anywhere;
+}
+
+/* Ícone tratado como uma pequena identificação visual da seção. */
+.hero h1 i {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+
+    border: 1px solid rgba(242, 25, 43, 0.2);
+    border-radius: 13px;
+    background: var(--primary-soft);
+
+    color: #ff7886;
+    font-size: 1.15rem;
+}
+
+.hero p {
+    max-width: 66ch;
+    margin-top: 9px;
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    line-height: 1.65;
+}
+
+
+/* ==========================================================================
+   6. INDICADORES DE USUÁRIOS
+   ========================================================================== */
+
+/* min() permite que a grade se ajuste também a larguras menores
+   que o tamanho mínimo desejado dos cards. */
+.stats {
+    display: grid;
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(min(100%, 220px), 1fr)
+        );
+    gap: 14px;
+    margin-bottom: 26px;
+}
+
 .stat {
     --c: var(--text-muted);
-    display: flex; align-items: center; gap: 18px; padding: 22px;
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); 
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25); transition: var(--ease);
+
+    min-width: 0;
+    min-height: 112px;
+    padding: 22px;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.025),
+            transparent 70%
+        ),
+        var(--surface);
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+
+    transition:
+        transform var(--ease),
+        border-color var(--ease),
+        background-color var(--ease);
 }
-.stat:hover { transform: translateY(-3px); border-color: var(--border-hover); background: var(--surface-hover); }
-.stat--admin { --c: var(--c-admin); }
-.stat--empresa { --c: var(--c-empresa); }
-.stat--individual { --c: var(--c-individual); }
+
+/* Cada variação define apenas a cor local do indicador. */
+.stat--admin {
+    --c: var(--c-admin);
+}
+
+.stat--empresa {
+    --c: var(--c-empresa);
+}
+
+.stat--individual {
+    --c: var(--c-individual);
+}
+
+.stat:hover {
+    border-color: var(--border-hover);
+}
+
+/* Evita efeitos de elevação persistentes em dispositivos de toque. */
+@media (hover: hover) and (pointer: fine) {
+    .stat:hover {
+        transform: translateY(-3px);
+    }
+}
 
 .stat-icone {
-    width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px; 
-    display: inline-flex; align-items: center; justify-content: center;
-    color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent);
-    border: 1px solid color-mix(in srgb, var(--c) 28%, transparent);
-}
-.stat-icone i { font-size: 1.3rem !important; }
-.stat div { display: flex; flex-direction: column; gap: 2px; }
-.stat span { color: var(--text-muted); font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; }
-.stat strong { font-size: 1.8rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.5px; color: var(--text); }
+    width: 50px;
+    height: 50px;
+    flex: 0 0 50px;
 
-/* ---------- Ferramentas: Busca e Filtros ---------- */
-.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 
-.search-box { position: relative; flex: 1 1 320px; max-width: 420px; }
-.search-box i { 
-    position: absolute; left: 18px; top: 50%; transform: translateY(-50%); 
-    color: var(--text-muted); pointer-events: none; font-size: 0.95rem !important; 
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    /* Alternativa para navegadores sem color-mix. */
+    background: var(--surface-2);
+    color: var(--c);
 }
+
+.stat-icone i {
+    font-size: 1.2rem;
+}
+
+/* Aplica as cores translúcidas quando a função é suportada. */
+@supports (background: color-mix(in srgb, red 10%, transparent)) {
+    .stat-icone {
+        border-color:
+            color-mix(in srgb, var(--c) 25%, transparent);
+
+        background:
+            color-mix(in srgb, var(--c) 10%, transparent);
+    }
+}
+
+/* Organiza somente o bloco de informações.
+   A exclusão evita colocar o próprio ícone em coluna
+   quando .stat-icone também for uma div. */
+.stat > div:not(.stat-icone) {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.stat span {
+    color: var(--text-muted);
+    font-size: 0.73rem;
+    font-weight: 650;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+/* Dígitos com largura uniforme reduzem deslocamentos
+   quando o JavaScript atualiza as quantidades. */
+.stat strong {
+    color: var(--text);
+    font-size: 1.85rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================================
+   7. PESQUISA E FILTROS
+   ========================================================================== */
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+/* A busca ocupa o espaço disponível até o limite definido. */
+.search-box {
+    position: relative;
+    flex: 1 1 320px;
+    min-width: 0;
+    max-width: 440px;
+}
+
+.search-box i {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+
+    color: var(--text-muted);
+    font-size: 0.95rem;
+
+    /* Permite clicar no input mesmo sobre o desenho do ícone. */
+    pointer-events: none;
+
+    transition: color var(--ease);
+}
+
 .search-box input {
-    width: 100%; height: 48px; padding: 0 18px 0 46px; color: var(--text); font-size: 0.95rem; outline: none;
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); transition: var(--ease);
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
-}
-.search-box input::placeholder { color: #5a5a6a; }
-.search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-glow), inset 0 2px 4px rgba(0,0,0,0.2); }
+    width: 100%;
+    min-width: 0;
+    min-height: var(--control-height);
+    padding: 12px 16px 12px 45px;
 
-.filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    background: var(--input-bg);
+    color: var(--text);
+
+    /* 16px ajuda a evitar zoom automático no foco em aparelhos iOS. */
+    font-size: 16px;
+    line-height: 1.4;
+
+    transition:
+        border-color var(--ease),
+        background-color var(--ease),
+        box-shadow var(--ease);
+}
+
+.search-box input::placeholder {
+    color: var(--text-dim);
+    opacity: 1;
+}
+
+.search-box input:hover {
+    border-color: var(--border-hover);
+}
+
+.search-box input:focus {
+    border-color: var(--primary);
+    background: #11141b;
+    box-shadow: 0 0 0 4px var(--primary-glow);
+}
+
+/* Realça o ícone quando qualquer controle da busca recebe foco. */
+.search-box:focus-within i {
+    color: #ff8190;
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Altura mínima apropriada para uso por toque.
+   min-height evita cortar textos com ampliação de fonte. */
 .chip {
-    height: 42px; padding: 0 18px; cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--text-muted);
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); transition: var(--ease);
+    min-height: 44px;
+    padding: 10px 16px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+
+    color: var(--text-muted);
+    font-size: 0.83rem;
+    font-weight: 650;
+    line-height: 1.3;
+    cursor: pointer;
+
+    transition:
+        color var(--ease),
+        border-color var(--ease),
+        background-color var(--ease),
+        box-shadow var(--ease);
 }
-.chip:hover { color: var(--text); border-color: var(--border-hover); background: var(--surface-hover); }
-.chip.ativo { color: #fff; background: var(--primary); border-color: var(--primary); box-shadow: 0 4px 16px var(--primary-glow); }
 
-.chip:focus-visible, .btn-acao:focus-visible, .voltar:focus-visible, .btn-modal:focus-visible, .modal-input-group input:focus { 
-    outline: 2px solid var(--primary); outline-offset: 2px; 
+.chip:hover:not(:disabled) {
+    border-color: var(--border-hover);
+    background: var(--surface-hover);
+    color: var(--text);
 }
 
-.contador { min-height: 1.4em; margin: 0 4px 14px; color: var(--text-muted); font-size: 0.84rem; font-weight: 500; }
-
-/* ---------- Tabela de Utilizadores ---------- */
-.card { 
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); 
-    overflow: hidden; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35); 
+/* Mantém a classe .ativo utilizada pelo JavaScript.
+   aria-pressed é aceito como indicação adicional do estado. */
+.chip.ativo,
+.chip[aria-pressed="true"] {
+    border-color: #f34251;
+    background: #b81222;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(242, 25, 43, 0.15);
 }
-.table-responsive { overflow-x: auto; }
-.users-table { width: 100%; border-collapse: collapse; text-align: left; }
 
+.chip:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Quantidade de usuários encontrados pela pesquisa.
+   A altura reservada reduz mudanças bruscas no layout. */
+.contador {
+    min-height: 1.5em;
+    margin: 0 2px 14px;
+    color: var(--text-muted);
+    font-size: 0.83rem;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   FIM DA PARTE 1 DE 2
+
+   A parte 2 contém:
+   tabela, cartões no celular, avatares, etiquetas, ações,
+   estados de carregamento, modais, notificações e acessibilidade.
+   ========================================================================== */
+
+/* ==========================================================================
+   8. TABELA DE USUÁRIOS
+   ========================================================================== */
+
+/* Superfície que envolve a tabela no computador. */
+.card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+/* Permite rolagem horizontal quando a tabela não couber.
+   No HTML, tabindex="0" permite focar esta região pelo teclado. */
+.table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #454b5b var(--surface);
+}
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+/* Cabeçalho compacto com contraste suficiente para leitura. */
 .users-table th {
-    padding: 16px 20px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--text-muted); background: var(--surface-2); border-bottom: 1px solid var(--border); white-space: nowrap;
+    padding: 17px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 0.71rem;
+    font-weight: 750;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
-.users-table td { 
-    padding: 16px 20px; font-size: 0.92rem; border-bottom: 1px solid var(--border); vertical-align: middle; 
-    transition: background 0.2s ease;
+
+/* Células com espaçamento vertical para separar cada usuário. */
+.users-table td {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    vertical-align: middle;
 }
-.users-table tbody tr:last-child td { border-bottom: none; }
-.users-table tbody tr { transition: var(--ease); }
-.users-table tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
 
-.th-acoes, .col-acoes { text-align: right; }
-.col-id { color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 500; }
-.col-email { color: var(--text-muted); word-break: break-word; }
+.users-table tbody tr:last-child td {
+    border-bottom: none;
+}
 
-.user { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.users-table tbody tr {
+    transition: background-color var(--ease);
+}
+
+/* Também destaca a linha ao focar um de seus controles. */
+.users-table tbody tr:hover,
+.users-table tbody tr:focus-within {
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.th-acoes,
+.col-acoes {
+    text-align: right;
+}
+
+/* Mantém a largura dos dígitos uniforme para facilitar a leitura. */
+.col-id {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 550;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* Permite quebrar endereços extensos sem alargar a tabela. */
+.col-email {
+    max-width: 280px;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+
+/* ==========================================================================
+   9. IDENTIFICAÇÃO DO USUÁRIO
+   ========================================================================== */
+
+.user {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* A variável --h pode ser definida pelo JavaScript para
+   gerar uma cor diferente para cada avatar de iniciais. */
 .avatar {
-    width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
-    font-size: 0.85rem; font-weight: 800; color: #fff;
-    background: hsl(var(--h, 0) 60% 28%); border: 2px solid hsl(var(--h, 0) 60% 45%);
-    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-}
-.user strong { font-weight: 600; color: var(--text); }
-.voce {
-    margin-left: 8px; padding: 2px 8px; font-style: normal; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent); 
-    border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent); border-radius: 50px;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+    border: 1px solid hsl(var(--h, 0) 48% 46%);
+    border-radius: 13px;
+    background: hsl(var(--h, 0) 38% 23%);
+
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 800;
+    line-height: 1;
 }
 
-/* Badges de tipo */
+/* Compatível com avatares que apresentem uma imagem. */
+.avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.user strong {
+    min-width: 0;
+    color: var(--text);
+    font-size: 0.875rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+/* Evita que blocos internos impeçam a quebra de nomes longos. */
+.user > div {
+    min-width: 0;
+}
+
+/* Identifica a conta que está utilizando o painel. */
+.voce {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 7px;
+    padding: 3px 7px;
+
+    border: 1px solid rgba(242, 25, 43, 0.28);
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: #ff9aa5;
+
+    font-size: 0.62rem;
+    font-style: normal;
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+
+/* ==========================================================================
+   10. ETIQUETAS DOS TIPOS DE CONTA
+   ========================================================================== */
+
 .badge {
     --c: var(--text-muted);
-    display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 50px;
-    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
-    color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent); 
-    border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
-}
-.badge i { font-size: 0.8rem !important; }
-.badge--admin { --c: var(--c-admin); }
-.badge--empresa { --c: var(--c-empresa); }
-.badge--individual { --c: var(--c-individual); }
 
-/* Botões de ação */
-.col-acoes { white-space: nowrap; }
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 6px 10px;
+
+    /* Valores alternativos para navegadores sem color-mix. */
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--c);
+
+    font-size: 0.68rem;
+    font-weight: 750;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.badge i {
+    font-size: 0.76rem;
+}
+
+.badge--admin {
+    --c: var(--c-admin);
+}
+
+.badge--empresa {
+    --c: var(--c-empresa);
+}
+
+.badge--individual {
+    --c: var(--c-individual);
+}
+
+/* Deriva o fundo e a borda da cor de cada tipo de conta. */
+@supports (background: color-mix(in srgb, red 10%, transparent)) {
+    .badge {
+        border-color:
+            color-mix(in srgb, var(--c) 24%, transparent);
+
+        background:
+            color-mix(in srgb, var(--c) 9%, transparent);
+    }
+}
+
+
+/* ==========================================================================
+   11. AÇÕES POR USUÁRIO
+   ========================================================================== */
+
+.col-acoes {
+    white-space: nowrap;
+}
+
+/* Área mínima de 44px para facilitar o uso em telas de toque. */
 .btn-acao {
-    display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 36px; padding: 0 14px; cursor: pointer;
-    font-size: 0.8rem; font-weight: 600; color: var(--text); background: var(--surface-2);
-    border: 1px solid var(--border); border-radius: var(--radius-sm); transition: var(--ease);
+    min-height: 44px;
+    padding: 10px 12px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    color: var(--text);
+
+    font-size: 0.78rem;
+    font-weight: 650;
+    line-height: 1.3;
+    cursor: pointer;
+
+    transition:
+        color var(--ease),
+        background-color var(--ease),
+        border-color var(--ease),
+        transform var(--ease),
+        box-shadow var(--ease);
 }
-.btn-acao i { font-size: 0.85rem !important; }
-.btn-acao + .btn-acao { margin-left: 8px; }
-.btn-acao:active { transform: scale(0.96); }
 
-.btn-mudar:hover { border-color: var(--c-individual); color: var(--c-individual); background: rgba(56, 189, 248, 0.08); }
-.btn-excluir:hover { border-color: var(--primary); color: #fff; background: var(--primary); box-shadow: 0 4px 12px var(--primary-glow); }
-
-.btn-acao:disabled { opacity: 0.3; cursor: not-allowed; transform: none; box-shadow: none; }
-.btn-acao:disabled:hover { border-color: var(--border); color: var(--text); background: var(--surface-2); }
-
-/* Estados (vazio / erro / carregando) */
-.estado td { padding: 64px 20px; text-align: center; color: var(--text-muted); }
-.vazio i { display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px; font-size: 2.2rem; color: #3a3a48; }
-.vazio .btn-acao { margin-top: 16px; }
-
-.skeleton { 
-    display: block; height: 14px; border-radius: 6px; 
-    background: linear-gradient(90deg, #16161c 25%, #22222d 50%, #16161c 75%); 
-    background-size: 200% 100%; animation: shimmer 1.4s infinite linear; 
+.btn-acao i {
+    font-size: 0.85rem;
 }
-.skeleton--avatar { width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; }
-@keyframes shimmer { to { background-position: -200% 0; } }
 
-/* ---------- Modal de Confirmação com Senha ---------- */
-.modal-overlay { 
-    position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; 
-    padding: 20px; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(8px); animation: fade 0.25s ease; 
+/* Espaço entre botões consecutivos dentro da célula. */
+.btn-acao + .btn-acao {
+    margin-left: 6px;
 }
-.modal { 
-    width: 100%; max-width: 440px; padding: 36px 30px; text-align: center; 
-    background: #121218; border: 1px solid var(--border); border-radius: 22px; 
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255,255,255,0.05) inset; 
-    animation: pop 0.3s cubic-bezier(0.16, 1, 0.3, 1); 
-}
-.modal-icone { 
-    width: 60px; height: 60px; margin: 0 auto 18px; border-radius: 50%; 
-    display: inline-flex; align-items: center; justify-content: center; 
-    font-size: 1.4rem; color: var(--primary); background: rgba(255, 31, 45, 0.1); 
-    border: 1px solid rgba(255, 31, 45, 0.3); 
-}
-.modal h3 { font-size: 1.35rem; margin-bottom: 8px; font-weight: 700; letter-spacing: -0.4px; }
-.modal p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; line-height: 1.5; }
 
-/* Grupo de Input de Senha no Modal */
+.btn-acao:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+/* Alteração do tipo de conta. */
+.btn-mudar:hover:not(:disabled) {
+    border-color: rgba(113, 209, 252, 0.48);
+    background: rgba(56, 189, 248, 0.08);
+    color: var(--c-individual);
+}
+
+/* Exclusão apresentada como ação de atenção.
+   O CSS apenas define a aparência; a autorização depende do servidor. */
+.btn-excluir {
+    color: #ff9ba6;
+}
+
+.btn-excluir:hover:not(:disabled) {
+    border-color: rgba(255, 122, 134, 0.5);
+    background: #48151f;
+    color: #ffd1d8;
+}
+
+/* Mantém o estado desativado consistente mesmo com o mouse sobre ele. */
+.btn-acao:disabled {
+    border-color: var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* ==========================================================================
+   12. ESTADOS VAZIO, ERRO E CARREGAMENTO
+   ========================================================================== */
+
+.estado td {
+    padding: 56px 24px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.vazio {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.vazio i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    color: #7c8598;
+    font-size: 2rem;
+}
+
+.vazio .btn-acao {
+    margin-top: 16px;
+}
+
+/* Bloco provisório enquanto o JavaScript carrega os dados. */
+.skeleton {
+    display: block;
+    width: 100%;
+    height: 14px;
+    border-radius: 6px;
+
+    background: linear-gradient(
+        90deg,
+        #1a1d26 25%,
+        #292e3b 50%,
+        #1a1d26 75%
+    );
+
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite linear;
+}
+
+/* Variação que ocupa o espaço do avatar. */
+.skeleton--avatar {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    border-radius: 13px;
+}
+
+
+/* ==========================================================================
+   13. MODAL DE CONFIRMAÇÃO
+   Mantém o atributo hidden como mecanismo de ocultação.
+   ========================================================================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    background: rgba(3, 5, 9, 0.87);
+    animation: fade 180ms ease-out;
+}
+
+/* Aplica o desfoque quando houver suporte no navegador. */
+@supports (
+    (backdrop-filter: blur(10px)) or
+    (-webkit-backdrop-filter: blur(10px))
+) {
+    .modal-overlay {
+        background: rgba(3, 5, 9, 0.76);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+}
+
+.modal {
+    width: 100%;
+    max-width: 460px;
+    max-height: calc(100vh - 40px);
+    max-height: calc(100svh - 40px);
+
+    overflow-y: auto;
+    padding: 32px 28px;
+
+    border: 1px solid var(--border-hover);
+    border-radius: 24px;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.025),
+            transparent 60%
+        ),
+        var(--surface);
+
+    box-shadow: var(--shadow-modal);
+    text-align: center;
+    animation: pop 220ms cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+/* Identificação visual da ação que será confirmada. */
+.modal-icone {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 18px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(242, 25, 43, 0.25);
+    border-radius: 18px;
+    background: var(--primary-soft);
+    color: #ff8491;
+    font-size: 1.35rem;
+}
+
+.modal h3 {
+    margin-bottom: 10px;
+    color: var(--text);
+    font-size: 1.35rem;
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+}
+
+.modal p {
+    margin-bottom: 22px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================================
+   14. SENHA DE CONFIRMAÇÃO
+   A senha e a permissão administrativa precisam ser verificadas no servidor.
+   ========================================================================== */
+
 .modal-input-group {
     margin-bottom: 24px;
     text-align: left;
 }
+
 .modal-input-group label {
     display: block;
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--text-muted);
     margin-bottom: 8px;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
+    color: #d2d7e2;
+    font-size: 0.8rem;
+    font-weight: 650;
+    line-height: 1.5;
 }
+
 .modal-input-group input {
     width: 100%;
-    height: 46px;
-    padding: 0 16px;
-    color: var(--text);
-    font-size: 0.95rem;
-    background: #09090c;
+    min-width: 0;
+    min-height: var(--control-height);
+    padding: 12px 15px;
+
     border: 1px solid var(--border);
     border-radius: var(--radius-sm);
-    outline: none;
-    transition: var(--ease);
+    background: var(--input-bg);
+    color: var(--text);
+
+    /* Evita o zoom automático em muitos navegadores móveis. */
+    font-size: 16px;
+    line-height: 1.4;
+
+    transition:
+        border-color var(--ease),
+        background-color var(--ease),
+        box-shadow var(--ease);
 }
-.modal-input-group input::placeholder { color: #5a5a6a; }
+
+.modal-input-group input::placeholder {
+    color: var(--text-dim);
+    opacity: 1;
+}
+
+.modal-input-group input:hover:not(:disabled) {
+    border-color: var(--border-hover);
+}
+
 .modal-input-group input:focus {
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px var(--primary-glow);
+    background: #11141b;
+    box-shadow: 0 0 0 4px var(--primary-glow);
 }
 
-.modal-botoes { display: flex; gap: 12px; }
-
-.btn-modal { 
-    flex: 1; padding: 13px 20px; border-radius: 12px; font-weight: 700; font-size: 0.91rem; 
-    cursor: pointer; transition: var(--ease); border: 1px solid transparent; color: #fff; 
+/* Pode ser acionado pelo JavaScript com aria-invalid="true". */
+.modal-input-group input[aria-invalid="true"] {
+    border-color: #ff8993;
 }
-.btn-cinza { background: #1c1c26; border-color: rgba(255,255,255,0.06); }
-.btn-cinza:hover { background: #262634; }
-.btn-primario { background: #2b6fd6; }
-.btn-primario:hover { background: #2358ab; box-shadow: 0 4px 14px rgba(43, 111, 214, 0.3); }
-.btn-perigo { background: var(--primary); box-shadow: 0 4px 16px var(--primary-glow); }
-.btn-perigo:hover { background: var(--primary-hover); }
 
-@keyframes fade { from { opacity: 0; } }
-@keyframes pop { from { opacity: 0; transform: translateY(16px) scale(0.96); } }
+.modal-input-group input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
 
-/* ---------- Avisos (Toasts) ---------- */
-.toast-area { position: fixed; bottom: 28px; right: 28px; z-index: 2000; display: flex; flex-direction: column; gap: 12px; pointer-events: none; }
+/* Mantém o texto legível quando o navegador preenche a senha. */
+.modal-input-group input:-webkit-autofill,
+.modal-input-group input:-webkit-autofill:hover,
+.modal-input-group input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--text);
+    caret-color: var(--text);
+    -webkit-box-shadow:
+        0 0 0 1000px var(--input-bg) inset;
+}
+
+
+/* ==========================================================================
+   15. BOTÕES DO MODAL
+   ========================================================================== */
+
+.modal-botoes {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-modal {
+    min-width: 0;
+    min-height: 48px;
+    flex: 1;
+    padding: 12px 16px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: #ffffff;
+
+    font-size: 0.875rem;
+    font-weight: 750;
+    line-height: 1.4;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+
+    transition:
+        background-color var(--ease),
+        border-color var(--ease),
+        box-shadow var(--ease),
+        opacity var(--ease);
+}
+
+/* Cancelamento e ações secundárias. */
+.btn-cinza {
+    border-color: var(--border);
+    background: #20242f;
+    color: #e0e4ee;
+}
+
+.btn-cinza:hover:not(:disabled) {
+    border-color: var(--border-hover);
+    background: #2a2f3d;
+}
+
+/* Confirmação da alteração do tipo de usuário. */
+.btn-primario {
+    border-color: rgba(135, 185, 255, 0.18);
+    background: #235fba;
+}
+
+.btn-primario:hover:not(:disabled) {
+    background: #1d509e;
+    box-shadow: 0 6px 18px rgba(35, 95, 186, 0.18);
+}
+
+/* Confirmação de uma ação destrutiva. */
+.btn-perigo {
+    background: #c41425;
+    box-shadow: 0 6px 18px rgba(196, 20, 37, 0.18);
+}
+
+.btn-perigo:hover:not(:disabled) {
+    background: #a8101f;
+}
+
+.btn-modal:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Estado opcional, utilizado se o JavaScript informar aria-busy.
+   O bloqueio de novos envios também deve ocorrer no JavaScript. */
+.btn-modal[aria-busy="true"] {
+    cursor: wait;
+}
+
+.btn-modal[aria-busy="true"]::after {
+    content: "";
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: girar 700ms linear infinite;
+}
+
+
+/* ==========================================================================
+   16. NOTIFICAÇÕES
+   ========================================================================== */
+
+.toast-area {
+    position: fixed;
+    right: max(20px, env(safe-area-inset-right));
+    bottom: max(20px, env(safe-area-inset-bottom));
+    z-index: 2000;
+
+    width: min(400px, calc(100% - 32px));
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    /* A área vazia não bloqueia os elementos abaixo. */
+    pointer-events: none;
+}
+
 .toast {
-    pointer-events: auto; display: inline-flex; align-items: center; gap: 12px; padding: 15px 22px; border-radius: 14px; 
-    color: #fff; font-weight: 600; font-size: 0.9rem; background: #10b981; 
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255,255,255,0.1) inset; 
-    opacity: 0; transform: translateY(20px); transition: var(--ease);
-}
-.toast i { font-size: 1rem !important; }
-.toast--erro { background: var(--primary); box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255,255,255,0.1) inset, 0 0 20px var(--primary-glow); }
-.toast.visivel { opacity: 1; transform: translateY(0); }
+    min-width: 0;
+    padding: 15px 18px;
 
-/* ---------- Responsivo: Tabela vira cartões mobile nativos ---------- */
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    border-radius: 14px;
+    background: #102c23;
+    color: var(--success);
+
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+
+    /* Só recebe cliques depois de ficar visível. */
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+
+    transition:
+        opacity var(--ease),
+        visibility var(--ease),
+        transform var(--ease);
+}
+
+.toast i {
+    font-size: 1rem;
+}
+
+/* Permite quebra de mensagens longas dentro do flex. */
+.toast > span,
+.toast > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.toast--erro {
+    border-color: rgba(255, 122, 134, 0.35);
+    background: #35131c;
+    color: var(--error);
+}
+
+.toast.visivel {
+    pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+/* ==========================================================================
+   17. ANIMAÇÕES
+   ========================================================================== */
+
+@keyframes shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+@keyframes fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ==========================================================================
+   18. TABLETS E CELULARES
+   A tabela utiliza os atributos data-label já previstos no código original.
+   ========================================================================== */
+
 @media (max-width: 820px) {
-    .topbar { padding: 0 16px; }
-    .logo small { display: none; }
-    .topnav a span { display: none; }
-    .wrap { padding: 20px 16px 60px; }
-    .hero h1 { font-size: 1.45rem; }
+    .topbar {
+        min-height: 66px;
+        padding: 10px 16px;
+        gap: 12px;
+    }
 
-    .users-table thead { display: none; }
-    .users-table, .users-table tbody, .users-table tr, .users-table td { display: block; width: 100%; }
-    
-    .users-table tbody tr { 
-        padding: 16px; margin-bottom: 12px; background: var(--surface); 
-        border: 1px solid var(--border); border-radius: var(--radius); 
-        box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    .logo small {
+        display: none;
     }
-    .users-table tbody tr:hover { background: var(--surface); }
-    
-    .users-table td { 
-        display: flex; align-items: center; justify-content: space-between; gap: 12px; 
-        padding: 8px 0; border: none; text-align: right; 
+
+    .topnav a {
+        min-width: 44px;
+        padding: 10px;
     }
-    .users-table td::before { 
-        content: attr(data-label); flex-shrink: 0; font-size: 0.72rem; font-weight: 700; 
-        letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); 
+
+    .topnav a span {
+        display: none;
     }
-    .users-table td[data-label="Usuário"] { padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
-    .users-table td.col-acoes { justify-content: flex-end; padding-top: 14px; border-top: 1px solid var(--border); margin-top: 6px; }
-    .users-table td.col-acoes::before { display: none; }
-    
-    .estado td { display: block; text-align: center; }
-    .estado td::before { display: none; }
-    .toast-area { left: 16px; right: 16px; bottom: 16px; }
+
+    .wrap {
+        padding: 22px 16px 56px;
+    }
+
+    .hero {
+        margin-bottom: 20px;
+    }
+
+    .hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .hero p {
+        font-size: 0.875rem;
+    }
+
+    /* Ocupa toda a linha antes dos filtros. */
+    .search-box {
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+    .filtros {
+        width: 100%;
+    }
+
+    .chip {
+        flex: 1 1 auto;
+    }
+
+    /* Remove a superfície externa para separar os cartões. */
+    .card {
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .table-responsive {
+        overflow-x: visible;
+    }
+
+    /* Mantém os títulos de coluna no documento,
+       retirando-os apenas da apresentação visual. */
+    .users-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .users-table,
+    .users-table tbody,
+    .users-table tbody tr,
+    .users-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .users-table tbody tr {
+        margin-bottom: 12px;
+        padding: 16px;
+
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .users-table tbody tr:last-child {
+        margin-bottom: 0;
+    }
+
+    .users-table tbody tr:hover,
+    .users-table tbody tr:focus-within {
+        background: var(--surface);
+    }
+
+    /* Duas colunas: identificação do campo e seu valor.
+       A coluna flexível pode encolher para acomodar e-mails. */
+    .users-table td {
+        display: grid;
+        grid-template-columns: minmax(68px, 0.35fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 12px;
+
+        padding: 10px 0;
+        border: none;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    /* Recupera o nome da coluna pelo atributo do HTML. */
+    .users-table td::before {
+        content: attr(data-label);
+        min-width: 0;
+        color: var(--text-muted);
+        font-size: 0.67rem;
+        font-weight: 700;
+        line-height: 1.5;
+        letter-spacing: 0.06em;
+        text-align: left;
+        text-transform: uppercase;
+    }
+
+    .users-table td[data-label="Usuário"] {
+        margin-bottom: 6px;
+        padding-top: 0;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .user {
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .user strong {
+        font-size: 0.85rem;
+    }
+
+    .col-email {
+        max-width: none;
+    }
+
+    .users-table td .badge {
+        justify-self: end;
+        width: fit-content;
+        max-width: 100%;
+    }
+
+    /* Permite que o marcador “Você” desça quando necessário. */
+    .voce {
+        margin-top: 3px;
+    }
+
+    /* As ações podem quebrar de linha sem gerar rolagem lateral. */
+    .users-table td.col-acoes {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+
+        margin-top: 6px;
+        padding-top: 16px;
+        padding-bottom: 0;
+        border-top: 1px solid var(--border);
+        white-space: normal;
+    }
+
+    .users-table td.col-acoes::before {
+        display: none;
+    }
+
+    /* O gap passa a controlar a distância entre os botões. */
+    .col-acoes .btn-acao + .btn-acao {
+        margin-left: 0;
+    }
+
+    /* Estados vazio/erro continuam centralizados. */
+    .users-table .estado td {
+        display: block;
+        padding: 32px 12px;
+        text-align: center;
+    }
+
+    .users-table .estado td::before {
+        display: none;
+    }
+
+    .toast-area {
+        left: 16px;
+        right: 16px;
+        bottom: max(16px, env(safe-area-inset-bottom));
+        width: auto;
+    }
 }
+
+
+/* ==========================================================================
+   19. CELULARES MENORES
+   ========================================================================== */
+
+@media (max-width: 480px) {
+    .wrap {
+        padding-inline: 14px;
+    }
+
+    .logo {
+        font-size: 1.25rem;
+    }
+
+    .topnav {
+        gap: 2px;
+    }
+
+    .hero h1 {
+        gap: 10px;
+        font-size: 1.35rem;
+    }
+
+    .hero h1 i {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+        border-radius: 11px;
+        font-size: 1rem;
+    }
+
+    .stats {
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .stat {
+        min-height: 96px;
+        padding: 18px;
+        gap: 14px;
+    }
+
+    .stat strong {
+        font-size: 1.65rem;
+    }
+
+    .chip {
+        padding-inline: 12px;
+        font-size: 0.78rem;
+    }
+
+    .users-table tbody tr {
+        padding: 14px;
+    }
+
+    /* Evita reduzir demais o espaço do nome e do avatar. */
+    .users-table td[data-label="Usuário"] {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        text-align: left;
+    }
+
+    .users-table td[data-label="Usuário"] .user {
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .col-acoes .btn-acao {
+        flex: 1 1 120px;
+    }
+
+    .modal-overlay {
+        padding: 14px;
+    }
+
+    .modal {
+        max-height: calc(100vh - 28px);
+        max-height: calc(100svh - 28px);
+        padding: 26px 20px;
+        border-radius: 20px;
+    }
+
+    .modal h3 {
+        font-size: 1.2rem;
+    }
+
+    .modal-botoes {
+        flex-direction: column;
+    }
+
+    .modal-botoes .btn-modal {
+        flex: auto;
+        width: 100%;
+    }
+}
+
+
+/* ==========================================================================
+   20. POUCA ALTURA DISPONÍVEL
+   Evita cortar o topo dos modais em modo paisagem.
+   ========================================================================== */
+
+@media (max-height: 560px) {
+    .modal-overlay {
+        align-items: flex-start;
+    }
+}
+
+
+/* ==========================================================================
+   21. ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .stat:hover,
+    .voltar:hover i,
+    .btn-acao:active {
+        transform: none;
+    }
 }
+
+
+/* ==========================================================================
+   22. ACESSIBILIDADE — CORES FORÇADAS
+   Preserva contornos e estados em modos de alto contraste do sistema.
+   ========================================================================== */
+
+@media (forced-colors: active) {
+    .stat,
+    .card,
+    .badge,
+    .avatar,
+    .chip,
+    .btn-acao,
+    .btn-modal,
+    .modal,
+    .toast {
+        border: 1px solid CanvasText;
+        box-shadow: none;
+    }
+
+    .chip.ativo,
+    .chip[aria-pressed="true"] {
+        border: 2px solid Highlight;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+        outline: 3px solid Highlight;
+    }
+}
+
+/* ==========================================================================
+   FIM DA PARTE 2 DE 2 — CSS COMPLETO
+   ========================================================================== */

@@ -1,8 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!-- Permite exibir acentos e caracteres especiais. -->
     <meta charset="UTF-8">
 
+    <!-- viewport-fit permite considerar as áreas seguras
+         de celulares quando o CSS utiliza env(safe-area-inset-*). -->
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0, viewport-fit=cover"
@@ -20,12 +23,14 @@
 
     <title>Mensagens | MotorFlex</title>
 
+    <!-- Ícone da aba do navegador. -->
     <link
         rel="icon"
         type="image/x-icon"
         href="/imagens/favicon.ico"
     >
 
+    <!-- Antecipa as conexões utilizadas pelas fontes. -->
     <link
         rel="preconnect"
         href="https://fonts.googleapis.com"
@@ -42,30 +47,38 @@
         rel="stylesheet"
     >
 
+    <!-- Biblioteca de ícones. -->
     <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     >
 
+    <!-- Estilos compartilhados carregam primeiro. -->
     <link
         rel="stylesheet"
         href="../css/index.css"
     >
 
+    <!-- Os estilos específicos do chat carregam depois,
+         permitindo especializar as regras compartilhadas. -->
     <link
         rel="stylesheet"
         href="../css/mensagens.css"
     >
 </head>
 
+<!-- A classe permite limitar os estilos do chat a esta página. -->
 <body class="chat-page">
 
-    <!-- ==================================================
-         CABEÇALHO
-         ================================================== -->
+    <!-- ==========================================================
+         1. CABEÇALHO
+         ========================================================== -->
 
     <header class="header">
-        <nav class="navbar">
+        <nav
+            class="navbar"
+            aria-label="Navegação principal"
+        >
             <div class="logo">
                 <a
                     href="/pages/index.html"
@@ -76,6 +89,8 @@
                 </a>
             </div>
 
+            <!-- O JavaScript pode atualizar o destino e o texto
+                 conforme a origem do acesso ou o tipo de conta. -->
             <a
                 href="/pages/catalogo.html"
                 id="btnVoltar"
@@ -93,9 +108,14 @@
         </nav>
     </header>
 
-    <!-- ==================================================
-         CONTEÚDO PRINCIPAL
-         ================================================== -->
+
+    <!-- ==========================================================
+         2. ESTRUTURA PRINCIPAL DO CHAT
+
+         O CSS organiza a lista lateral e a conversa.
+         O JavaScript pode alterar classes de chatWrapper para
+         controlar a navegação entre essas áreas no celular.
+         ========================================================== -->
 
     <main class="container chat-main-container">
         <div
@@ -103,9 +123,9 @@
             id="chatWrapper"
         >
 
-            <!-- ==========================================
-                 BARRA DE CONVERSAS
-                 ========================================== -->
+            <!-- ==================================================
+                 3. BARRA LATERAL DE CONVERSAS
+                 ================================================== -->
 
             <aside
                 class="chat-sidebar"
@@ -115,6 +135,7 @@
                     <div class="chat-sidebar-titulo">
                         <h1>Conversas</h1>
 
+                        <!-- Atualizado com a quantidade de conversas. -->
                         <span
                             class="chat-badge-count"
                             id="totalConversas"
@@ -124,6 +145,8 @@
                         </span>
                     </div>
 
+                    <!-- Abre o modal de pesquisa de contas.
+                         O controle de foco depende do mensagens.js. -->
                     <button
                         type="button"
                         id="btnNovaConversa"
@@ -138,6 +161,9 @@
                     </button>
                 </div>
 
+
+                <!-- Pesquisa dentro das conversas já listadas.
+                     A busca por novas contas fica no modal. -->
                 <div class="chat-search-box">
                     <i
                         class="fa-solid fa-magnifying-glass"
@@ -153,6 +179,12 @@
                     >
                 </div>
 
+
+                <!-- Filtros preservados com os valores usados pelo JS.
+
+                     Como utilizam o padrão de abas, o JavaScript
+                     deve atualizar aria-selected e implementar
+                     a navegação apropriada pelo teclado. -->
                 <div
                     class="chat-filtros"
                     role="tablist"
@@ -177,6 +209,7 @@
                     >
                         Não lidas
 
+                        <!-- Exibido quando houver itens não lidos. -->
                         <span
                             id="totalNaoLidas"
                             class="filtro-contador"
@@ -187,6 +220,10 @@
                     </button>
                 </div>
 
+
+                <!-- Recebe as conversas renderizadas pelo JavaScript.
+                     O carregamento deve ser substituído pela lista,
+                     pelo estado vazio ou por uma mensagem de erro. -->
                 <div
                     class="conversas-list"
                     id="conversasList"
@@ -198,9 +235,10 @@
                 </div>
             </aside>
 
-            <!-- ==========================================
-                 ÁREA DA CONVERSA
-                 ========================================== -->
+
+            <!-- ==================================================
+                 4. ÁREA DA CONVERSA
+                 ================================================== -->
 
             <section
                 class="chat-content-area"
@@ -208,8 +246,7 @@
                 aria-label="Mensagens da conversa"
             >
 
-                <!-- Estado sem conversa selecionada -->
-
+                <!-- Estado inicial: nenhuma conversa selecionada. -->
                 <div
                     class="chat-empty-state"
                     id="chatEmptyState"
@@ -229,17 +266,23 @@
                     </p>
                 </div>
 
-                <!-- Conversa selecionada -->
 
+                <!-- Inicialmente oculto.
+                     O JavaScript deve alternar este bloco e o estado
+                     vazio ao abrir ou fechar uma conversa. -->
                 <div
                     class="chat-active-box"
                     id="chatActiveBox"
                     hidden
                 >
 
-                    <!-- Cabeçalho da conversa -->
+                    <!-- ==========================================
+                         IDENTIFICAÇÃO DO DESTINATÁRIO
+                         ========================================== -->
 
                     <div class="chat-header-info">
+
+                        <!-- Retorna à lista de conversas no celular. -->
                         <button
                             type="button"
                             class="btn-lista"
@@ -253,6 +296,7 @@
                             ></i>
                         </button>
 
+                        <!-- Avatar decorativo: o nome aparece ao lado. -->
                         <span
                             class="av av-md"
                             id="chatAvatar"
@@ -264,6 +308,9 @@
                                 Nome do usuário
                             </h2>
 
+                            <!-- Referência da conversa.
+                                 O JavaScript pode atualizar o conteúdo
+                                 conforme os dados disponíveis. -->
                             <span
                                 class="chat-veiculo-ref"
                                 id="chatVeiculoRef"
@@ -273,16 +320,26 @@
                                     aria-hidden="true"
                                 ></i>
 
-                                <span>
-                                    Conversa direta
-                                </span>
+                                <span>Conversa direta</span>
                             </span>
                         </div>
                     </div>
 
-                    <!-- Mensagens -->
+
+                    <!-- ==========================================
+                         HISTÓRICO DE MENSAGENS
+                         ========================================== -->
 
                     <div class="chat-messages-wrap">
+
+                        <!-- O JavaScript insere o histórico neste bloco.
+
+                             Textos recebidos devem ser renderizados
+                             com segurança para impedir a execução
+                             de HTML enviado por outros usuários.
+
+                             A API e o Socket.IO devem conferir se
+                             o usuário participa da conversa. -->
                         <div
                             class="chat-messages-scroll"
                             id="chatMessagesScroll"
@@ -290,6 +347,8 @@
                             aria-label="Histórico de mensagens"
                         ></div>
 
+                        <!-- Exibido quando o usuário estiver distante
+                             das mensagens mais recentes. -->
                         <button
                             type="button"
                             class="btn-baixo"
@@ -312,7 +371,13 @@
                         </button>
                     </div>
 
-                    <!-- Respostas rápidas -->
+
+                    <!-- ==========================================
+                         RESPOSTAS RÁPIDAS E EMOJIS
+
+                         Os botões e as opções internas são criados
+                         pelo mensagens.js conforme sua implementação.
+                         ========================================== -->
 
                     <div
                         class="respostas-rapidas"
@@ -320,21 +385,27 @@
                         hidden
                     ></div>
 
-                    <!-- Emojis -->
-
                     <div
                         class="emoji-panel"
                         id="emojiPanel"
                         hidden
                     ></div>
 
-                    <!-- Formulário de envio -->
+
+                    <!-- ==========================================
+                         FORMULÁRIO DE ENVIO
+
+                         O JavaScript deve interceptar o submit,
+                         validar a mensagem e confirmar o envio
+                         pela resposta da API ou do Socket.IO.
+                         ========================================== -->
 
                     <form
                         class="chat-input-form"
                         id="chatForm"
                         autocomplete="off"
                     >
+                        <!-- Abre ou fecha as respostas rápidas. -->
                         <button
                             type="button"
                             class="btn-icone"
@@ -348,6 +419,7 @@
                             ></i>
                         </button>
 
+                        <!-- Abre ou fecha o painel de emojis. -->
                         <button
                             type="button"
                             class="btn-icone"
@@ -361,6 +433,12 @@
                             ></i>
                         </button>
 
+                        <!-- Inicialmente desativado.
+                             O JS libera o campo após selecionar
+                             uma conversa válida.
+
+                             O limite também deve ser conferido
+                             pelo servidor. -->
                         <textarea
                             id="inputMensagem"
                             rows="1"
@@ -385,6 +463,8 @@
                         </button>
                     </form>
 
+                    <!-- Informa falhas e estados da conversa
+                         sem exigir mudança de foco. -->
                     <div
                         id="chatFeedback"
                         class="chat-feedback"
@@ -396,9 +476,22 @@
         </div>
     </main>
 
-    <!-- ==================================================
-         MODAL PARA PESQUISAR CONTAS
-         ================================================== -->
+    <!-- FIM DA PARTE 1 DE 2.
+
+         A parte 2 continua aqui com os três modais,
+         notificações, Socket.IO e mensagens.js.
+
+         Não feche body ou html neste ponto. -->
+    
+        <!-- ==========================================================
+         5. MODAL PARA PESQUISAR CONTAS
+
+         O JavaScript deve controlar hidden e aria-hidden juntos:
+         ao abrir, remover hidden e definir aria-hidden="false".
+
+         Também deve gerenciar o foco, permitir fechar com Escape
+         e devolver o foco ao botão que abriu a janela.
+         ========================================================== -->
 
     <div
         id="modalNovaConversa"
@@ -448,6 +541,9 @@
                     aria-hidden="true"
                 ></i>
 
+                <!-- O limite mínimo indicado no placeholder
+                     precisa ser implementado no JavaScript
+                     e conferido pela API. -->
                 <input
                     type="search"
                     id="inputBuscaUsuarios"
@@ -457,6 +553,13 @@
                 >
             </div>
 
+            <!-- Recebe os resultados da pesquisa.
+
+                 A exclusão de administradores dos resultados deve
+                 ocorrer na API, e não apenas na interface.
+
+                 A reutilização de uma conversa existente entre
+                 duas contas depende da lógica do servidor. -->
             <div
                 id="listaUsuariosBusca"
                 class="lista-usuarios-busca"
@@ -465,9 +568,14 @@
         </div>
     </div>
 
-    <!-- ==================================================
-         MODAL DE OPÇÕES DA MENSAGEM
-         ================================================== -->
+
+    <!-- ==========================================================
+         6. MODAL DE EXCLUSÃO DE MENSAGEM
+
+         Os botões representam ações diferentes.
+         As permissões e os efeitos reais devem ser verificados
+         pelo servidor antes de confirmar a operação.
+         ========================================================== -->
 
     <div
         id="modalDeleteMsg"
@@ -498,6 +606,12 @@
             </p>
 
             <div class="modal-delete-acoes">
+
+                <!-- O servidor deve conferir a autoria da mensagem
+                     e as regras de exclusão para todos.
+
+                     Quando autorizado, o evento em tempo real
+                     deve atualizar os demais participantes. -->
                 <button
                     type="button"
                     id="btnDeleteParaTodos"
@@ -511,6 +625,8 @@
                     Apagar para todos
                 </button>
 
+                <!-- Deve afetar apenas a visualização do usuário
+                     autenticado, conforme a implementação da API. -->
                 <button
                     type="button"
                     id="btnDeleteParaMim"
@@ -524,6 +640,7 @@
                     Apagar para mim
                 </button>
 
+                <!-- Fecha o modal sem executar a exclusão. -->
                 <button
                     type="button"
                     id="btnDeleteCancelar"
@@ -535,9 +652,14 @@
         </div>
     </div>
 
-    <!-- ==================================================
-         MODAL PARA REMOVER PESSOA DA LISTA
-         ================================================== -->
+
+    <!-- ==========================================================
+         7. MODAL PARA REMOVER CONVERSA DA LISTA
+
+         Esta ação é diferente de apagar mensagens.
+         O comportamento descrito na janela precisa corresponder
+         à implementação do mensagens.js e da API.
+         ========================================================== -->
 
     <div
         id="modalRemoverConversa"
@@ -552,6 +674,7 @@
             aria-labelledby="tituloRemoverConversa"
             aria-describedby="textoRemoverConversa"
         >
+            <!-- Fecha a janela sem confirmar a remoção. -->
             <button
                 type="button"
                 id="btnFecharRemoverConversa"
@@ -584,6 +707,8 @@
                 <p id="textoRemoverConversa">
                     A conversa com
 
+                    <!-- Preenchido pelo JavaScript com o nome
+                         associado à conversa selecionada. -->
                     <strong id="nomePessoaRemover">
                         esta pessoa
                     </strong>
@@ -591,6 +716,9 @@
                     será removida da sua barra de mensagens.
                 </p>
 
+                <!-- Explica o efeito esperado da ação.
+                     A reaparição após novas mensagens deve ser
+                     tratada pelo servidor e pela atualização da lista. -->
                 <div class="modal-remover-aviso">
                     <i
                         class="fa-solid fa-circle-info"
@@ -614,6 +742,9 @@
                     Cancelar
                 </button>
 
+                <!-- O JavaScript deve impedir confirmações repetidas
+                     durante a requisição e atualizar a lista somente
+                     conforme o resultado real da operação. -->
                 <button
                     type="button"
                     id="btnConfirmarRemoverConversa"
@@ -630,9 +761,14 @@
         </div>
     </div>
 
-    <!-- ==================================================
-         NOTIFICAÇÕES
-         ================================================== -->
+
+    <!-- ==========================================================
+         8. NOTIFICAÇÕES TEMPORÁRIAS
+
+         Recebe os avisos criados pelo mensagens.js.
+         aria-live anuncia as atualizações sem interromper a leitura.
+         aria-atomic solicita a leitura integral do conteúdo alterado.
+         ========================================================== -->
 
     <div
         class="toast-area"
@@ -641,9 +777,36 @@
         aria-atomic="true"
     ></div>
 
-    <!-- Socket.IO servido automaticamente pelo backend -->
+
+    <!-- ==========================================================
+         9. SOCKET.IO
+
+         Biblioteca do cliente servida pelo backend.
+         Deve carregar antes de mensagens.js quando este utiliza io().
+
+         O servidor precisa autenticar a conexão e autorizar
+         a participação nas salas e o acesso aos eventos.
+         ========================================================== -->
 
     <script src="/socket.io/socket.io.js"></script>
+
+
+    <!-- ==========================================================
+         10. JAVASCRIPT DA PÁGINA
+
+         Controla os comportamentos implementados no projeto:
+         - carregamento e pesquisa de conversas;
+         - seleção do destinatário;
+         - envio e recebimento de mensagens;
+         - respostas rápidas e emojis;
+         - pesquisa de contas;
+         - exclusão de mensagens;
+         - remoção de conversas da lista;
+         - abertura e fechamento dos modais.
+
+         Comentários e atributos HTML não implementam essas funções:
+         a execução depende de mensagens.js e das rotas do servidor.
+         ========================================================== -->
 
     <script src="../js/mensagens.js"></script>
 </body>

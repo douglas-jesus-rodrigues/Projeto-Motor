@@ -1,59 +1,192 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!-- Permite exibir acentos e caracteres especiais. -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MotorFlex | Redefinir Senha</title>
-    <link rel="icon" type="image/x-icon" href="/imagens/favicon.ico">
-    <link rel="stylesheet" href="/css/redefinir-senha.css">
-</head>
-<body>
 
-    <!-- MENSAGEM -->
-    <div id="mensagem"></div>
+    <!-- Adapta a página à largura do dispositivo. -->
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>MotorFlex | Redefinir Senha</title>
+
+    <!-- Ícone exibido na aba do navegador. -->
+    <link
+        rel="icon"
+        type="image/x-icon"
+        href="/imagens/favicon.ico"
+    >
+
+    <!-- Estilos específicos da redefinição de senha. -->
+    <link
+        rel="stylesheet"
+        href="/css/redefinir-senha.css"
+    >
+</head>
+
+<body>
+    <!-- ==========================================================
+         1. MENSAGENS DE FEEDBACK
+
+         O JavaScript define o texto e aplica as classes
+         de sucesso ou erro previstas no CSS.
+
+         role="status" permite anunciar alterações sem mover o foco.
+         ========================================================== -->
+
+    <div
+        id="mensagem"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+    ></div>
+
+
+    <!-- ==========================================================
+         2. CONTEÚDO PRINCIPAL
+         ========================================================== -->
 
     <main class="login-container">
-        <section class="login-card">
-            <h1>Motor<span>Flex</span></h1>
+        <section
+            class="login-card"
+            aria-labelledby="tituloRedefinicao"
+        >
+            <!-- O span permite destacar Flex na identidade visual. -->
+            <h1 id="tituloRedefinicao">
+                Motor<span>Flex</span>
+            </h1>
+
             <p>Digite sua nova senha abaixo.</p>
 
+
+            <!-- ==================================================
+                 3. FORMULÁRIO DE REDEFINIÇÃO
+
+                 O redefinir-senha.js deve:
+                 - interceptar o envio;
+                 - comparar os dois campos;
+                 - obter o token de recuperação;
+                 - enviar a solicitação à API;
+                 - apresentar o resultado real da operação.
+
+                 O servidor precisa validar o token, sua expiração
+                 e seu uso único, além de armazenar a nova senha
+                 como hash.
+                 ================================================== -->
+
             <form id="formRedefinirSenha">
+
+                <!-- ==============================================
+                     NOVA SENHA
+                     ============================================== -->
+
                 <div class="campo">
-                    <label for="novaSenha">Nova Senha</label>
+                    <label for="novaSenha">
+                        Nova Senha
+                    </label>
+
+                    <!-- Referência de posição para o botão interno. -->
                     <div class="input-wrapper">
-                        <input 
-                            type="password" 
-                            id="novaSenha" 
-                            name="novaSenha" 
-                            placeholder="Mínimo de 8 caracteres" 
+                        <!-- minlength e required oferecem validação
+                             no navegador. A API também deve validar
+                             a política de senha adotada pelo projeto.
+
+                             new-password auxilia gerenciadores
+                             de senhas a sugerir uma nova credencial. -->
+                        <input
+                            type="password"
+                            id="novaSenha"
+                            name="novaSenha"
+                            placeholder="Mínimo de 8 caracteres"
                             minlength="8"
+                            autocomplete="new-password"
                             required
                         >
-                        <button type="button" class="btn-mostrar-senha" onclick="toggleSenha('novaSenha', this)">Ver</button>
+
+                        <!-- type="button" evita enviar o formulário.
+
+                             Mantida a chamada original:
+                             toggleSenha precisa estar disponível
+                             no escopo global do JavaScript. -->
+                        <button
+                            type="button"
+                            class="btn-mostrar-senha"
+                            aria-label="Mostrar ou ocultar nova senha"
+                            aria-controls="novaSenha"
+                            onclick="toggleSenha('novaSenha', this)"
+                        >
+                            Ver
+                        </button>
                     </div>
                 </div>
 
+
+                <!-- ==============================================
+                     CONFIRMAÇÃO DA NOVA SENHA
+                     ============================================== -->
+
                 <div class="campo">
-                    <label for="confirmaSenha">Confirmar Nova Senha</label>
+                    <label for="confirmaSenha">
+                        Confirmar Nova Senha
+                    </label>
+
                     <div class="input-wrapper">
-                        <input 
-                            type="password" 
-                            id="confirmaSenha" 
-                            name="confirmaSenha" 
-                            placeholder="Confirme a nova senha" 
+                        <!-- O HTML não compara automaticamente
+                             este valor com o campo novaSenha.
+                             Essa verificação depende do JavaScript. -->
+                        <input
+                            type="password"
+                            id="confirmaSenha"
+                            name="confirmaSenha"
+                            placeholder="Confirme a nova senha"
                             minlength="8"
+                            autocomplete="new-password"
                             required
                         >
-                        <button type="button" class="btn-mostrar-senha" onclick="toggleSenha('confirmaSenha', this)">Ver</button>
+
+                        <button
+                            type="button"
+                            class="btn-mostrar-senha"
+                            aria-label="Mostrar ou ocultar confirmação da senha"
+                            aria-controls="confirmaSenha"
+                            onclick="toggleSenha('confirmaSenha', this)"
+                        >
+                            Ver
+                        </button>
                     </div>
                 </div>
 
-                <button type="submit" class="btn-login">
+
+                <!-- ==============================================
+                     CONFIRMAÇÃO DA REDEFINIÇÃO
+
+                     O JavaScript pode desativar o botão durante
+                     a requisição para impedir envios repetidos.
+
+                     O sucesso deve ser informado somente após
+                     a confirmação da alteração pela API.
+                     ============================================== -->
+
+                <button
+                    type="submit"
+                    class="btn-login"
+                >
                     Salvar Nova Senha
                 </button>
             </form>
         </section>
     </main>
+
+
+    <!-- ==========================================================
+         4. JAVASCRIPT DA PÁGINA
+
+         Carregado após os elementos do formulário.
+         Responsável pela visibilidade das senhas, validação,
+         envio do token e apresentação das mensagens.
+         ========================================================== -->
 
     <script src="/js/redefinir-senha.js"></script>
 </body>
