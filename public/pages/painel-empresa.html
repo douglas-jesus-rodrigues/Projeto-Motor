@@ -1,38 +1,57 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!-- Permite exibir acentos e caracteres especiais. -->
     <meta charset="UTF-8">
+
+    <!-- Adapta a página à largura do dispositivo. -->
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0"
     >
+
+    <!-- Cor sugerida para a interface do navegador no celular. -->
     <meta name="theme-color" content="#08090c">
 
     <title>Painel da Empresa | MotorFlex</title>
 
-    <link rel="icon" href="/imagens/favicon.ico">
+    <!-- Ícone da aba do navegador. -->
+    <link
+        rel="icon"
+        href="/imagens/favicon.ico"
+    >
 
+    <!-- Antecipa as conexões utilizadas pela fonte Inter. -->
     <link
         rel="preconnect"
         href="https://fonts.googleapis.com"
     >
+
     <link
         rel="preconnect"
         href="https://fonts.gstatic.com"
         crossorigin
     >
+
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
         rel="stylesheet"
     >
+
+    <!-- Biblioteca de ícones dos menus, indicadores e botões. -->
     <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     >
+
+    <!-- Estilos da ferramenta de recorte da foto.
+         O JavaScript correspondente será carregado ao final. -->
     <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css"
     >
+
+    <!-- Estilos específicos do painel da empresa. -->
     <link
         rel="stylesheet"
         href="/css/painel-empresa.css"
@@ -40,9 +59,24 @@
 </head>
 
 <body>
-    <a class="skip-link" href="#conteudoPrincipal">
+    <!-- ==========================================================
+         1. ATALHO DE ACESSIBILIDADE
+
+         Permite pular a navegação e acessar o conteúdo principal.
+         O CSS deve apresentar o link quando ele receber foco.
+         ========================================================== -->
+
+    <a
+        class="skip-link"
+        href="#conteudoPrincipal"
+    >
         Ir para o conteúdo
     </a>
+
+
+    <!-- ==========================================================
+         2. CABEÇALHO E NAVEGAÇÃO
+         ========================================================== -->
 
     <header class="topbar">
         <div class="topbar-inner">
@@ -66,11 +100,20 @@
                     Catálogo
                 </a>
 
+                <!-- O catálogo deve interpretar tab=cadastrar
+                     para abrir o formulário de anúncio. -->
                 <a href="/pages/catalogo.html?tab=cadastrar">
                     Anunciar veículo
                 </a>
 
+
+                <!-- ==============================================
+                     3. MENU DA CONTA
+                     ============================================== -->
+
                 <div class="dropdown">
+                    <!-- O JavaScript deve atualizar aria-expanded
+                         conforme o menu for aberto ou fechado. -->
                     <button
                         type="button"
                         class="btn-config"
@@ -87,11 +130,16 @@
                         ></i>
                     </button>
 
+                    <!-- A navegação por teclado e o foco devem
+                         acompanhar o padrão de menu implementado
+                         pelo painel-empresa.js. -->
                     <div
                         class="dropdown-menu"
                         id="menuConfig"
                         role="menu"
                     >
+                        <!-- Opções alternativas para telas menores.
+                             A classe so-mobile controla a exibição. -->
                         <a
                             href="/pages/index.html"
                             class="so-mobile"
@@ -143,6 +191,8 @@
                             Dados da empresa
                         </a>
 
+                        <!-- O JavaScript deve impedir a navegação
+                             para "#" e iniciar a confirmação de saída. -->
                         <a
                             href="#"
                             id="gatilhoSair"
@@ -162,20 +212,41 @@
         </div>
     </header>
 
+
+    <!-- ==========================================================
+         4. CONTEÚDO PRINCIPAL
+
+         tabindex permite direcionar o foco ao conteúdo sem
+         incluí-lo na sequência normal de navegação com Tab.
+         ========================================================== -->
+
     <main
         class="dashboard"
         id="conteudoPrincipal"
+        tabindex="-1"
     >
+
+        <!-- ======================================================
+             5. IDENTIFICAÇÃO DA EMPRESA
+             ====================================================== -->
+
         <section
             class="hero"
             aria-labelledby="nomeEmpresa"
         >
             <div class="hero-profile">
+
+                <!-- O CSS pode apresentar um estado de envio
+                     quando o JavaScript alterar as classes do wrapper. -->
                 <div
                     class="avatar-wrapper"
                     id="avatarWrapper"
                 >
                     <div class="avatar">
+
+                        <!-- Inicial utilizada quando não há foto.
+                             O JavaScript pode calcular as iniciais
+                             a partir do nome da empresa. -->
                         <span
                             id="avatarIniciais"
                             aria-hidden="true"
@@ -183,6 +254,8 @@
                             E
                         </span>
 
+                        <!-- O JavaScript define src e remove hidden
+                             quando houver uma foto disponível. -->
                         <img
                             id="imgPerfil"
                             alt="Foto da empresa"
@@ -190,6 +263,12 @@
                         >
                     </div>
 
+
+                    <!-- ==========================================
+                         CONTROLES DA FOTO
+                         ========================================== -->
+
+                    <!-- Aciona o seletor de arquivos pelo JavaScript. -->
                     <button
                         type="button"
                         id="btnTrocarFoto"
@@ -203,6 +282,9 @@
                         ></i>
                     </button>
 
+                    <!-- accept orienta a seleção de arquivos.
+                         O servidor também deve validar formato,
+                         tamanho e autorização para alterar a foto. -->
                     <input
                         type="file"
                         id="inputFotoPerfil"
@@ -210,6 +292,9 @@
                         hidden
                     >
 
+                    <!-- Inicialmente oculto.
+                         O JavaScript decide quando apresentar
+                         a opção de remoção da foto atual. -->
                     <button
                         type="button"
                         id="btnRemoverFoto"
@@ -225,6 +310,11 @@
                     </button>
                 </div>
 
+
+                <!-- ==============================================
+                     INFORMAÇÕES DA CONTA
+                     ============================================== -->
+
                 <div class="hero-copy">
                     <span class="eyebrow">
                         <i
@@ -235,6 +325,7 @@
                         Painel da empresa
                     </span>
 
+                    <!-- Substituído pelo nome obtido na API. -->
                     <h1 id="nomeEmpresa">
                         Minha Empresa
                     </h1>
@@ -244,6 +335,9 @@
                         e resultados em um só lugar.
                     </p>
 
+                    <!-- Texto preservado do arquivo original.
+                         A indicação deve corresponder ao estado
+                         real da conta verificado pelo sistema. -->
                     <span class="status-conta">
                         <span
                             class="status-dot"
@@ -255,6 +349,8 @@
                 </div>
             </div>
 
+
+            <!-- Ações principais da empresa. -->
             <div
                 class="hero-actions"
                 aria-label="Ações principais"
@@ -285,12 +381,25 @@
             </div>
         </section>
 
+
+        <!-- ======================================================
+             6. INDICADORES DA EMPRESA
+
+             A classe carregando ativa os placeholders definidos no CSS.
+             O JavaScript deve removê-la ao concluir a consulta
+             e tratar separadamente qualquer falha no carregamento.
+
+             Os dados devem ser limitados à conta autenticada
+             pelas verificações realizadas no servidor.
+             ====================================================== -->
+
         <section
             class="stats carregando"
             id="stats"
             aria-label="Resumo da empresa"
             aria-live="polite"
         >
+            <!-- Quantidade de veículos vinculados à conta. -->
             <article class="stat-card">
                 <span class="stat-icon">
                     <i
@@ -304,7 +413,9 @@
                         Veículos anunciados
                     </span>
 
-                    <strong id="totalVeiculos">0</strong>
+                    <strong id="totalVeiculos">
+                        0
+                    </strong>
 
                     <small>
                         Anúncios vinculados à conta
@@ -312,6 +423,7 @@
                 </div>
             </article>
 
+            <!-- Quantidade de conversas conforme o cálculo da API. -->
             <article class="stat-card">
                 <span class="stat-icon">
                     <i
@@ -325,7 +437,9 @@
                         Conversas
                     </span>
 
-                    <strong id="totalConversas">0</strong>
+                    <strong id="totalConversas">
+                        0
+                    </strong>
 
                     <small>
                         Negociações iniciadas
@@ -333,6 +447,9 @@
                 </div>
             </article>
 
+            <!-- Visualizações acumuladas dos anúncios.
+                 Esse número não representa necessariamente
+                 visitantes únicos. -->
             <article class="stat-card">
                 <span class="stat-icon">
                     <i
@@ -357,6 +474,18 @@
             </article>
         </section>
 
+        <!-- FIM DA PARTE 1 DE 2.
+
+             A parte 2 continua aqui com ferramentas da empresa,
+             notificações, confirmação, recorte da foto e scripts.
+
+             Não feche main, body ou html neste ponto. -->
+
+                <!-- ======================================================
+             7. FERRAMENTAS DA EMPRESA
+             A grade organiza os acessos às principais funcionalidades.
+             ====================================================== -->
+
         <section
             class="management"
             aria-labelledby="tituloGestao"
@@ -374,6 +503,11 @@
             </div>
 
             <div class="action-grid">
+
+                <!-- ==============================================
+                     GERENCIAMENTO DOS ANÚNCIOS
+                     ============================================== -->
+
                 <a
                     href="/pages/meus-anuncios.html"
                     class="action-card"
@@ -398,6 +532,14 @@
                         Acessar
                     </span>
                 </a>
+
+
+                <!-- ==============================================
+                     CADASTRO DE NOVO VEÍCULO
+
+                     A classe featured destaca visualmente o card.
+                     O catálogo deve interpretar tab=cadastrar.
+                     ============================================== -->
 
                 <a
                     href="/pages/catalogo.html?tab=cadastrar"
@@ -424,6 +566,11 @@
                     </span>
                 </a>
 
+
+                <!-- ==============================================
+                     CENTRAL DE CONVERSAS
+                     ============================================== -->
+
                 <a
                     href="/pages/mensagens.html"
                     class="action-card"
@@ -448,6 +595,11 @@
                         Conversar
                     </span>
                 </a>
+
+
+                <!-- ==============================================
+                     VEÍCULOS FAVORITOS
+                     ============================================== -->
 
                 <a
                     href="/pages/favoritos.html"
@@ -477,12 +629,39 @@
         </section>
     </main>
 
+
+    <!-- ==========================================================
+         8. NOTIFICAÇÕES TEMPORÁRIAS
+
+         Recebe os avisos criados pelo painel-empresa.js.
+
+         aria-live anuncia as atualizações sem deslocar o foco.
+         aria-atomic solicita a leitura integral do conteúdo alterado.
+         ========================================================== -->
+
     <div
         class="toast-area"
         id="toastArea"
         aria-live="polite"
         aria-atomic="true"
     ></div>
+
+
+    <!-- ==========================================================
+         9. MODAL DE CONFIRMAÇÃO
+
+         Janela reutilizável: o JavaScript define o título,
+         a descrição e a ação executada pelo botão de confirmação.
+
+         Ao abrir, o JavaScript deve:
+         - remover hidden;
+         - definir aria-hidden="false";
+         - mover o foco para dentro da janela;
+         - manter a navegação pelo teclado dentro dela.
+
+         Ao fechar, deve restaurar o estado oculto e devolver
+         o foco ao controle que iniciou a ação.
+         ========================================================== -->
 
     <div
         class="modal-overlay"
@@ -508,6 +687,7 @@
                 Confirmar ação
             </h3>
 
+            <!-- Texto preenchido conforme a operação solicitada. -->
             <p id="confirmaTexto"></p>
 
             <div class="modal-actions">
@@ -519,6 +699,12 @@
                     Cancelar
                 </button>
 
+                <!-- O JavaScript deve impedir confirmações repetidas
+                     durante uma requisição e tratar a resposta da API.
+
+                     Operações como remover foto e encerrar sessão
+                     precisam executar as rotinas correspondentes
+                     no servidor, quando aplicável. -->
                 <button
                     type="button"
                     class="btn-modal btn-danger"
@@ -529,6 +715,17 @@
             </div>
         </div>
     </div>
+
+
+    <!-- ==========================================================
+         10. MODAL DE RECORTE DA FOTO
+
+         A biblioteca Cropper.js fornece os controles de enquadramento.
+         Sua inicialização e configuração dependem do JavaScript.
+
+         O script deve atribuir a imagem antes de iniciar o recorte
+         e liberar a instância e os recursos temporários ao encerrar.
+         ========================================================== -->
 
     <div
         class="modal-overlay"
@@ -554,6 +751,7 @@
                 </div>
             </div>
 
+            <!-- O endereço da imagem selecionada é definido pelo JS. -->
             <div class="crop-area">
                 <img
                     id="imagemParaCortar"
@@ -567,6 +765,8 @@
             </p>
 
             <div class="modal-actions">
+                <!-- Descarta o recorte em andamento conforme
+                     o comportamento implementado no JavaScript. -->
                 <button
                     type="button"
                     class="btn-modal btn-neutral"
@@ -575,6 +775,13 @@
                     Cancelar
                 </button>
 
+                <!-- O JavaScript gera o arquivo recortado e o envia.
+
+                     A API deve validar autenticação, autorização,
+                     tamanho e formato real do arquivo.
+
+                     A interface só deve confirmar o salvamento
+                     após uma resposta positiva do servidor. -->
                 <button
                     type="button"
                     class="btn-modal btn-danger"
@@ -591,7 +798,19 @@
         </div>
     </div>
 
+
+    <!-- ==========================================================
+         11. SCRIPTS
+
+         Cropper.js deve carregar antes do painel-empresa.js,
+         pois o código do painel pode utilizar o objeto global Cropper.
+         ========================================================== -->
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+    <!-- Controla os comportamentos implementados no projeto:
+         menu da conta, identificação da empresa, indicadores,
+         seleção e recorte da foto, remoção, confirmações e avisos. -->
     <script src="/js/painel-empresa.js"></script>
 </body>
 </html>

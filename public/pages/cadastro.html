@@ -1,346 +1,487 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-
+    <!-- Permite exibir acentos e caracteres especiais corretamente. -->
     <meta charset="UTF-8">
 
+    <!-- Adapta a página à largura do dispositivo. -->
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>
-        Cadastro | MotorFlex
-    </title>
+    <!-- Cor sugerida para a interface do navegador no celular. -->
+    <meta name="theme-color" content="#08090c">
 
+    <title>Cadastro | MotorFlex</title>
+
+    <!-- Ícone da aba do navegador. -->
     <link
         rel="icon"
         href="/imagens/favicon.ico"
+        type="image/x-icon"
     >
 
+    <!-- Estilos específicos da página de cadastro. -->
     <link
         rel="stylesheet"
         href="/css/cadastro.css"
     >
-
 </head>
+
 <body>
+    <!-- ==========================================================
+         1. NAVEGAÇÃO DE RETORNO
+         Mantém o comportamento original de voltar no histórico.
+         ========================================================== -->
 
-                <body>
-
-    <!-- BOTÃO VOLTAR -->
-    <a href="javascript:history.back()" class="btn-voltar-topo">
-        &larr; Voltar
+    <a
+        href="javascript:history.back()"
+        class="btn-voltar-topo"
+    >
+        <span aria-hidden="true">&larr;</span>
+        Voltar
     </a>
 
+
+    <!-- ==========================================================
+         2. CONTEÚDO PRINCIPAL
+         Existe apenas um main e um body no documento.
+         ========================================================== -->
+
     <main class="container">
-        <!-- Restante do seu código continua igual... -->
+        <section
+            class="card-cadastro"
+            aria-labelledby="tituloCadastro"
+        >
+            <!-- Identidade da plataforma e orientação inicial. -->
+            <div class="topo">
+                <h1 id="tituloCadastro">
+                    Motor<span>Flex</span>
+                </h1>
 
-        
-<main class="container">
+                <p>
+                    Crie sua conta para acessar a plataforma
+                </p>
+            </div>
 
-    <section class="card-cadastro">
 
-        <div class="topo">
+            <!-- ==================================================
+                 3. FORMULÁRIO DE CADASTRO
 
-            <h1>
-                Motor<span>Flex</span>
-            </h1>
+                 O cadastro.js deve interceptar o envio, validar
+                 os dados e realizar a requisição ao servidor.
 
-            <p>
-                Crie sua conta para acessar a plataforma
-            </p>
+                 A validação definitiva e a autorização dos tipos
+                 de conta precisam acontecer também no servidor.
+                 ================================================== -->
 
-        </div>
+            <form id="formCadastro">
+                <div class="form-grid">
 
-        <form id="formCadastro">
+                    <!-- ==========================================
+                         DADOS PESSOAIS
+                         ========================================== -->
 
-            <!-- GRID -->
-            <div class="form-grid">
+                    <!-- Nome do usuário.
+                         autocomplete auxilia o preenchimento.
+                         aria-describedby associa o campo ao erro. -->
+                    <div class="grupo">
+                        <label for="nome">
+                            Nome
+                        </label>
 
-                <!-- NOME -->
-                <div class="grupo">
+                        <input
+                            type="text"
+                            id="nome"
+                            name="nome"
+                            placeholder="Digite seu nome"
+                            autocomplete="given-name"
+                            aria-describedby="erroNome"
+                        >
 
-                    <label for="nome">
-                        Nome
-                    </label>
+                        <!-- Preenchido pelo JavaScript quando necessário.
+                             aria-live anuncia atualizações sem interromper. -->
+                        <small
+                            id="erroNome"
+                            aria-live="polite"
+                            aria-atomic="true"
+                        ></small>
+                    </div>
 
-                    <input
-                        type="text"
-                        id="nome"
-                        placeholder="Digite seu nome"
+                    <!-- Sobrenome, mantido separado para preservar
+                         a estrutura utilizada pelo JavaScript. -->
+                    <div class="grupo">
+                        <label for="sobrenome">
+                            Sobrenome
+                        </label>
+
+                        <input
+                            type="text"
+                            id="sobrenome"
+                            name="sobrenome"
+                            placeholder="Digite seu sobrenome"
+                            autocomplete="family-name"
+                            aria-describedby="erroSobrenome"
+                        >
+
+                        <small
+                            id="erroSobrenome"
+                            aria-live="polite"
+                            aria-atomic="true"
+                        ></small>
+                    </div>
+
+                    <!-- E-mail de acesso e comunicação com o usuário.
+                         O tipo email oferece verificação básica do formato. -->
+                    <div class="grupo">
+                        <label for="email">
+                            E-mail
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Digite seu e-mail"
+                            autocomplete="email"
+                            autocapitalize="none"
+                            spellcheck="false"
+                            aria-describedby="erroEmail"
+                        >
+
+                        <small
+                            id="erroEmail"
+                            aria-live="polite"
+                            aria-atomic="true"
+                        ></small>
+                    </div>
+
+                    <!-- type="tel" facilita a digitação no celular.
+                         A máscara e a validação dependem do JavaScript. -->
+                    <div class="grupo">
+                        <label for="telefone">
+                            Telefone
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="telefone"
+                            name="telefone"
+                            placeholder="(00) 00000-0000"
+                            autocomplete="tel"
+                            inputmode="tel"
+                            aria-describedby="erroTelefone"
+                        >
+
+                        <small
+                            id="erroTelefone"
+                            aria-live="polite"
+                            aria-atomic="true"
+                        ></small>
+                    </div>
+
+
+                    <!-- ==========================================
+                         TIPO DE CONTA
+                         ========================================== -->
+
+                    <!-- Os valores devem corresponder aos esperados
+                         pelo cadastro.js e pela API.
+
+                         O cadastro público oferece somente
+                         contas individuais e empresariais. -->
+                    <div class="grupo">
+                        <label for="tipo">
+                            Tipo de conta
+                        </label>
+
+                        <select
+                            id="tipo"
+                            name="tipo"
+                            aria-describedby="erroTipo"
+                        >
+                            <option value="">
+                                Selecione
+                            </option>
+
+                            <option value="individual">
+                                Individual
+                            </option>
+
+                            <option value="empresa">
+                                Empresa
+                            </option>
+                        </select>
+
+                        <small
+                            id="erroTipo"
+                            aria-live="polite"
+                            aria-atomic="true"
+                        ></small>
+                    </div>
+
+                    <!-- CPF é texto para preservar zeros iniciais
+                         e permitir uma máscara com pontuação.
+
+                         inputmode sugere teclado numérico,
+                         mas não realiza validação. -->
+                    <div class="grupo">
+                        <label for="cpf">
+                            CPF
+                        </label>
+
+                        <input
+                            type="text"
+                            id="cpf"
+                            name="cpf"
+                            placeholder="Digite seu CPF"
+                            inputmode="numeric"
+                            spellcheck="false"
+                            aria-describedby="erroCpf"
+                        >
+
+                        <small
+                            id="erroCpf"
+                            aria-live="polite"
+                            aria-atomic="true"
+                        ></small>
+                    </div>
+
+
+                    <!-- ==========================================
+                         DADOS DA EMPRESA
+
+                         Os grupos começam ocultos.
+                         O cadastro.js deve controlar sua exibição
+                         quando o tipo selecionado for "empresa".
+
+                         Mantido display: none para preservar
+                         o mecanismo de exibição do código existente.
+                         ========================================== -->
+
+                    <!-- Nome comercial da empresa. -->
+                    <div
+                        class="grupo empresa-campos"
+                        id="camposEmpresa"
+                        style="display: none;"
                     >
+                        <label for="nomeEmpresa">
+                            Nome da empresa
+                        </label>
 
-                    <small id="erroNome"></small>
+                        <input
+                            type="text"
+                            id="nomeEmpresa"
+                            name="nomeEmpresa"
+                            placeholder="Digite o nome da empresa"
+                            autocomplete="organization"
+                            aria-describedby="erroEmpresa"
+                        >
 
-                </div>
+                        <small
+                            id="erroEmpresa"
+                            aria-live="polite"
+                            aria-atomic="true"
+                        ></small>
+                    </div>
 
-                <!-- SOBRENOME -->
-                <div class="grupo">
-
-                    <label for="sobrenome">
-                        Sobrenome
-                    </label>
-
-                    <input
-                        type="text"
-                        id="sobrenome"
-                        placeholder="Digite seu sobrenome"
+                    <!-- CNPJ mantido como texto para aceitar
+                         a formatação aplicada pelo projeto. -->
+                    <div
+                        class="grupo empresa-campos"
+                        id="grupoCnpj"
+                        style="display: none;"
                     >
+                        <label for="cnpj">
+                            CNPJ
+                        </label>
 
-                    <small id="erroSobrenome"></small>
+                        <input
+                            type="text"
+                            id="cnpj"
+                            name="cnpj"
+                            placeholder="Digite o CNPJ"
+                            spellcheck="false"
+                            aria-describedby="erroCnpj"
+                        >
 
-                </div>
+                        <small
+                            id="erroCnpj"
+                            aria-live="polite"
+                            aria-atomic="true"
+                        ></small>
+                    </div>
 
-                <!-- EMAIL -->
-                <div class="grupo">
-
-                    <label for="email">
-                        E-mail
-                    </label>
-
-                    <input
-                        type="email"
-                        id="email"
-                        placeholder="Digite seu e-mail"
+                    <!-- Nome jurídico da empresa. -->
+                    <div
+                        class="grupo empresa-campos"
+                        id="grupoRazaoSocial"
+                        style="display: none;"
                     >
+                        <label for="razaoSocial">
+                            Razão social
+                        </label>
 
-                    <small id="erroEmail"></small>
+                        <input
+                            type="text"
+                            id="razaoSocial"
+                            name="razaoSocial"
+                            placeholder="Digite a razão social"
+                        >
+                    </div>
 
-                </div>
-
-                <!-- TELEFONE -->
-                <div class="grupo">
-
-                    <label for="telefone">
-                        Telefone
-                    </label>
-
-                    <input
-                        type="text"
-                        id="telefone"
-                        placeholder="(00) 00000-0000"
+                    <!-- Inscrição estadual.
+                         O formato e a obrigatoriedade precisam
+                         seguir as regras adotadas pelo projeto. -->
+                    <div
+                        class="grupo empresa-campos"
+                        id="grupoInscricao"
+                        style="display: none;"
                     >
+                        <label for="inscricaoEstadual">
+                            Inscrição estadual
+                        </label>
 
-                    <small id="erroTelefone"></small>
+                        <input
+                            type="text"
+                            id="inscricaoEstadual"
+                            name="inscricaoEstadual"
+                            placeholder="Digite a inscrição estadual"
+                            spellcheck="false"
+                        >
+                    </div>
 
-                </div>
+                    <!-- Mantido type="text" para não introduzir
+                         uma nova restrição nativa de URL.
 
-                <!-- TIPO -->
-                <div class="grupo">
-
-                    <label for="tipo">
-                        Tipo de conta
-                    </label>
-
-                    <select id="tipo">
-
-                        <option value="">
-                            Selecione
-                        </option>
-
-                        <option value="individual">
-                            Individual
-                        </option>
-
-                        <option value="empresa">
-                            Empresa
-                        </option>
-
-                    </select>
-
-                    <small id="erroTipo"></small>
-
-                </div>
-
-                <!-- CPF -->
-                <div class="grupo">
-
-                    <label for="cpf">
-                        CPF
-                    </label>
-
-                    <input
-                        type="text"
-                        id="cpf"
-                        placeholder="Digite seu CPF"
+                         inputmode facilita a digitação de endereços.
+                         O servidor deve validar o valor recebido. -->
+                    <div
+                        class="grupo empresa-campos"
+                        id="grupoSite"
+                        style="display: none;"
                     >
+                        <label for="site">
+                            Site
+                        </label>
 
-                    <small id="erroCpf"></small>
+                        <input
+                            type="text"
+                            id="site"
+                            name="site"
+                            placeholder="https://empresa.com"
+                            inputmode="url"
+                            autocomplete="url"
+                            autocapitalize="none"
+                            spellcheck="false"
+                        >
+                    </div>
 
-                </div>
 
-                <!-- CAMPOS EMPRESA -->
-                <div
-                    class="grupo empresa-campos"
-                    id="camposEmpresa"
-                    style="display: none;"
-                >
+                    <!-- ==========================================
+                         SENHA E CONFIRMAÇÃO
+                         ========================================== -->
 
-                    <label for="nomeEmpresa">
-                        Nome da empresa
-                    </label>
+                    <div class="grupo">
+                        <label for="senha">
+                            Senha
+                        </label>
 
-                    <input
-                        type="text"
-                        id="nomeEmpresa"
-                        placeholder="Digite o nome da empresa"
-                    >
+                        <!-- Agrupa o campo e o botão de visibilidade. -->
+                        <div class="senha-area">
+                            <input
+                                type="password"
+                                id="senha"
+                                name="senha"
+                                placeholder="Digite sua senha"
+                                autocomplete="new-password"
+                                aria-describedby="erroSenha"
+                            >
 
-                    <small id="erroEmpresa"></small>
+                            <!-- type="button" evita enviar o formulário.
+                                 O cadastro.js deve alternar o tipo do
+                                 campo e atualizar o texto do botão. -->
+                            <button
+                                type="button"
+                                id="btnSenha"
+                                aria-controls="senha"
+                            >
+                                Ver
+                            </button>
+                        </div>
 
-                </div>
+                        <small
+                            id="erroSenha"
+                            aria-live="polite"
+                            aria-atomic="true"
+                        ></small>
+                    </div>
 
-                <div
-                    class="grupo empresa-campos"
-                    id="grupoCnpj"
-                    style="display: none;"
-                >
-
-                    <label for="cnpj">
-                        CNPJ
-                    </label>
-
-                    <input
-                        type="text"
-                        id="cnpj"
-                        placeholder="Digite o CNPJ"
-                    >
-
-                    <small id="erroCnpj"></small>
-
-                </div>
-
-                <div
-                    class="grupo empresa-campos"
-                    id="grupoRazaoSocial"
-                    style="display: none;"
-                >
-
-                    <label for="razaoSocial">
-                        Razão social
-                    </label>
-
-                    <input
-                        type="text"
-                        id="razaoSocial"
-                        placeholder="Digite a razão social"
-                    >
-
-                </div>
-
-                <div
-                    class="grupo empresa-campos"
-                    id="grupoInscricao"
-                    style="display: none;"
-                >
-
-                    <label for="inscricaoEstadual">
-                        Inscrição estadual
-                    </label>
-
-                    <input
-                        type="text"
-                        id="inscricaoEstadual"
-                        placeholder="Digite a inscrição estadual"
-                    >
-
-                </div>
-
-                <div
-                    class="grupo empresa-campos"
-                    id="grupoSite"
-                    style="display: none;"
-                >
-
-                    <label for="site">
-                        Site
-                    </label>
-
-                    <input
-                        type="text"
-                        id="site"
-                        placeholder="https://empresa.com"
-                    >
-
-                </div>
-
-                <!-- SENHA -->
-                <div class="grupo">
-
-                    <label for="senha">
-                        Senha
-                    </label>
-
-                    <div class="senha-area">
+                    <!-- A comparação das duas senhas deve ser feita
+                         pelo JavaScript e pelas regras da API. -->
+                    <div class="grupo">
+                        <label for="confirmarSenha">
+                            Confirmar senha
+                        </label>
 
                         <input
                             type="password"
-                            id="senha"
-                            placeholder="Digite sua senha"
+                            id="confirmarSenha"
+                            name="confirmarSenha"
+                            placeholder="Confirme sua senha"
+                            autocomplete="new-password"
+                            aria-describedby="erroConfirmar"
                         >
 
-                        <button
-                            type="button"
-                            id="btnSenha"
-                        >
-                            Ver
-                        </button>
-
+                        <small
+                            id="erroConfirmar"
+                            aria-live="polite"
+                            aria-atomic="true"
+                        ></small>
                     </div>
-
-                    <small id="erroSenha"></small>
-
                 </div>
 
-                <!-- CONFIRMAR -->
-                <div class="grupo">
 
-                    <label for="confirmarSenha">
-                        Confirmar senha
-                    </label>
+                <!-- ==========================================
+                     ENVIO DO FORMULÁRIO
+                     ========================================== -->
 
-                    <input
-                        type="password"
-                        id="confirmarSenha"
-                        placeholder="Confirme sua senha"
-                    >
+                <!-- O JavaScript pode desativar este botão durante
+                     a requisição para evitar cadastros duplicados. -->
+                <button
+                    type="submit"
+                    class="btn-cadastrar"
+                    id="btnCadastrar"
+                >
+                    Cadastrar
+                </button>
 
-                    <small id="erroConfirmar"></small>
+                <!-- Acesso para usuários que já possuem conta. -->
+                <p class="login-link">
+                    Já tem conta?
 
-                    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+                    <a href="/pages/login.html">
+                        Entrar agora
+                    </a>
+                </p>
+            </form>
+        </section>
+    </main>
 
-                </div>
 
-            </div>
+    <!-- ==========================================================
+         4. SCRIPTS
+         Carregados depois do conteúdo para que os elementos
+         já estejam disponíveis quando o código for executado.
+         ========================================================== -->
 
-            <!-- BOTÃO -->
-            <button
-                type="submit"
-                class="btn-cadastrar"
-                id="btnCadastrar"
-            >
-                Cadastrar
-            </button>
+    <!-- Biblioteca de alertas.
+         Deve carregar antes do cadastro.js caso ele utilize Swal. -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-            <!-- LOGIN -->
-            <p class="login-link">
-
-                Já tem conta?
-
-                <a href="/pages/login.html">
-                    Entrar agora
-                </a>
-
-            </p>
-
-        </form>
-
-    </section>
-
-</main>
-
-<script src="/js/cadastro.js"></script>
-
+    <!-- Responsável pelos eventos, máscaras, campos empresariais,
+         validação, visibilidade da senha e envio para a API. -->
+    <script src="/js/cadastro.js"></script>
 </body>
 </html>

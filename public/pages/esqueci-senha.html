@@ -1,64 +1,155 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!-- Permite exibir acentos e caracteres especiais corretamente. -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Adapta a página à largura de computadores e celulares. -->
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
     <title>MotorFlex | Recuperar Senha</title>
 
-    <link rel="icon" type="image/x-icon" href="/imagens/favicon.ico">
-    <link rel="stylesheet" href="/css/esqueci-senha.css">
+    <!-- Ícone exibido na aba do navegador. -->
+    <link
+        rel="icon"
+        type="image/x-icon"
+        href="/imagens/favicon.ico"
+    >
+
+    <!-- Estilos específicos da recuperação de senha. -->
+    <link
+        rel="stylesheet"
+        href="/css/esqueci-senha.css"
+    >
 </head>
+
 <body>
+    <!-- ==========================================================
+         1. MENSAGENS DE FEEDBACK
 
-    <!-- MENSAGEM -->
-    <div id="mensagem"></div>
+         O JavaScript define o texto e aplica as classes
+         de sucesso ou erro previstas no CSS.
 
-<!-- BOTÃO VOLTAR -->
-<a href="#" onclick="history.back(); return false;" class="btn-voltar-topo">
-    ← Voltar
-</a>
+         Não foi adicionado hidden para preservar o mecanismo
+         de exibição utilizado pelo código existente.
+         ========================================================== -->
+
+    <div
+        id="mensagem"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+    ></div>
+
+
+    <!-- ==========================================================
+         2. NAVEGAÇÃO DE RETORNO
+
+         Mantém o comportamento original de voltar no histórico.
+         return false impede a navegação para a âncora "#".
+         ========================================================== -->
+
+    <a
+        href="#"
+        onclick="history.back(); return false;"
+        class="btn-voltar-topo"
+    >
+        <span aria-hidden="true">←</span>
+        Voltar
+    </a>
+
+
+    <!-- ==========================================================
+         3. CONTEÚDO PRINCIPAL
+         ========================================================== -->
 
     <main class="login-container">
+        <section
+            class="login-card"
+            aria-labelledby="tituloRecuperacao"
+        >
+            <!-- Marca da plataforma.
+                 O span permite destacar “Flex” no CSS. -->
+            <h1 id="tituloRecuperacao">
+                Motor<span>Flex</span>
+            </h1>
 
-        <section class="login-card">
-
-            <h1>Motor<span>Flex</span></h1>
-
-            <p>
-                Digite seu e-mail para receber as instruções de recuperação de senha.
+            <!-- Orientação associada ao campo por aria-describedby. -->
+            <p id="instrucaoRecuperacao">
+                Digite seu e-mail para receber as instruções
+                de recuperação de senha.
             </p>
 
+
+            <!-- ==================================================
+                 4. FORMULÁRIO DE RECUPERAÇÃO
+
+                 O esqueci-senha.js deve interceptar o envio,
+                 chamar a API e apresentar o resultado.
+
+                 A API deve responder de forma genérica, sem revelar
+                 se um endereço possui cadastro, e controlar
+                 a frequência das solicitações.
+
+                 O token de recuperação deve ser temporário,
+                 de uso único e validado no servidor.
+                 ================================================== -->
+
             <form id="formRecuperarSenha">
-
                 <div class="campo">
-                    <label for="email">E-mail</label>
+                    <!-- O atributo for associa o rótulo ao input. -->
+                    <label for="email">
+                        E-mail
+                    </label>
 
+                    <!-- type="email" e required fornecem validação
+                         básica no navegador, mas não substituem
+                         a validação realizada pelo servidor. -->
                     <input
                         type="email"
                         id="email"
                         name="email"
                         placeholder="Digite seu e-mail"
                         autocomplete="email"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        aria-describedby="instrucaoRecuperacao"
                         required
                     >
                 </div>
 
-                <button type="submit" class="btn-login">
+                <!-- Dispara o evento submit do formulário.
+                     O JavaScript pode desativar o botão durante
+                     a requisição para evitar envios repetidos. -->
+                <button
+                    type="submit"
+                    class="btn-login"
+                >
                     Enviar Link de Recuperação
                 </button>
 
+                <!-- Alternativa para quem deseja retornar ao login. -->
                 <p class="cadastro">
                     Lembrou sua senha?
+
                     <a href="/pages/login.html">
                         Fazer Login
                     </a>
                 </p>
-
             </form>
-
         </section>
-
     </main>
+
+
+    <!-- ==========================================================
+         5. JAVASCRIPT
+
+         Carregado após o HTML para encontrar os elementos existentes.
+         Responsável pelo envio da solicitação e pelo feedback.
+         ========================================================== -->
 
     <script src="/js/esqueci-senha.js"></script>
 </body>

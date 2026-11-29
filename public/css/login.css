@@ -1,147 +1,225 @@
-/* ==========================================================================
+/* ==========================================================
+   MOTORFLEX — TELA DE LOGIN
+   Arquivo completo — parte única
+
+   Controla o cenário, a neblina, o formulário de login,
+   os estados de validação e as mensagens de retorno.
+   ========================================================== */
+
+
+/* ==========================================================
    1. VARIÁVEIS E TEMA
-   ========================================================================== */
-   :root {
+   ========================================================== */
+
+:root {
+    /* Cor principal, variação de hover e brilho vermelho. */
     --primary: #ff0000;
     --primary-hover: #d60000;
     --led-glow: rgba(255, 0, 0, 0.45);
-    
+
+    /* Fundo da página, cartão translúcido e campos. */
     --bg-black: #060608;
-    --card-bg: rgba(0, 0, 0, 0.35);  /* Caixa Transparente */
+    --card-bg: rgba(0, 0, 0, 0.35);
     --input-bg: rgba(0, 0, 0, 0.55);
     --border-color: rgba(255, 255, 255, 0.15);
-    
+
+    /* Cores dos textos. */
     --text-main: #ffffff;
     --text-muted: #d0d0e0;
     --text-dark: #a0a0b0;
-    
+
+    /* Cores das mensagens de sucesso e erro. */
     --success: #00e676;
     --error: #ff3333;
-    
+
+    /* Arredondamentos e transição compartilhada. */
     --radius-sm: 6px;
     --radius-md: 14px;
     --transition: all 0.25s ease;
 }
 
-/* ==========================================================================
+
+/* ==========================================================
    2. RESET E ESTRUTURA BASE
-   ========================================================================== */
-*, *::before, *::after {
+   ========================================================== */
+
+/* Remove espaços padrão e inclui bordas no cálculo das dimensões. */
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
+/* Centraliza o formulário sobre o cenário. */
 body {
     font-family: 'Montserrat', -apple-system, sans-serif;
+
     background-color: var(--bg-black);
     color: var(--text-main);
     min-height: 100vh;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
+    /* Recorta o conteúdo que ultrapassar a janela. */
     overflow: hidden;
+
     position: relative;
 }
 
-/* ==========================================================================
-   3. IMAGEM DO DODGE AO FUNDO
-   ========================================================================== */
+
+/* ==========================================================
+   3. IMAGEM DE FUNDO
+   ========================================================== */
+
+/* Cobre a janela com a foto do veículo e uma camada escura. */
 .bg-image-overlay {
     position: fixed;
     top: 0;
     left: 0;
+
     width: 100vw;
     height: 100vh;
-    background: 
-        linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.7)),
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.3),
+            rgba(0, 0, 0, 0.7)
+        ),
         url('../imagens/dodge.jpg') center/cover no-repeat;
+
     filter: contrast(1.1) brightness(1);
+
+    /* Mantém os cliques disponíveis para o formulário. */
     pointer-events: none;
+
     z-index: 0;
 }
 
-/* ==========================================================================
-   4. CAMADAS DE NUVEM EM MOVIMENTO REALISTA
-   ========================================================================== */
+
+/* ==========================================================
+   4. CAMADAS DE NEBLINA
+   ========================================================== */
+
+/*
+ * A textura ocupa uma área maior que a janela para permitir
+ * deslocamento e ampliação sem revelar suas bordas.
+ */
 .neblina-layer {
     position: fixed;
     top: -30%;
     left: -30%;
+
     width: 160vw;
     height: 160vh;
-    background: url('../imagens/neblina.png') center/cover repeat;
+
+    background:
+        url('../imagens/neblina.png')
+        center/cover repeat;
+
     pointer-events: none;
 }
 
-/* Nuvem de fundo (abaixo do card) */
+/* Camada posicionada atrás do formulário. */
 .neblina-fundo {
     z-index: 1;
     opacity: 0.3;
     mix-blend-mode: screen;
-    animation: moverNuvemFundo 22s ease-in-out infinite alternate;
+
+    animation:
+        moverNuvemFundo 22s
+        ease-in-out infinite alternate;
 }
 
-/* Nuvem frontal (passa por cima de tudo criando efeito 3D) */
+/*
+ * Camada posicionada acima do formulário.
+ * pointer-events: none, herdado da regra de camada,
+ * permite que os controles continuem recebendo cliques.
+ */
 .neblina-frente {
-    z-index: 20; /* Fica acima da caixa de login */
+    z-index: 20;
     opacity: 0.28;
     mix-blend-mode: lighten;
     filter: blur(6px);
-    animation: moverNuvemFrente 16s ease-in-out infinite alternate;
+
+    animation:
+        moverNuvemFrente 16s
+        ease-in-out infinite alternate;
 }
 
+/* Movimento lento da neblina de fundo. */
 @keyframes moverNuvemFundo {
     0% {
         transform: scale(1) translate(0, 0) rotate(0deg);
     }
+
     50% {
         transform: scale(1.08) translate(-35px, -20px) rotate(1.5deg);
     }
+
     100% {
         transform: scale(1.15) translate(30px, 15px) rotate(-1deg);
     }
 }
 
+/* Movimento e variação de opacidade da neblina frontal. */
 @keyframes moverNuvemFrente {
     0% {
         transform: scale(1) translate(0, 0);
         opacity: 0.18;
     }
+
     50% {
         transform: scale(1.2) translate(45px, -30px);
         opacity: 0.35;
     }
+
     100% {
         transform: scale(1.35) translate(-30px, 20px);
         opacity: 0.22;
     }
 }
 
-/* ==========================================================================
+
+/* ==========================================================
    5. BOTÃO VOLTAR
-   ========================================================================== */
+   ========================================================== */
+
+/* Mantém o link de retorno no canto superior esquerdo. */
 .btn-voltar {
     position: fixed;
     top: 24px;
     left: 24px;
+
     display: inline-flex;
     align-items: center;
     gap: 8px;
+
     padding: 10px 18px;
+
     background: rgba(0, 0, 0, 0.4);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
+
     color: var(--text-main);
     text-decoration: none;
+
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 1px;
+
     backdrop-filter: blur(12px);
     transition: var(--transition);
+
+    /* Posiciona o botão acima das camadas de neblina. */
     z-index: 30;
 }
 
+/* Destaca o link e desloca-o levemente para a esquerda. */
 .btn-voltar:hover {
     color: var(--text-main);
     border-color: var(--primary);
@@ -149,48 +227,67 @@ body {
     transform: translateX(-3px);
 }
 
-/* ==========================================================================
-   6. CARD DE LOGIN (TRANSPARENTE + CRESCER EM 1.6 SEG)
-   ========================================================================== */
+
+/* ==========================================================
+   6. CONTÊINER E CARTÃO DE LOGIN
+   ========================================================== */
+
+/* Limita a largura e mantém espaço nas laterais do formulário. */
 .login-wrapper {
     width: 100%;
     max-width: 420px;
     padding: 20px;
+
     position: relative;
     z-index: 10;
 }
 
+/* Cartão translúcido com borda e brilho vermelho. */
 .login-card {
-    background: var(--card-bg); /* Vidro Transparente */
+    background: var(--card-bg);
     border: 1px solid rgba(255, 0, 0, 0.5);
-    box-shadow: 
+
+    box-shadow:
         0 0 20px var(--led-glow),
         0 20px 50px rgba(0, 0, 0, 0.7);
+
     border-radius: var(--radius-md);
     padding: 40px 32px;
+
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
 
-    /* Animação para aparecer e crescer em exatos 1.6 segundos */
-    animation: aparecerCrescer 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    /* Anima a entrada durante 1,6 segundo. */
+    animation:
+        aparecerCrescer 1.6s
+        cubic-bezier(0.16, 1, 0.3, 1)
+        forwards;
 }
 
+/* Revela o cartão, ampliando-o até seu tamanho normal. */
 @keyframes aparecerCrescer {
     0% {
         opacity: 0;
         transform: scale(0.5);
     }
+
     100% {
         opacity: 1;
         transform: scale(1);
     }
 }
 
+
+/* ==========================================================
+   7. APRESENTAÇÃO DO FORMULÁRIO
+   ========================================================== */
+
 .card-header {
     text-align: center;
     margin-bottom: 32px;
 }
 
+/* Nome da plataforma ou título do formulário. */
 .card-header h1 {
     font-size: 2.2rem;
     font-weight: 900;
@@ -199,11 +296,13 @@ body {
     text-transform: uppercase;
 }
 
+/* Destaca o trecho do título envolvido por span. */
 .card-header h1 span {
     color: var(--primary);
     text-shadow: 0 0 12px var(--led-glow);
 }
 
+/* Orientação apresentada abaixo do título. */
 .card-header p {
     color: var(--text-muted);
     font-size: 0.875rem;
@@ -211,30 +310,38 @@ body {
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
 }
 
-/* ==========================================================================
-   7. INPUTS E CAMPOS
-   ========================================================================== */
+
+/* ==========================================================
+   8. CAMPOS DO FORMULÁRIO
+   ========================================================== */
+
+/* Separa verticalmente os grupos de campos. */
 .input-group {
     margin-bottom: 20px;
 }
 
+/* Alinha o rótulo e o link de recuperação da senha. */
 .label-container {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
+/* Identificação dos campos. */
 label {
     display: block;
     font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.8px;
+
     color: var(--text-main);
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+
     margin-bottom: 8px;
 }
 
+/* Link para iniciar a recuperação de senha. */
 .link-esqueci {
     font-size: 0.75rem;
     color: var(--text-dark);
@@ -247,28 +354,37 @@ label {
     color: var(--primary);
 }
 
+/* Referência de posição para controles internos, como o olho da senha. */
 .input-container {
     position: relative;
     display: flex;
     align-items: center;
 }
 
+/*
+ * Estiliza os campos de e-mail, senha e texto.
+ * O tipo text também atende à senha quando ela é revelada.
+ */
 input[type="email"],
 input[type="password"],
 input[type="text"] {
     width: 100%;
     padding: 15px 16px;
+
     background: var(--input-bg);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
+
     color: var(--text-main);
     font-size: 0.95rem;
     font-family: inherit;
     font-weight: 500;
+
     backdrop-filter: blur(8px);
     transition: var(--transition);
 }
 
+/* Destaca o campo enquanto ele recebe interação. */
 input:focus {
     outline: none;
     border-color: var(--primary);
@@ -276,35 +392,60 @@ input:focus {
     box-shadow: 0 0 12px var(--led-glow);
 }
 
+
+/* ==========================================================
+   9. VALIDAÇÃO DOS CAMPOS
+   ========================================================== */
+
+/* Destaca os campos de grupos marcados com a classe erro. */
 .input-group.erro input {
     border-color: var(--error);
     box-shadow: none;
 }
 
+/* Mensagem de validação abaixo do campo. */
 .erro-texto {
     display: block;
+
     font-size: 0.75rem;
     color: var(--error);
     margin-top: 6px;
     font-weight: 700;
+
+    /* Reserva espaço para a mensagem. */
     min-height: 16px;
+
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
 }
 
+
+/* ==========================================================
+   10. VISIBILIDADE DA SENHA
+   ========================================================== */
+
+/* Reserva espaço para o botão de mostrar ou ocultar a senha. */
 .senha-container input {
     padding-right: 48px;
 }
 
+/*
+ * Posiciona o botão dentro da área do campo.
+ * A troca entre password e text é realizada pelo JavaScript.
+ */
 .btn-toggle-senha {
     position: absolute;
     right: 12px;
+
     background: none;
     border: none;
     color: var(--text-dark);
     cursor: pointer;
+
     padding: 6px;
+
     display: flex;
     align-items: center;
+
     transition: var(--transition);
 }
 
@@ -312,38 +453,49 @@ input:focus {
     color: var(--text-main);
 }
 
-/* ==========================================================================
-   8. BOTÃO DE SUBMISSÃO
-   ========================================================================== */
+
+/* ==========================================================
+   11. BOTÃO DE ENTRAR
+   ========================================================== */
+
 .btn-submit {
     width: 100%;
     padding: 16px;
+
     background: var(--primary);
     color: #ffffff;
+
     border: none;
     border-radius: var(--radius-sm);
+
     font-size: 0.9rem;
     font-weight: 800;
     letter-spacing: 1.5px;
     cursor: pointer;
+
     transition: var(--transition);
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     margin-top: 8px;
     box-shadow: 0 0 15px var(--led-glow);
 }
 
+/* Realça o botão durante a interação com o ponteiro. */
 .btn-submit:hover {
     background: var(--primary-hover);
     box-shadow: 0 0 25px rgba(255, 0, 0, 0.7);
     transform: translateY(-2px);
 }
 
+/* Retorna o botão à posição original durante o clique. */
 .btn-submit:active {
     transform: translateY(0);
 }
 
+/* Identifica uma ação temporariamente indisponível. */
 .btn-submit:disabled {
     opacity: 0.6;
     cursor: not-allowed;
@@ -351,34 +503,57 @@ input:focus {
     transform: none;
 }
 
+
+/* ==========================================================
+   12. INDICADOR DE CARREGAMENTO
+   ========================================================== */
+
+/* Círculo de processamento, inicialmente oculto. */
 .spinner {
     display: none;
     width: 20px;
     height: 20px;
+
     border: 3px solid rgba(255, 255, 255, 0.3);
     border-top-color: #ffffff;
     border-radius: 50%;
+
     animation: spin 0.8s linear infinite;
 }
 
+/* Rotação contínua do indicador. */
 @keyframes spin {
-    to { transform: rotate(360deg); }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
-.btn-submit.loading .btn-label { display: none; }
-.btn-submit.loading .spinner { display: block; }
+/* Oculta o texto quando o botão recebe a classe loading. */
+.btn-submit.loading .btn-label {
+    display: none;
+}
 
-/* ==========================================================================
-   9. RODAPÉ E TOAST
-   ========================================================================== */
+/* Exibe o indicador durante o carregamento. */
+.btn-submit.loading .spinner {
+    display: block;
+}
+
+
+/* ==========================================================
+   13. RODAPÉ DO CARTÃO
+   ========================================================== */
+
 .card-footer {
     text-align: center;
     margin-top: 24px;
+
     font-size: 0.85rem;
     color: var(--text-muted);
+
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 }
 
+/* Link de cadastro ou outra ação complementar. */
 .card-footer a {
     color: var(--primary);
     text-decoration: none;
@@ -390,37 +565,84 @@ input:focus {
     text-decoration: underline;
 }
 
+
+/* ==========================================================
+   14. NOTIFICAÇÕES TEMPORÁRIAS
+   ========================================================== */
+
+/*
+ * Mensagem fixa no canto superior direito.
+ * Começa transparente e sem receber eventos do ponteiro.
+ */
 .toast {
     position: fixed;
     top: 24px;
     right: 24px;
+
     padding: 14px 20px;
+
     background: rgba(0, 0, 0, 0.85);
     border: 1px solid var(--border-color);
     border-left: 4px solid var(--primary);
     border-radius: var(--radius-sm);
+
     color: var(--text-main);
     font-size: 0.85rem;
     font-weight: 600;
+
     backdrop-filter: blur(10px);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+
     opacity: 0;
     transform: translateY(-10px);
     transition: var(--transition);
+
     pointer-events: none;
     z-index: 1000;
 }
 
+/* Revela a notificação quando recebe a classe visivel. */
 .toast.visivel {
     opacity: 1;
     transform: translateY(0);
 }
 
-.toast.sucesso { border-left-color: var(--success); }
-.toast.erro { border-left-color: var(--error); }
+/* Identificação visual de sucesso. */
+.toast.sucesso {
+    border-left-color: var(--success);
+}
+
+/* Identificação visual de erro. */
+.toast.erro {
+    border-left-color: var(--error);
+}
+
+
+/* ==========================================================
+   15. RESPONSIVIDADE
+   ========================================================== */
 
 @media (max-width: 480px) {
-    .btn-voltar { top: 16px; left: 16px; }
-    .toast { left: 16px; right: 16px; top: 16px; }
-    .login-card { padding: 32px 20px; }
+    /* Aproxima o botão voltar das margens da tela. */
+    .btn-voltar {
+        top: 16px;
+        left: 16px;
+    }
+
+    /* Faz a notificação ocupar a largura disponível entre as margens. */
+    .toast {
+        left: 16px;
+        right: 16px;
+        top: 16px;
+    }
+
+    /* Reduz o preenchimento do cartão em telas pequenas. */
+    .login-card {
+        padding: 32px 20px;
+    }
 }
+
+/* ==========================================================
+   FIM DO ARQUIVO
+   ========================================================== */
+   

@@ -1,179 +1,907 @@
 /* ==========================================================
-   MOTORFLEX — Intro cinematográfica (vídeo como cenário)
-   1 Variables 2 Reset 3 Shell 4 Film 5 Atmosphere + Lightning light
-   6 FX 7 Typography 8 Brand 9 Controls 10 Animations
-   11 Responsive 12 Accessibility
+   MOTORFLEX — INTRODUÇÃO CINEMATOGRÁFICA
+
+   Este arquivo controla:
+   - Enquadramento do vídeo;
+   - Iluminação dos raios;
+   - Camadas de atmosfera e fumaça;
+   - Revelação da marca;
+   - Botão para pular a introdução;
+   - Adaptação para diferentes telas.
+
+   O JavaScript controla o andamento da animação adicionando
+   classes ao HTML e atualizando variáveis CSS.
    ========================================================== */
 
-/* 1. VARIABLES */
-:root{
-    --red:#e50914; --black:#000; --white:#fff;
-    --flash:0;                      /* 0..1, intensidade do clarão (escrita pelo JS a cada frame) */
-    --bx1:27%; --bx2:73%;           /* x dos dois raios dentro da cena do vídeo (escrito pelo JS) */
-    --rv:0;                         /* 0..1, revelação da marca através da fumaça (escrito pelo JS em .brand) */
-    --gl:0;                         /* 0..1, brilho inicial no centro (escrito pelo JS em .brand) */
-    --sh:0;                         /* 0..1, reflexo que varre as letras depois da revelação (JS em .brand) */
-    --ease-cine:cubic-bezier(.16,.7,.2,1);
 
-    /* Recorte do vídeo. Valores só iniciais: o JS lê a proporção REAL do arquivo (videoWidth/videoHeight)
-       e detecta barras pretas embutidas, reescrevendo os dois em #intro.
-       --bars = fração da altura do arquivo que é barra, em CADA lado (0 = sem barras).
-       --A    = proporção da cena visível = (largura/altura do arquivo) / (1 - 2*bars). */
-    --bars:0;
-    --A:1.7778;
-    --px:52%;                       /* foco horizontal (carro) */
-    --py:50%;                       /* foco vertical */
+/* ==========================================================
+   1. VARIÁVEIS GERAIS
+   ========================================================== */
+
+:root {
+    /* Cores principais da identidade visual. */
+    --red: #e50914;
+    --black: #000;
+    --white: #fff;
+
+    /*
+     * Intensidade do clarão:
+     * 0 = sem iluminação extra;
+     * 1 = intensidade máxima prevista.
+     *
+     * O JavaScript atualiza esse valor durante a animação.
+     */
+    --flash: 0;
+
+    /* Posições horizontais dos dois raios na cena. */
+    --bx1: 27%;
+    --bx2: 73%;
+
+    /*
+     * Progresso da revelação da marca.
+     * Controla transparência, máscara, desfoque e escala.
+     */
+    --rv: 0;
+
+    /* Intensidade do brilho central da marca. */
+    --gl: 0;
+
+    /* Progresso do reflexo que atravessa as letras. */
+    --sh: 0;
+
+    /* Curva de aceleração utilizada nas transições da marca. */
+    --ease-cine: cubic-bezier(.16, .7, .2, 1);
+
+    /*
+     * Fração da altura ocupada por uma barra preta em cada lado.
+     * O JavaScript pode atualizar esse valor após analisar o vídeo.
+     */
+    --bars: 0;
+
+    /*
+     * Proporção da área visível do vídeo.
+     * O valor inicial corresponde aproximadamente a 16:9.
+     */
+    --A: 1.7778;
+
+    /* Ponto de enquadramento horizontal e vertical do vídeo. */
+    --px: 52%;
+    --py: 50%;
 }
 
-/* 2. RESET */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:var(--black);overflow:hidden}
-body{font-family:'Inter',system-ui,sans-serif;color:var(--white);-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
-/* 3. SHELL */
-.intro{position:fixed;inset:0;background:var(--black);overflow:hidden;isolation:isolate}
-.intro>*{position:absolute}
-.stage{inset:0;transition:opacity .9s ease-in}
-.stage>*{position:absolute;pointer-events:none}
-/* Depois do clarão a cena vai a PRETO TOTAL: só a fumaça fica na tela (o carro some) */
-.is-dark .stage{opacity:0;transition:opacity .6s ease-out}
+/* ==========================================================
+   2. RESET E CONFIGURAÇÕES BÁSICAS
+   ========================================================== */
 
-/* 4. FILM — equivalente a object-fit:cover, já descontando as barras do arquivo */
-.film{left:var(--px);top:var(--py);
-    width:max(100vw,calc(100vh*var(--A)));
-    height:max(100vh,calc(100vw/var(--A)));
-    transform:translate(calc(-1*var(--px)),calc(-1*var(--py)));
-    overflow:hidden;opacity:0;isolation:isolate}
-.film>*{position:absolute;pointer-events:none}
-@supports (height:100dvh){
-    .film{width:max(100vw,calc(100dvh*var(--A)));height:max(100dvh,calc(100vw/var(--A)))}
+/* Padroniza o cálculo das dimensões e remove espaços padrão. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
-/* Durante o clarão o próprio vídeo ganha brilho/contraste e perde um pouco de cor (luz fria) */
-.film__video{display:block;left:0;width:100%;object-fit:fill;background:#000;
-    height:calc(100% / (1 - 2*var(--bars)));
-    top:calc(-100% * var(--bars) / (1 - 2*var(--bars)));
-    filter:brightness(calc(1 + var(--flash)*.6)) contrast(calc(1 + var(--flash)*.14)) saturate(calc(1 - var(--flash)*.35))}
-.is-scene .film{opacity:1;transition:opacity 1.8s ease-out}
 
-.fallback{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;opacity:0;
-    filter:brightness(calc(1 + var(--flash)*.6)) contrast(calc(1 + var(--flash)*.14)) saturate(calc(1 - var(--flash)*.35))}
-.is-fallback .fallback{opacity:1;transition:opacity 1.8s ease-out}
-.is-fallback .film{display:none}
+/* Ocupa a tela e impede rolagem durante a introdução. */
+html,
+body {
+    height: 100%;
+    background: var(--black);
+    overflow: hidden;
+}
 
-/* 5. ATMOSFERA + LUZ DOS RAIOS */
-.atmos{inset:0;opacity:0;transition:opacity 2.4s ease;mix-blend-mode:screen;
-    background:radial-gradient(ellipse 70% 20% at 50% 50%,rgba(229,9,20,.18),transparent 70%)}
-.is-glow .atmos{opacity:.7}
+/* Define a tipografia e a cor padrão dos textos. */
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--white);
+    -webkit-font-smoothing: antialiased;
+}
 
-/* .dimmer "abre" durante o clarão (opacity = 1 - flash): a cena volta a ser vista, em vez de ser coberta de branco */
-.dimmer{inset:0;opacity:calc(1 - var(--flash)*.9)}
-.dim{position:absolute;inset:0;background:#000;opacity:0}
-.is-fade .dim{opacity:.55;transition:opacity 1.6s ease-in}
-.is-storm .dim{opacity:.94;transition:opacity 1s ease}
+/* Remove a aparência padrão dos botões. */
+button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
 
-/* Luz fria vinda do céu, centrada nos dois raios. soft-light realça contornos e brilhos da carroceria e do céu */
-.lit{inset:0;mix-blend-mode:soft-light;opacity:calc(var(--flash)*1.2);
+
+/* ==========================================================
+   3. ESTRUTURA PRINCIPAL
+   ========================================================== */
+
+/*
+ * Mantém a introdução fixa sobre toda a janela.
+ * isolation cria um contexto próprio para mistura de camadas.
+ */
+.intro {
+    position: fixed;
+    inset: 0;
+    background: var(--black);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Posiciona as camadas diretamente dentro da introdução. */
+.intro > * {
+    position: absolute;
+}
+
+/* Contêiner da cena: vídeo, iluminação e atmosfera. */
+.stage {
+    inset: 0;
+    transition: opacity .9s ease-in;
+}
+
+/*
+ * As camadas visuais não interceptam cliques.
+ * Assim, os controles permanecem acessíveis.
+ */
+.stage > * {
+    position: absolute;
+    pointer-events: none;
+}
+
+/*
+ * Escurece completamente a cena quando o JavaScript
+ * adiciona a classe is-dark a um elemento ancestral.
+ */
+.is-dark .stage {
+    opacity: 0;
+    transition: opacity .6s ease-out;
+}
+
+
+/* ==========================================================
+   4. VÍDEO E IMAGEM ALTERNATIVA
+   ========================================================== */
+
+/*
+ * Dimensiona o contêiner para preencher a tela sem deixar
+ * espaços vazios, considerando a proporção da cena.
+ *
+ * overflow corta as partes do vídeo que ultrapassam o quadro.
+ */
+.film {
+    left: var(--px);
+    top: var(--py);
+
+    width: max(
+        100vw,
+        calc(100vh * var(--A))
+    );
+
+    height: max(
+        100vh,
+        calc(100vw / var(--A))
+    );
+
+    transform: translate(
+        calc(-1 * var(--px)),
+        calc(-1 * var(--py))
+    );
+
+    overflow: hidden;
+    opacity: 0;
+    isolation: isolate;
+}
+
+/* Sobrepõe vídeo e efeitos dentro do mesmo enquadramento. */
+.film > * {
+    position: absolute;
+    pointer-events: none;
+}
+
+/*
+ * Utiliza a altura dinâmica da janela quando disponível.
+ * Isso acompanha melhor as mudanças das barras do navegador
+ * em dispositivos móveis.
+ */
+@supports (height: 100dvh) {
+    .film {
+        width: max(
+            100vw,
+            calc(100dvh * var(--A))
+        );
+
+        height: max(
+            100dvh,
+            calc(100vw / var(--A))
+        );
+    }
+}
+
+/*
+ * Amplia e desloca o vídeo para retirar as barras pretas
+ * embutidas no arquivo, conforme o valor de --bars.
+ *
+ * Durante o clarão, aumenta brilho e contraste
+ * e reduz parcialmente a saturação.
+ */
+.film__video {
+    display: block;
+    left: 0;
+    width: 100%;
+    object-fit: fill;
+    background: #000;
+
+    height: calc(
+        100% / (1 - 2 * var(--bars))
+    );
+
+    top: calc(
+        -100% * var(--bars) / (1 - 2 * var(--bars))
+    );
+
+    filter:
+        brightness(calc(1 + var(--flash) * .6))
+        contrast(calc(1 + var(--flash) * .14))
+        saturate(calc(1 - var(--flash) * .35));
+}
+
+/* Revela o vídeo quando a cena é iniciada. */
+.is-scene .film {
+    opacity: 1;
+    transition: opacity 1.8s ease-out;
+}
+
+/*
+ * Imagem utilizada quando o JavaScript ativa o modo alternativo.
+ * A origem da imagem é definida fora deste CSS.
+ */
+.fallback {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: 50% 55%;
+
+    opacity: 0;
+
+    filter:
+        brightness(calc(1 + var(--flash) * .6))
+        contrast(calc(1 + var(--flash) * .14))
+        saturate(calc(1 - var(--flash) * .35));
+}
+
+/* Exibe a imagem alternativa. */
+.is-fallback .fallback {
+    opacity: 1;
+    transition: opacity 1.8s ease-out;
+}
+
+/* Esconde o vídeo enquanto a imagem alternativa é utilizada. */
+.is-fallback .film {
+    display: none;
+}
+
+
+/* ==========================================================
+   5. ATMOSFERA E ILUMINAÇÃO DOS RAIOS
+   ========================================================== */
+
+/* Adiciona um brilho vermelho suave na região central da cena. */
+.atmos {
+    inset: 0;
+    opacity: 0;
+    transition: opacity 2.4s ease;
+    mix-blend-mode: screen;
+
+    background: radial-gradient(
+        ellipse 70% 20% at 50% 50%,
+        rgba(229, 9, 20, .18),
+        transparent 70%
+    );
+}
+
+/* Ativa o brilho vermelho durante a sequência. */
+.is-glow .atmos {
+    opacity: .7;
+}
+
+/*
+ * Reduz a força da camada de escurecimento durante o clarão,
+ * permitindo que o cenário fique mais visível.
+ */
+.dimmer {
+    inset: 0;
+    opacity: calc(1 - var(--flash) * .9);
+}
+
+/* Camada preta responsável pelo escurecimento progressivo. */
+.dim {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: 0;
+}
+
+/* Primeiro estágio de escurecimento. */
+.is-fade .dim {
+    opacity: .55;
+    transition: opacity 1.6s ease-in;
+}
+
+/* Escurecimento mais intenso durante a tempestade. */
+.is-storm .dim {
+    opacity: .94;
+    transition: opacity 1s ease;
+}
+
+/*
+ * Simula a iluminação fria dos raios sobre a cena.
+ * As posições dos focos acompanham --bx1 e --bx2.
+ */
+.lit {
+    inset: 0;
+    mix-blend-mode: soft-light;
+    opacity: calc(var(--flash) * 1.2);
+
     background:
-        radial-gradient(ellipse 40% 42% at var(--bx1) 14%,rgba(232,239,250,.95),transparent 72%),
-        radial-gradient(ellipse 40% 42% at var(--bx2) 14%,rgba(232,239,250,.95),transparent 72%),
-        linear-gradient(to bottom,rgba(214,226,244,.55),rgba(214,226,244,.25) 60%,rgba(214,226,244,.45))}
-/* Asfalto molhado: listras verticais sob cada raio (reflexo do céu) + brilho geral do chão */
-.wet{inset:0;mix-blend-mode:screen;opacity:calc(var(--flash)*.65);
+        radial-gradient(
+            ellipse 40% 42% at var(--bx1) 14%,
+            rgba(232, 239, 250, .95),
+            transparent 72%
+        ),
+        radial-gradient(
+            ellipse 40% 42% at var(--bx2) 14%,
+            rgba(232, 239, 250, .95),
+            transparent 72%
+        ),
+        linear-gradient(
+            to bottom,
+            rgba(214, 226, 244, .55),
+            rgba(214, 226, 244, .25) 60%,
+            rgba(214, 226, 244, .45)
+        );
+}
+
+/* Simula reflexos dos raios sobre o chão molhado. */
+.wet {
+    inset: 0;
+    mix-blend-mode: screen;
+    opacity: calc(var(--flash) * .65);
+
     background:
-        radial-gradient(ellipse 5% 26% at var(--bx1) 86%,rgba(214,226,244,.55),transparent 75%),
-        radial-gradient(ellipse 5% 26% at var(--bx2) 86%,rgba(214,226,244,.55),transparent 75%),
-        linear-gradient(to bottom,transparent 58%,rgba(210,225,245,.24) 78%,rgba(210,225,245,.05))}
-/* Neblina do horizonte acende com o clarão */
-.mist{inset:0;mix-blend-mode:screen;opacity:calc(var(--flash)*.5);
-    background:linear-gradient(to bottom,transparent 38%,rgba(190,205,228,.32) 52%,transparent 66%)}
-/* Lift global contido (nunca vira tela branca) */
-.flash-lift{inset:0;mix-blend-mode:screen;opacity:calc(var(--flash)*.4);
-    background:radial-gradient(ellipse 90% 60% at 50% 12%,rgba(222,232,246,.9),rgba(205,218,238,.3) 60%,rgba(205,218,238,.05))}
-
-/* 6. FX */
-.fx{inset:0;width:100%;height:100%;pointer-events:none}
-.vignette{inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.72) 100%)}
-.grain{inset:-50%;width:200%;height:200%;pointer-events:none;opacity:.05;background-image:var(--grain);animation:grain .9s steps(6) infinite}
-/* Fumaça: canvas em meia resolução esticado pela CSS (bordas naturalmente macias) */
-.smoke{inset:0;width:100%;height:100%;pointer-events:none}
-
-/* 7. TIPOGRAFIA (kicker no céu, para não competir com o carro) */
-.kicker{left:0;right:0;top:12vh;margin:0 auto;max-width:88vw;text-align:center;font-weight:600;font-size:clamp(9px,1.05vw,14px);
-    letter-spacing:.55em;opacity:0;color:#d9d9d9;text-shadow:0 2px 18px rgba(0,0,0,.8);
-    transition:opacity 1.6s ease,letter-spacing 2.8s var(--ease-cine)}
-.is-kicker .kicker{opacity:.75;letter-spacing:.34em}
-.is-kicker-out .kicker{opacity:0;transition:opacity 1s ease}
-
-/* 8. MARCA
-   A revelação é dirigida pelo JS (--rv 0→1, --gl) em sincronia com a fumaça:
-   1) --gl acende um pequeno brilho no centro; 2) --rv abre uma máscara elíptica a partir do centro
-   (trechos das letras aparecem primeiro), tira o blur e assenta o espaçamento (.20em → .12em, o valor original). */
-.brand{inset:0;display:grid;grid-template-rows:1fr 1fr;justify-items:center;text-align:center;pointer-events:none}
-.brand__line{position:absolute;top:50%;left:50%;width:0;height:1px;opacity:0;transform:translate(-50%,-50%);
-    background:linear-gradient(90deg,transparent,var(--red) 30%,#fff 50%,var(--red) 70%,transparent);
-    box-shadow:0 0 14px 1px rgba(229,9,20,.45);transition:width 1.4s cubic-bezier(.7,0,.2,1),opacity .6s ease}
-.is-brand-line .brand__line{width:min(72vw,760px);opacity:1}
-.is-brand .brand__line{opacity:.35;transition:opacity 1.5s ease}
-.brand__name{position:relative;align-self:end;padding-bottom:1.8vh;font-weight:900;font-size:clamp(38px,9vw,132px);line-height:1}
-.brand__glint{position:absolute;left:50%;top:50%;width:150%;height:300%;pointer-events:none;mix-blend-mode:screen;
-    opacity:var(--gl);transform:translate(-50%,-50%) scale(calc(.25 + var(--gl)*.75));
-    background:radial-gradient(ellipse 30% 22% at 50% 50%,rgba(255,255,255,.75),rgba(255,236,232,.28) 45%,rgba(229,9,20,.14) 70%,transparent 100%)}
-.brand__mask{position:relative;display:inline-block;padding:.15em .12em;
-    opacity:min(1,calc(var(--rv)*3));
-    letter-spacing:calc(.2em - var(--rv)*.08em);margin-right:calc(-.2em + var(--rv)*.08em);
-    filter:blur(calc((1 - var(--rv))*12px));
-    transform:scale(calc(1.06 - var(--rv)*.06));
-    -webkit-mask-image:radial-gradient(ellipse calc(6% + var(--rv)*140%) 170% at 50% 50%,#000 35%,transparent 100%);
-            mask-image:radial-gradient(ellipse calc(6% + var(--rv)*140%) 170% at 50% 50%,#000 35%,transparent 100%)}
-.brand__mask em{font-style:normal;color:var(--red);text-shadow:0 0 24px rgba(229,9,20,.28)}
-/* Reflexo de luz que atravessa as letras (cópia do texto, transparente, só com o gradiente recortado no texto) */
-.brand__mask::after{content:attr(data-text);position:absolute;inset:.15em .12em;white-space:nowrap;pointer-events:none;
-    color:transparent;
-    background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.75) 50%,transparent 58%);
-    background-size:250% 100%;background-repeat:no-repeat;background-position:calc(100% - var(--sh)*100%) 0;
-    -webkit-background-clip:text;background-clip:text}
-.brand__sub{visibility:hidden;align-self:start;padding-top:2.4vh;font-weight:600;font-size:clamp(10px,1.3vw,17px);letter-spacing:.6em;margin-right:-.6em;color:#ddd;
-    opacity:0;transition:opacity 1.6s ease,letter-spacing 2.4s var(--ease-cine)}
-.is-sub .brand__sub{visibility:visible;opacity:.85;letter-spacing:.46em}
-
-/* 9. CONTROLES */
-.veil{inset:0;background:#000;opacity:0;pointer-events:none;z-index:50;transition:opacity 1s ease}
-.is-out .veil{opacity:1}
-.is-skipping .veil{transition-duration:.45s}
-.skip{top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));z-index:60;display:flex;gap:10px;align-items:center;
-    padding:8px 14px;font-size:10px;font-weight:600;letter-spacing:.22em;color:rgba(255,255,255,.6);
-    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:999px;
-    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .25s,color .25s,box-shadow .25s,opacity .4s}
-.skip i{font-style:normal;font-size:14px;line-height:1}
-.skip:hover{color:#fff;border-color:var(--red);box-shadow:0 0 14px rgba(229,9,20,.3)}
-.skip:focus-visible{outline:2px solid var(--red);outline-offset:3px;color:#fff}
-.is-out .skip{opacity:0}
-
-/* 10. ANIMAÇÕES */
-@keyframes grain{
-    0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}
-    60%{transform:translate(-5%,-2%)}80%{transform:translate(4%,4%)}100%{transform:translate(0,0)}}
-
-/* 11. RESPONSIVO */
-@media (max-width:720px){
-    :root{--px:55%}                 /* telas verticais: mantém a frente do carro no quadro */
-    .kicker{font-size:9px;letter-spacing:.3em;top:14vh}
-    .is-kicker .kicker{letter-spacing:.22em}
-    .grain{animation:none}
-    .brand__sub{letter-spacing:.3em}
-    .is-sub .brand__sub{letter-spacing:.3em}
-}
-@media (max-height:480px) and (orientation:landscape){
-    .kicker{top:8vh}
+        radial-gradient(
+            ellipse 5% 26% at var(--bx1) 86%,
+            rgba(214, 226, 244, .55),
+            transparent 75%
+        ),
+        radial-gradient(
+            ellipse 5% 26% at var(--bx2) 86%,
+            rgba(214, 226, 244, .55),
+            transparent 75%
+        ),
+        linear-gradient(
+            to bottom,
+            transparent 58%,
+            rgba(210, 225, 245, .24) 78%,
+            rgba(210, 225, 245, .05)
+        );
 }
 
-/* 12. ACESSIBILIDADE
-   Reduced motion: a cena continua (imagem estática em vez do vídeo, feita no JS), mas com um único clarão suave,
-   sem tremor, fumaça reduzida e tempos curtos. A marca continua aparecendo. */
-@media (prefers-reduced-motion:reduce){
-    .grain,.kicker{display:none}
-    .is-fallback .fallback,.is-scene .film{transition-duration:.5s}
-    .is-dark .stage{transition-duration:.4s}
-    .brand__line,.brand__sub,.veil{transition-duration:.35s}
+/* Ilumina uma faixa de neblina próxima ao horizonte. */
+.mist {
+    inset: 0;
+    mix-blend-mode: screen;
+    opacity: calc(var(--flash) * .5);
+
+    background: linear-gradient(
+        to bottom,
+        transparent 38%,
+        rgba(190, 205, 228, .32) 52%,
+        transparent 66%
+    );
+}
+
+/* Complementa o clarão com uma iluminação ampla vinda do céu. */
+.flash-lift {
+    inset: 0;
+    mix-blend-mode: screen;
+    opacity: calc(var(--flash) * .4);
+
+    background: radial-gradient(
+        ellipse 90% 60% at 50% 12%,
+        rgba(222, 232, 246, .9),
+        rgba(205, 218, 238, .3) 60%,
+        rgba(205, 218, 238, .05)
+    );
+}
+
+
+/* ==========================================================
+   6. CANVAS E EFEITOS DE TELA
+   ========================================================== */
+
+/* Ajusta o canvas dos efeitos para ocupar toda a introdução. */
+.fx {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* Escurece as bordas e destaca a região central da imagem. */
+.vignette {
+    inset: 0;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 50%,
+        rgba(0, 0, 0, .72) 100%
+    );
+}
+
+/*
+ * Cria a camada de granulação.
+ * A textura deve ser fornecida pela variável --grain.
+ *
+ * A área maior evita revelar bordas durante os deslocamentos.
+ */
+.grain {
+    inset: -50%;
+    width: 200%;
+    height: 200%;
+
+    pointer-events: none;
+    opacity: .05;
+
+    background-image: var(--grain);
+    animation: grain .9s steps(6) infinite;
+}
+
+/*
+ * Dimensiona o canvas da fumaça.
+ * O desenho e a resolução interna são controlados pelo JavaScript.
+ */
+.smoke {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+
+/* ==========================================================
+   7. FRASE DE ABERTURA
+   ========================================================== */
+
+/* Posiciona a frase na parte superior da cena. */
+.kicker {
+    left: 0;
+    right: 0;
+    top: 12vh;
+
+    margin: 0 auto;
+    max-width: 88vw;
+
+    text-align: center;
+    font-weight: 600;
+    font-size: clamp(9px, 1.05vw, 14px);
+    letter-spacing: .55em;
+
+    opacity: 0;
+    color: #d9d9d9;
+
+    text-shadow: 0 2px 18px rgba(0, 0, 0, .8);
+
+    transition:
+        opacity 1.6s ease,
+        letter-spacing 2.8s var(--ease-cine);
+}
+
+/* Revela a frase e reduz o espaçamento entre as letras. */
+.is-kicker .kicker {
+    opacity: .75;
+    letter-spacing: .34em;
+}
+
+/* Retira a frase antes da próxima etapa da animação. */
+.is-kicker-out .kicker {
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+
+/* ==========================================================
+   8. MARCA MOTORFLEX
+   ========================================================== */
+
+/*
+ * Divide a tela em duas linhas:
+ * o nome fica acima do centro e o subtítulo abaixo.
+ */
+.brand {
+    inset: 0;
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    justify-items: center;
+
+    text-align: center;
+    pointer-events: none;
+}
+
+/* Linha luminosa que se expande horizontalmente no centro. */
+.brand__line {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 0;
+    height: 1px;
+    opacity: 0;
+
+    transform: translate(-50%, -50%);
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--red) 30%,
+        #fff 50%,
+        var(--red) 70%,
+        transparent
+    );
+
+    box-shadow: 0 0 14px 1px rgba(229, 9, 20, .45);
+
+    transition:
+        width 1.4s cubic-bezier(.7, 0, .2, 1),
+        opacity .6s ease;
+}
+
+/* Expande a linha no momento indicado pelo JavaScript. */
+.is-brand-line .brand__line {
+    width: min(72vw, 760px);
+    opacity: 1;
+}
+
+/* Reduz a intensidade da linha quando a marca aparece. */
+.is-brand .brand__line {
+    opacity: .35;
+    transition: opacity 1.5s ease;
+}
+
+/* Define tamanho, peso e posição do nome MotorFlex. */
+.brand__name {
+    position: relative;
+    align-self: end;
+    padding-bottom: 1.8vh;
+
+    font-weight: 900;
+    font-size: clamp(38px, 9vw, 132px);
+    line-height: 1;
+}
+
+/* Brilho central que acompanha a revelação das letras. */
+.brand__glint {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    width: 150%;
+    height: 300%;
+
+    pointer-events: none;
+    mix-blend-mode: screen;
+
+    opacity: var(--gl);
+
+    transform:
+        translate(-50%, -50%)
+        scale(calc(.25 + var(--gl) * .75));
+
+    background: radial-gradient(
+        ellipse 30% 22% at 50% 50%,
+        rgba(255, 255, 255, .75),
+        rgba(255, 236, 232, .28) 45%,
+        rgba(229, 9, 20, .14) 70%,
+        transparent 100%
+    );
+}
+
+/*
+ * Revela o texto conforme --rv aumenta:
+ * - Aumenta a opacidade;
+ * - Reduz o espaçamento;
+ * - Retira o desfoque;
+ * - Ajusta a escala;
+ * - Amplia a máscara a partir do centro.
+ */
+.brand__mask {
+    position: relative;
+    display: inline-block;
+
+    padding: .15em .12em;
+
+    opacity: min(1, calc(var(--rv) * 3));
+
+    letter-spacing: calc(.2em - var(--rv) * .08em);
+    margin-right: calc(-.2em + var(--rv) * .08em);
+
+    filter: blur(calc((1 - var(--rv)) * 12px));
+
+    transform: scale(calc(1.06 - var(--rv) * .06));
+
+    -webkit-mask-image: radial-gradient(
+        ellipse calc(6% + var(--rv) * 140%) 170% at 50% 50%,
+        #000 35%,
+        transparent 100%
+    );
+
+    mask-image: radial-gradient(
+        ellipse calc(6% + var(--rv) * 140%) 170% at 50% 50%,
+        #000 35%,
+        transparent 100%
+    );
+}
+
+/* Destaca a parte FLEX em vermelho sem aplicar itálico. */
+.brand__mask em {
+    font-style: normal;
+    color: var(--red);
+    text-shadow: 0 0 24px rgba(229, 9, 20, .28);
+}
+
+/*
+ * Cria uma cópia visual do texto usando o atributo data-text.
+ * O gradiente fica recortado nas letras e sua posição
+ * acompanha --sh, formando um reflexo em movimento.
+ */
+.brand__mask::after {
+    content: attr(data-text);
+
+    position: absolute;
+    inset: .15em .12em;
+
+    white-space: nowrap;
+    pointer-events: none;
+    color: transparent;
+
+    background: linear-gradient(
+        105deg,
+        transparent 42%,
+        rgba(255, 255, 255, .75) 50%,
+        transparent 58%
+    );
+
+    background-size: 250% 100%;
+    background-repeat: no-repeat;
+    background-position: calc(100% - var(--sh) * 100%) 0;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+/* Subtítulo exibido abaixo da marca. */
+.brand__sub {
+    visibility: hidden;
+    align-self: start;
+
+    padding-top: 2.4vh;
+
+    font-weight: 600;
+    font-size: clamp(10px, 1.3vw, 17px);
+
+    letter-spacing: .6em;
+    margin-right: -.6em;
+
+    color: #ddd;
+    opacity: 0;
+
+    transition:
+        opacity 1.6s ease,
+        letter-spacing 2.4s var(--ease-cine);
+}
+
+/* Revela o subtítulo e ajusta o espaçamento das letras. */
+.is-sub .brand__sub {
+    visibility: visible;
+    opacity: .85;
+    letter-spacing: .46em;
+}
+
+
+/* ==========================================================
+   9. ENCERRAMENTO E BOTÃO PULAR
+   ========================================================== */
+
+/* Camada preta utilizada na transição de saída da introdução. */
+.veil {
+    inset: 0;
+    background: #000;
+
+    opacity: 0;
+    pointer-events: none;
+    z-index: 50;
+
+    transition: opacity 1s ease;
+}
+
+/* Fecha a cena com uma transição para preto. */
+.is-out .veil {
+    opacity: 1;
+}
+
+/* Encurta a transição quando o usuário pula a introdução. */
+.is-skipping .veil {
+    transition-duration: .45s;
+}
+
+/*
+ * Posiciona o botão no canto superior direito.
+ * safe-area-inset evita áreas ocupadas por recortes da tela.
+ */
+.skip {
+    top: max(16px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+
+    z-index: 60;
+
+    display: flex;
+    gap: 10px;
+    align-items: center;
+
+    padding: 8px 14px;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .22em;
+
+    color: rgba(255, 255, 255, .6);
+    background: rgba(255, 255, 255, .04);
+
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 999px;
+
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+
+    transition:
+        border-color .25s,
+        color .25s,
+        box-shadow .25s,
+        opacity .4s;
+}
+
+/* Padroniza o símbolo exibido dentro do botão. */
+.skip i {
+    font-style: normal;
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* Destaca o botão quando o ponteiro está sobre ele. */
+.skip:hover {
+    color: #fff;
+    border-color: var(--red);
+    box-shadow: 0 0 14px rgba(229, 9, 20, .3);
+}
+
+/* Torna o foco visível durante a navegação por teclado. */
+.skip:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+    color: #fff;
+}
+
+/* Esconde visualmente o botão durante a saída. */
+.is-out .skip {
+    opacity: 0;
+}
+
+
+/* ==========================================================
+   10. ANIMAÇÃO DA GRANULAÇÃO
+   ========================================================== */
+
+/*
+ * Desloca a textura em pequenos saltos.
+ * A combinação com steps(6) produz o aspecto de filme.
+ */
+@keyframes grain {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    20% {
+        transform: translate(-4%, 3%);
+    }
+
+    40% {
+        transform: translate(3%, -5%);
+    }
+
+    60% {
+        transform: translate(-5%, -2%);
+    }
+
+    80% {
+        transform: translate(4%, 4%);
+    }
+
+    100% {
+        transform: translate(0, 0);
+    }
+}
+
+
+/* ==========================================================
+   11. RESPONSIVIDADE
+   ========================================================== */
+
+/* Ajustes para celulares e telas estreitas. */
+@media (max-width: 720px) {
+    :root {
+        /* Desloca o enquadramento horizontal do vídeo. */
+        --px: 55%;
+    }
+
+    .kicker {
+        font-size: 9px;
+        letter-spacing: .3em;
+        top: 14vh;
+    }
+
+    .is-kicker .kicker {
+        letter-spacing: .22em;
+    }
+
+    /* Retira o movimento da granulação em telas menores. */
+    .grain {
+        animation: none;
+    }
+
+    .brand__sub {
+        letter-spacing: .3em;
+    }
+
+    .is-sub .brand__sub {
+        letter-spacing: .3em;
+    }
+}
+
+/* Ajusta a frase em telas baixas utilizadas na horizontal. */
+@media (max-height: 480px) and (orientation: landscape) {
+    .kicker {
+        top: 8vh;
+    }
+}
+
+
+/* ==========================================================
+   12. PREFERÊNCIA POR MOVIMENTO REDUZIDO
+   ========================================================== */
+
+/*
+ * Respeita a preferência de acessibilidade do dispositivo.
+ * Este bloco remove algumas camadas e encurta transições.
+ *
+ * A substituição do vídeo e a redução dos efeitos desenhados
+ * nos canvas precisam ser realizadas pelo JavaScript.
+ */
+@media (prefers-reduced-motion: reduce) {
+    .grain,
+    .kicker {
+        display: none;
+    }
+
+    .is-fallback .fallback,
+    .is-scene .film {
+        transition-duration: .5s;
+    }
+
+    .is-dark .stage {
+        transition-duration: .4s;
+    }
+
+    .brand__line,
+    .brand__sub,
+    .veil {
+        transition-duration: .35s;
+    }
 }

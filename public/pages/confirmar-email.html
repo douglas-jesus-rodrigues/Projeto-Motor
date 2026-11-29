@@ -1,58 +1,84 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-
+    <!-- Permite exibir acentos, símbolos e caracteres especiais. -->
     <meta charset="UTF-8">
 
+    <!-- Adapta a página à largura de computadores e celulares. -->
     <meta
         name="viewport"
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>
-        Email confirmado | MotorFlex
-    </title>
+    <!-- Cor sugerida para a interface do navegador no celular. -->
+    <meta name="theme-color" content="#050505">
 
+    <!-- Evita a indexação desta página de confirmação. -->
+    <meta name="robots" content="noindex">
+
+    <title>E-mail confirmado | MotorFlex</title>
+
+    <!-- Ícone exibido na aba do navegador. -->
     <link
         rel="icon"
         href="/imagens/favicon.ico"
+        type="image/x-icon"
     >
 
+    <!-- Estilos específicos da confirmação de e-mail. -->
     <link
         rel="stylesheet"
         href="/css/confirmar-email.css"
     >
-
 </head>
+
 <body>
+    <!-- ==========================================================
+         CONFIRMAÇÃO DE E-MAIL
 
-    <main class="card">
+         Esta página apresenta o resultado da confirmação.
+         A validação do token e a ativação da conta devem ocorrer
+         no servidor antes do redirecionamento para esta tela.
 
+         Abrir este HTML diretamente não confirma uma conta.
+         ========================================================== -->
+
+    <main
+        class="card"
+        aria-labelledby="tituloConfirmacao"
+    >
+        <!-- Identidade visual.
+             O span permite destacar “Flex” com a cor da marca. -->
         <h1 class="logo">
             Motor<span>Flex</span>
         </h1>
 
-        <div class="icone">
+        <!-- Ilustração decorativa.
+             O resultado já é informado pelo texto abaixo. -->
+        <div
+            class="icone"
+            aria-hidden="true"
+        >
             ✅
         </div>
 
-        <h2>
-            Email confirmado com sucesso!
+        <!-- Mensagem principal associada à região main. -->
+        <h2 id="tituloConfirmacao">
+            E-mail confirmado com sucesso!
         </h2>
 
+        <!-- Orientação sobre a próxima ação disponível. -->
         <p class="texto">
-
-            Sua conta foi ativada
-            com sucesso.
+            Seu endereço de e-mail foi confirmado.
 
             <br><br>
 
-            Agora você já pode acessar
-            a plataforma MotorFlex
-            e anunciar seus veículos.
-
+            Entre na sua conta para acessar a MotorFlex
+            e gerenciar seus anúncios.
         </p>
 
+        <!-- Acesso à página de autenticação.
+             A confirmação do e-mail não substitui o login. -->
         <a
             href="/pages/login.html"
             class="btn-login"
@@ -60,11 +86,10 @@
             Ir para login
         </a>
 
+        <!-- Identificação da plataforma no rodapé do card. -->
         <p class="rodape">
             © MotorFlex
         </p>
-
     </main>
-
 </body>
 </html>

@@ -1,217 +1,797 @@
 <!DOCTYPE html>
+<!-- A classe no html permite aplicar estilos específicos da página inicial. -->
 <html lang="pt-BR" class="tela-home">
 <head>
+    <!-- Permite exibir acentos e caracteres especiais. -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Adapta o conteúdo à largura do dispositivo. -->
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
     <title>MotorFlex - Compre e Venda Veículos com Segurança</title>
-    <link rel="stylesheet" href="../css/index.css">
-    <link rel="icon" type="image/x-icon" href="/imagens/favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Estilos da página inicial.
+         O caminho relativo considera a localização deste HTML. -->
+    <link
+        rel="stylesheet"
+        href="../css/index.css"
+    >
+
+    <!-- Ícone exibido na aba do navegador. -->
+    <link
+        rel="icon"
+        type="image/x-icon"
+        href="/imagens/favicon.ico"
+    >
+
+    <!-- Antecipa as conexões utilizadas pela fonte Inter. -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <!-- Pesos utilizados nos títulos, textos e controles. -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Biblioteca de ícones utilizados na página. -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    >
 </head>
+
 <body class="tela-home">
+
+    <!-- ==========================================================
+         1. CABEÇALHO E NAVEGAÇÃO
+         ========================================================== -->
+
     <header class="header">
-        <nav class="navbar">
+        <nav
+            class="navbar"
+            aria-label="Navegação principal"
+        >
+            <!-- A marca utiliza o mesmo mecanismo de navegação
+                 das opções com a classe nav-link. -->
             <div class="logo">
-                <a href="#home" class="nav-link" data-target="home">Motor<span>Flex</span></a>
+                <a
+                    href="#home"
+                    class="nav-link"
+                    data-target="home"
+                >
+                    Motor<span>Flex</span>
+                </a>
             </div>
-            <button class="btn-mobile" id="btnMobile" aria-label="Abrir Menu">
-                <span></span><span></span><span></span>
+
+            <!-- Controle do menu em telas menores.
+
+                 O JavaScript deve atualizar aria-expanded
+                 conforme o menu for aberto ou fechado.
+
+                 As três barras são elementos decorativos
+                 cuja aparência é definida no CSS. -->
+            <button
+                type="button"
+                class="btn-mobile"
+                id="btnMobile"
+                aria-label="Abrir Menu"
+                aria-controls="menuNavegacao"
+                aria-expanded="false"
+            >
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
             </button>
-            <ul class="menu" id="menuNavegacao">
-                <li><a href="#home" class="nav-link active" data-target="home">Inicio</a></li>
-                <li><a href="/pages/catalogo.html">Catálogo</a></li>
-                <li><a href="#sobre" class="nav-link" data-target="sobre">Sobre</a></li>
-                <li><a href="#contato" class="nav-link" data-target="contato">Contato</a></li>
+
+            <!-- data-target identifica a seção a ser ativada.
+
+                 Os destinos #home, #sobre e #contato foram mantidos
+                 para preservar a integração existente com index.js.
+
+                 O script deve relacioná-los a sec-home,
+                 sec-sobre e sec-contato. -->
+            <ul
+                class="menu"
+                id="menuNavegacao"
+            >
+                <li>
+                    <a
+                        href="#home"
+                        class="nav-link active"
+                        data-target="home"
+                    >
+                        Início
+                    </a>
+                </li>
+
+                <!-- O catálogo é outra página, sem data-target. -->
+                <li>
+                    <a href="/pages/catalogo.html">
+                        Catálogo
+                    </a>
+                </li>
+
+                <li>
+                    <a
+                        href="#sobre"
+                        class="nav-link"
+                        data-target="sobre"
+                    >
+                        Sobre
+                    </a>
+                </li>
+
+                <li>
+                    <a
+                        href="#contato"
+                        class="nav-link"
+                        data-target="contato"
+                    >
+                        Contato
+                    </a>
+                </li>
             </ul>
+
+
+            <!-- ==================================================
+                 2. AÇÕES DA CONTA
+                 ================================================== -->
+
             <div class="auth-actions">
+
+                <!-- Opções inicialmente disponíveis ao visitante.
+                     O JavaScript deve ajustar a exibição conforme
+                     o estado de autenticação. -->
                 <div id="acoesDeslogado">
-                    <a href="/pages/login.html" class="btn-secondary" id="btnLogin">Entrar</a>
-                    <a href="/pages/cadastro.html" class="btn-action" id="btnCadastro">Cadastrar</a>
+                    <a
+                        href="/pages/login.html"
+                        class="btn-secondary"
+                        id="btnLogin"
+                    >
+                        Entrar
+                    </a>
+
+                    <a
+                        href="/pages/cadastro.html"
+                        class="btn-action"
+                        id="btnCadastro"
+                    >
+                        Cadastrar
+                    </a>
                 </div>
 
-                <!-- Logado: nome + foto levam direto ao perfil (painel do tipo de conta) -->
-                <div id="perfilUsuario" style="display: none;">
-                    <a href="/pages/painel-cliente.html" class="btn-config" id="irPainel" title="Ir para o meu perfil">
+                <!-- Mantido display: none para preservar
+                     o mecanismo de exibição do código original. -->
+                <div
+                    id="perfilUsuario"
+                    style="display: none;"
+                >
+                    <!-- O JavaScript pode atualizar o destino
+                         conforme o tipo da conta autenticada.
+
+                         Esconder ou mostrar o link não autoriza acesso:
+                         as permissões devem ser verificadas na API. -->
+                    <a
+                        href="/pages/painel-cliente.html"
+                        class="btn-config"
+                        id="irPainel"
+                        title="Ir para o meu perfil"
+                    >
                         <div class="avatar-usuario">
-                            <span id="avatarLetra">U</span>
-                            <img alt="Foto de perfil" id="avatarImagem">
+
+                            <!-- Inicial utilizada quando não há foto. -->
+                            <span id="avatarLetra">
+                                U
+                            </span>
+
+                            <!-- O endereço da imagem é definido pelo JS.
+                                 Mantida a ausência de src inicial. -->
+                            <img
+                                alt="Foto de perfil"
+                                id="avatarImagem"
+                            >
                         </div>
-                        <span id="nomeUsuario">Minha Conta</span>
+
+                        <span id="nomeUsuario">
+                            Minha Conta
+                        </span>
                     </a>
                 </div>
             </div>
         </nav>
     </header>
 
+
+    <!-- ==========================================================
+         3. CONTEÚDO PRINCIPAL
+         As seções são alternadas pelo index.js e pelo CSS.
+         ========================================================== -->
+
     <main>
-        <section id="sec-home" class="page-section active">
+
+        <!-- ======================================================
+             4. SEÇÃO INICIAL
+             A classe active identifica a apresentação inicial.
+             ====================================================== -->
+
+        <section
+            id="sec-home"
+            class="page-section active"
+        >
             <div class="hero-banner">
-                <div class="hero-overlay"></div>
+
+                <!-- Camada decorativa que ajuda no contraste do texto. -->
+                <div
+                    class="hero-overlay"
+                    aria-hidden="true"
+                ></div>
 
                 <div class="hero-content">
-                    <span class="hero-badge" id="heroBadge" hidden>
-                        <span class="hero-badge-dot"></span>
+
+                    <!-- Etiqueta opcional.
+                         O JavaScript define o texto e remove hidden
+                         quando houver uma informação para apresentar. -->
+                    <span
+                        class="hero-badge"
+                        id="heroBadge"
+                        hidden
+                    >
+                        <span
+                            class="hero-badge-dot"
+                            aria-hidden="true"
+                        ></span>
+
                         <span id="heroBadgeTexto"></span>
                     </span>
 
-                    <h1 class="hero-title">Compre e Venda Veículos<br><span class="hero-title-accent">com Segurança</span></h1>
-                    <p class="hero-description">A plataforma completa para pessoas físicas e concessionárias anunciarem ou encontrarem as melhores ofertas do mercado.</p>
+                    <!-- Título principal e destaque visual da marca. -->
+                    <h1 class="hero-title">
+                        Compre e Venda Veículos<br>
+
+                        <span class="hero-title-accent">
+                            com Segurança
+                        </span>
+                    </h1>
+
+                    <p class="hero-description">
+                        A plataforma completa para pessoas físicas
+                        e concessionárias anunciarem ou encontrarem
+                        as melhores ofertas do mercado.
+                    </p>
+
+
+                    <!-- ==========================================
+                         5. BUSCA RÁPIDA COM SUGESTÕES
+                         ========================================== -->
 
                     <div class="quick-search-bar">
                         <div class="search-input-group">
-                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                            <input type="text" id="inputBuscaRapida"
-                                   placeholder="Busque marca, modelo ou cor..."
-                                   autocomplete="off"
-                                   role="combobox"
-                                   aria-autocomplete="list"
-                                   aria-expanded="false"
-                                   aria-controls="sugestoesBusca">
-                        </div>
-                        <button type="button" class="btn-quick-search" id="btnBuscarRapido">Buscar</button>
+                            <i
+                                class="fa-solid fa-magnifying-glass search-icon"
+                                aria-hidden="true"
+                            ></i>
 
-                        <!-- Sugestões vindas do banco de dados -->
-                        <ul id="sugestoesBusca" class="sugestoes-busca" role="listbox" hidden></ul>
+                            <!-- role="combobox" identifica um campo
+                                 associado a uma lista de sugestões.
+
+                                 O JavaScript deve:
+                                 - buscar e apresentar as sugestões;
+                                 - atualizar aria-expanded;
+                                 - permitir navegação pelo teclado;
+                                 - usar aria-activedescendant quando
+                                   houver uma opção ativa;
+                                 - fechar a lista com Escape.
+
+                                 aria-label fornece um nome acessível
+                                 independente do placeholder. -->
+                            <input
+                                type="text"
+                                id="inputBuscaRapida"
+                                placeholder="Busque marca, modelo ou cor..."
+                                autocomplete="off"
+                                role="combobox"
+                                aria-label="Buscar veículo por marca, modelo ou cor"
+                                aria-autocomplete="list"
+                                aria-expanded="false"
+                                aria-controls="sugestoesBusca"
+                            >
+                        </div>
+
+                        <!-- O clique depende do evento implementado
+                             no index.js para executar a pesquisa. -->
+                        <button
+                            type="button"
+                            class="btn-quick-search"
+                            id="btnBuscarRapido"
+                        >
+                            Buscar
+                        </button>
+
+                        <!-- Lista preenchida pelo JavaScript.
+
+                             Os itens gerados devem utilizar role="option"
+                             e IDs únicos para a navegação acessível.
+
+                             O conteúdo recebido da API deve ser inserido
+                             de forma segura, sem executar HTML arbitrário. -->
+                        <ul
+                            id="sugestoesBusca"
+                            class="sugestoes-busca"
+                            role="listbox"
+                            aria-label="Sugestões de veículos"
+                            hidden
+                        ></ul>
                     </div>
 
-                    
-
-                    <a href="/pages/catalogo.html" class="btn-hero-cta" id="btnVerCatalogo">Ver Catálogo Completo</a>
+                    <!-- Acesso direto ao catálogo completo,
+                         independente das sugestões da busca. -->
+                    <a
+                        href="/pages/catalogo.html"
+                        class="btn-hero-cta"
+                        id="btnVerCatalogo"
+                    >
+                        Ver Catálogo Completo
+                    </a>
                 </div>
 
-                <div class="hero-divider"></div>
+
+                <!-- Divisória visual entre a busca e os destaques. -->
+                <div
+                    class="hero-divider"
+                    aria-hidden="true"
+                ></div>
+
+
+                <!-- ==============================================
+                     6. VEÍCULOS EM DESTAQUE
+                     ============================================== -->
 
                 <div class="featured-cars-section">
                     <div class="featured-header">
                         <div>
-                            <h2 class="featured-title">Em destaque no MotorFlex</h2>
-                            <p class="featured-subtitle">Anúncios recentes direto do nosso catálogo</p>
+                            <h2 class="featured-title">
+                                Em destaque no MotorFlex
+                            </h2>
+
+                            <p class="featured-subtitle">
+                                Anúncios recentes direto do nosso catálogo
+                            </p>
                         </div>
-                        <a href="/pages/catalogo.html" class="ver-todos">Ver todos <i class="fa-solid fa-arrow-right"></i></a>
+
+                        <a
+                            href="/pages/catalogo.html"
+                            class="ver-todos"
+                        >
+                            Ver todos
+
+                            <i
+                                class="fa-solid fa-arrow-right"
+                                aria-hidden="true"
+                            ></i>
+                        </a>
                     </div>
+
+                    <!-- A rolagem e o posicionamento dos cards
+                         são definidos pelo index.css. -->
                     <div class="cars-scroll-wrapper">
-                        <div class="cars-track carregando" id="carsTrack"></div>
+
+                        <!-- O JavaScript injeta os anúncios e deve
+                             remover carregando quando a tentativa
+                             terminar, inclusive em caso de erro. -->
+                        <div
+                            class="cars-track carregando"
+                            id="carsTrack"
+                        ></div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SEÇÃO SOBRE -->
-        <section id="sec-sobre" class="page-section">
+        <!-- FIM DA PARTE 1 DE 2.
+
+             A parte 2 continua aqui com:
+             seção Sobre, seção Contato, rodapé e JavaScript.
+
+             Não feche main, body ou html neste ponto. -->
+
+                <!-- ======================================================
+             7. SEÇÃO SOBRE
+
+             A exibição desta seção depende das classes
+             controladas pelo index.js e pelo index.css.
+             ====================================================== -->
+
+        <section
+            id="sec-sobre"
+            class="page-section"
+        >
             <div class="container section-compact">
+
+                <!-- Apresentação institucional da plataforma. -->
                 <div class="about-hero-header">
-                    <span class="badge-tag">CONHEÇA A MOTORFLEX</span>
-                    <h2 class="section-title">Liberdade, Performance e Inovação</h2>
-                    <p class="section-subtitle">Inspirada na versatilidade dos motores bicombustíveis, nossa plataforma revoluciona o ecossistema automotivo digital conectando compradores, lojistas e entusiastas com alta tecnologia.</p>
+                    <span class="badge-tag">
+                        CONHEÇA A MOTORFLEX
+                    </span>
+
+                    <h2 class="section-title">
+                        Liberdade, Performance e Inovação
+                    </h2>
+
+                    <p class="section-subtitle">
+                        Inspirada na versatilidade dos motores
+                        bicombustíveis, nossa plataforma revoluciona
+                        o ecossistema automotivo digital conectando
+                        compradores, lojistas e entusiastas
+                        com alta tecnologia.
+                    </p>
                 </div>
+
+
+                <!-- ==============================================
+                     INFORMAÇÕES SOBRE O PROJETO
+
+                     Textos institucionais preservados do original.
+                     Afirmações sobre proteção, criptografia e
+                     transações precisam corresponder aos recursos
+                     efetivamente implementados no sistema.
+                     ============================================== -->
 
                 <div class="about-grid-content">
                     <div class="about-card-info">
-                        <div class="about-icon-box"><i class="fa-solid fa-gauge-high"></i></div>
-                        <h3>O Conceito & História</h3>
-                        <p>Assim como o motor flex adaptou-se para dar total liberdade de escolha ao condutor, a MotorFlex nasceu para eliminar burocracias. Modernizamos os classificados tradicionais com transações ágeis, transparentes e 100% protegidas.</p>
+                        <div class="about-icon-box">
+                            <i
+                                class="fa-solid fa-gauge-high"
+                                aria-hidden="true"
+                            ></i>
+                        </div>
+
+                        <h3>O Conceito &amp; História</h3>
+
+                        <p>
+                            Assim como o motor flex adaptou-se para dar
+                            total liberdade de escolha ao condutor,
+                            a MotorFlex nasceu para eliminar burocracias.
+                            Modernizamos os classificados tradicionais
+                            com transações ágeis, transparentes
+                            e 100% protegidas.
+                        </p>
                     </div>
+
                     <div class="about-card-info">
-                        <div class="about-icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="about-icon-box">
+                            <i
+                                class="fa-solid fa-shield-halved"
+                                aria-hidden="true"
+                            ></i>
+                        </div>
+
                         <h3>Segurança em Movimento</h3>
-                        <p>Cada perfil — seja cliente pessoa física ou concessionária parceira — conta com um painel exclusivo e criptografado para gerenciar anúncios, preferências e histórico de negociações em tempo real.</p>
+
+                        <p>
+                            Cada perfil — seja cliente pessoa física
+                            ou concessionária parceira — conta com
+                            um painel exclusivo e criptografado para
+                            gerenciar anúncios, preferências e histórico
+                            de negociações em tempo real.
+                        </p>
                     </div>
                 </div>
+
+
+                <!-- ==============================================
+                     GALERIA INSTITUCIONAL
+
+                     As imagens são carregadas de um serviço externo.
+                     Não representam necessariamente anúncios reais
+                     disponíveis no catálogo da MotorFlex.
+                     ============================================== -->
 
                 <div class="about-gallery-section">
                     <div class="about-img-card">
-                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800" alt="Carro Esportivo em Destaque">
+                        <img
+                            src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800"
+                            alt="Carro esportivo em destaque"
+                            loading="lazy"
+                            decoding="async"
+                        >
+
                         <div class="about-img-overlay">
                             <h4>Catálogo Exclusivo</h4>
-                            <p>Superesportivos e SUVs selecionados a dedo</p>
+
+                            <p>
+                                Superesportivos e SUVs selecionados a dedo
+                            </p>
                         </div>
                     </div>
+
                     <div class="about-img-card">
-                        <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800" alt="Performance Automotiva">
+                        <img
+                            src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800"
+                            alt="Performance automotiva"
+                            loading="lazy"
+                            decoding="async"
+                        >
+
                         <div class="about-img-overlay">
                             <h4>Alta Performance</h4>
-                            <p>Design, potência e tecnologia em evidência</p>
+
+                            <p>
+                                Design, potência e tecnologia em evidência
+                            </p>
                         </div>
                     </div>
                 </div>
 
+
+                <!-- ==============================================
+                     ORIENTAÇÕES DE USO
+                     Apresenta as principais etapas da plataforma.
+                     ============================================== -->
+
                 <div class="about-steps-container">
-                    <h3 class="about-steps-title"><i class="fa-solid fa-compass" style="color: var(--primary); margin-right: 8px;"></i> Como Mexer na Plataforma</h3>
+                    <h3 class="about-steps-title">
+                        <!-- Mantido o estilo inline do arquivo original. -->
+                        <i
+                            class="fa-solid fa-compass"
+                            style="color: var(--primary); margin-right: 8px;"
+                            aria-hidden="true"
+                        ></i>
+
+                        Como Mexer na Plataforma
+                    </h3>
+
                     <div class="about-steps-grid">
                         <div class="step-box">
-                            <span class="step-num">01</span>
+                            <span class="step-num">
+                                01
+                            </span>
+
                             <h4>Busca Inteligente</h4>
-                            <p>Use a barra rápida na Home ou navegue pelos filtros avançados de marca, ano e preço no Catálogo.</p>
+
+                            <p>
+                                Use a barra rápida na Home ou navegue
+                                pelos filtros avançados de marca,
+                                ano e preço no Catálogo.
+                            </p>
                         </div>
+
                         <div class="step-box">
-                            <span class="step-num">02</span>
+                            <span class="step-num">
+                                02
+                            </span>
+
                             <h4>Painel Personalizado</h4>
-                            <p>Faça login para gerenciar sua conta, favoritos e acompanhar o desempenho dos seus veículos.</p>
+
+                            <p>
+                                Faça login para gerenciar sua conta,
+                                favoritos e acompanhar o desempenho
+                                dos seus veículos.
+                            </p>
                         </div>
+
                         <div class="step-box">
-                            <span class="step-num">03</span>
+                            <span class="step-num">
+                                03
+                            </span>
+
                             <h4>Anúncios de Impacto</h4>
-                            <p>Vendedores contam com ferramentas fáceis para cadastrar fotos profissionais e detalhes técnicos.</p>
+
+                            <p>
+                                Vendedores contam com ferramentas
+                                fáceis para cadastrar fotos profissionais
+                                e detalhes técnicos.
+                            </p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SEÇÃO CONTATO -->
-        <section id="sec-contato" class="page-section">
+
+        <!-- ======================================================
+             8. SEÇÃO CONTATO
+
+             Os dados de atendimento foram preservados do original.
+             Confirme endereço, telefone, e-mail e horários antes
+             de apresentá-los como canais oficiais ao público.
+             ====================================================== -->
+
+        <section
+            id="sec-contato"
+            class="page-section"
+        >
             <div class="container section-compact">
                 <div class="contact-header">
-                    <span class="badge-tag">SUPORTE DEDICADO</span>
-                    <h2 class="section-title">Entre em Contato Conosco</h2>
-                    <p class="section-subtitle">Estamos prontos para atender você. Escolha um canal de atendimento ou envie-nos uma mensagem diretamente.</p>
+                    <span class="badge-tag">
+                        SUPORTE DEDICADO
+                    </span>
+
+                    <h2 class="section-title">
+                        Entre em Contato Conosco
+                    </h2>
+
+                    <p class="section-subtitle">
+                        Estamos prontos para atender você.
+                        Escolha um canal de atendimento ou
+                        envie-nos uma mensagem diretamente.
+                    </p>
                 </div>
+
+
+                <!-- ==============================================
+                     CANAIS DE ATENDIMENTO
+                     ============================================== -->
+
                 <div class="contact-grid">
                     <div class="contact-card">
-                        <div class="icon-wrapper"><i class="fa-solid fa-location-dot"></i></div>
+                        <div class="icon-wrapper">
+                            <i
+                                class="fa-solid fa-location-dot"
+                                aria-hidden="true"
+                            ></i>
+                        </div>
+
                         <h3>Nosso Endereço</h3>
-                        <p>Av. Premium, 1000 — Campinas, SP</p>
-                        <small>Atendimento presencial com agendamento</small>
+
+                        <p>
+                            Av. Premium, 1000 — Campinas, SP
+                        </p>
+
+                        <small>
+                            Atendimento presencial com agendamento
+                        </small>
                     </div>
+
+                    <!-- A classe featured destaca visualmente
+                         o canal central de atendimento. -->
                     <div class="contact-card featured">
-                        <div class="icon-wrapper"><i class="fa-solid fa-phone"></i></div>
+                        <div class="icon-wrapper">
+                            <i
+                                class="fa-solid fa-phone"
+                                aria-hidden="true"
+                            ></i>
+                        </div>
+
                         <h3>Central de Atendimento</h3>
-                        <p class="highlight-text">(19) 99999-8888</p>
-                        <small>Segunda a Sexta, das 8h às 18h</small>
+
+                        <p class="highlight-text">
+                            (19) 99999-8888
+                        </p>
+
+                        <small>
+                            Segunda a Sexta, das 8h às 18h
+                        </small>
                     </div>
+
                     <div class="contact-card">
-                        <div class="icon-wrapper"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="icon-wrapper">
+                            <i
+                                class="fa-solid fa-envelope"
+                                aria-hidden="true"
+                            ></i>
+                        </div>
+
                         <h3>E-mail Oficial</h3>
-                        <p>contato@motorflex.com</p>
-                        <small>Resposta garantida em até 24h úteis</small>
+
+                        <p>
+                            contato@motorflex.com
+                        </p>
+
+                        <small>
+                            Resposta garantida em até 24h úteis
+                        </small>
                     </div>
                 </div>
+
+
+                <!-- ==============================================
+                     FORMULÁRIO DE CONTATO
+
+                     O onsubmit original apenas impede a navegação.
+                     Ele não envia uma mensagem por conta própria.
+
+                     Para funcionar, o JavaScript deve coletar
+                     os campos, chamar uma rota da API e informar
+                     o resultado real da solicitação.
+
+                     O servidor deve validar os dados e controlar
+                     a frequência dos envios.
+                     ============================================== -->
+
                 <div class="contact-form-container">
-                    <form class="contact-form" onsubmit="event.preventDefault();">
-                        <h3 class="form-title">Envie uma Mensagem</h3>
+                    <form
+                        class="contact-form"
+                        onsubmit="event.preventDefault();"
+                    >
+                        <h3 class="form-title">
+                            Envie uma Mensagem
+                        </h3>
+
                         <div class="form-row">
+
+                            <!-- Nome para identificação do contato. -->
                             <div class="form-group">
-                                <label for="nomeContato">Nome Completo</label>
-                                <input type="text" id="nomeContato" placeholder="Ex: Douglas Rodrigues" required>
+                                <label for="nomeContato">
+                                    Nome Completo
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="nomeContato"
+                                    placeholder="Ex: Douglas Rodrigues"
+                                    autocomplete="name"
+                                    required
+                                >
                             </div>
+
+                            <!-- O navegador verifica o formato básico,
+                                 mas a API também precisa validar o e-mail. -->
                             <div class="form-group">
-                                <label for="emailContato">E-mail de Contato</label>
-                                <input type="email" id="emailContato" placeholder="seuemail@exemplo.com" required>
+                                <label for="emailContato">
+                                    E-mail de Contato
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="emailContato"
+                                    placeholder="seuemail@exemplo.com"
+                                    autocomplete="email"
+                                    autocapitalize="none"
+                                    spellcheck="false"
+                                    required
+                                >
                             </div>
                         </div>
+
                         <div class="form-group">
-                            <label for="assuntoContato">Assunto</label>
-                            <input type="text" id="assuntoContato" placeholder="Ex: Dúvida sobre anúncio ou suporte técnico">
+                            <label for="assuntoContato">
+                                Assunto
+                            </label>
+
+                            <input
+                                type="text"
+                                id="assuntoContato"
+                                placeholder="Ex: Dúvida sobre anúncio ou suporte técnico"
+                            >
                         </div>
+
                         <div class="form-group">
-                            <label for="mensagemContato">Mensagem</label>
-                            <textarea id="mensagemContato" rows="4" placeholder="Escreva aqui os detalhes do seu contato..."></textarea>
+                            <label for="mensagemContato">
+                                Mensagem
+                            </label>
+
+                            <textarea
+                                id="mensagemContato"
+                                rows="4"
+                                placeholder="Escreva aqui os detalhes do seu contato..."
+                            ></textarea>
                         </div>
-                        <button type="submit" class="btn-submit-contact">
-                            <i class="fa-solid fa-paper-plane"></i> Enviar Mensagem
+
+                        <!-- Dispara o evento submit.
+                             A confirmação de envio deve ocorrer
+                             somente após uma resposta positiva da API. -->
+                        <button
+                            type="submit"
+                            class="btn-submit-contact"
+                        >
+                            <i
+                                class="fa-solid fa-paper-plane"
+                                aria-hidden="true"
+                            ></i>
+
+                            Enviar Mensagem
                         </button>
                     </form>
                 </div>
@@ -219,18 +799,42 @@
         </section>
     </main>
 
+
+    <!-- ==========================================================
+         9. RODAPÉ
+         ========================================================== -->
+
     <footer class="footer">
         <div class="footer-inner">
-            
             <div class="footer-brand">
-                <span class="footer-logo">Motor<span>Flex</span></span>
-                <p>Compre e venda veículos com segurança, transparência e tecnologia.</p>
+                <span class="footer-logo">
+                    Motor<span>Flex</span>
+                </span>
+
+                <p>
+                    Compre e venda veículos com segurança,
+                    transparência e tecnologia.
+                </p>
             </div>
-           
         </div>
 
-        <div class="footer-copy">© <span id="anoAtual"></span> MotorFlex. Todos os direitos reservados.</div>
+        <!-- O JavaScript deve preencher o ano atual. -->
+        <div class="footer-copy">
+            © <span id="anoAtual"></span> MotorFlex.
+            Todos os direitos reservados.
+        </div>
     </footer>
+
+
+    <!-- ==========================================================
+         10. JAVASCRIPT DA PÁGINA
+
+         Carregado depois do conteúdo para encontrar os elementos.
+
+         Controla os comportamentos implementados em index.js,
+         como menu móvel, navegação entre seções, estado da conta,
+         sugestões de busca, destaques e atualização do ano.
+         ========================================================== -->
 
     <script src="../js/index.js"></script>
 </body>

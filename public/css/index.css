@@ -1,361 +1,793 @@
+/* ==========================================================
+   MOTORFLEX — PÁGINA INICIAL
+   PARTE 1 DE 3
+
+   Comentários adicionados sem alterar os estilos.
+   A ordem das regras deve ser mantida nas três partes.
+   ========================================================== */
+
+
+/* ==========================================================
+   1. VARIÁVEIS DO TEMA
+   ========================================================== */
+
 :root {
+    /* Cores principais e brilho vermelho. */
     --primary: #e50914;
     --primary-hover: #b80710;
     --primary-glow: rgba(229, 9, 20, 0.45);
+
+    /* Fundo da página e superfícies dos componentes. */
     --bg-dark: #08080a;
     --bg-surface: #121216;
     --bg-surface-hover: #1a1a20;
+
+    /* Texto principal e complementar. */
     --text-primary: #ffffff;
     --text-secondary: #a0a0b0;
+
+    /* Borda compartilhada pelos componentes. */
     --border-color: rgba(255, 255, 255, 0.12);
+
+    /* Arredondamentos reutilizáveis. */
     --radius-sm: 8px;
     --radius-md: 14px;
     --radius-lg: 20px;
     --radius-pill: 50px;
+
+    /* Transição utilizada nos elementos interativos. */
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Adapta controles nativos compatíveis ao tema escuro. */
     color-scheme: dark;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-[hidden] { display: none !important; }
 
+/* ==========================================================
+   2. CONFIGURAÇÕES GERAIS
+   ========================================================== */
+
+/* Remove os espaços padrão e padroniza as dimensões. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Oculta elementos que receberam o atributo hidden. */
+[hidden] {
+    display: none !important;
+}
+
+/* Define a aparência geral da página. */
 body {
     background:
-        radial-gradient(900px 500px at 90% -10%, rgba(229, 9, 20, 0.10), transparent 60%),
+        radial-gradient(
+            900px 500px at 90% -10%,
+            rgba(229, 9, 20, 0.10),
+            transparent 60%
+        ),
         var(--bg-dark);
+
     color: var(--text-primary);
     font-family: 'Inter', sans-serif;
     line-height: 1.5;
+
+    /* Recorta o conteúdo que ultrapassar horizontalmente a janela. */
     overflow-x: hidden;
+
     -webkit-font-smoothing: antialiased;
 }
 
-a { text-decoration: none; color: inherit; }
-.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-.section-compact { padding: 48px 24px !important; }
+/* Faz os links herdarem a cor e retira o sublinhado padrão. */
+a {
+    text-decoration: none;
+    color: inherit;
+}
 
-.page-section { display: none; min-height: calc(100vh - 70px); }
-.page-section.active { display: block; animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+/* Centraliza o conteúdo dentro de uma largura máxima. */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
 
-/* ==========================================================================
-   HEADER
-   ========================================================================== */
+/* Variação de espaçamento para seções mais compactas. */
+.section-compact {
+    padding: 48px 24px !important;
+}
+
+/* As seções de navegação começam ocultas. */
+.page-section {
+    display: none;
+    min-height: calc(100vh - 70px);
+}
+
+/* Exibe a seção selecionada e aplica sua animação de entrada. */
+.page-section.active {
+    display: block;
+
+    animation:
+        fadeIn 0.35s
+        cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Entrada com aumento de opacidade e deslocamento vertical. */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================================
+   3. CABEÇALHO E NAVEGAÇÃO
+   ========================================================== */
+
+/* Mantém o cabeçalho no topo durante a rolagem. */
 .header {
     background: rgba(8, 8, 10, 0.85);
     border-bottom: 1px solid var(--border-color);
+
     position: sticky;
     top: 0;
     z-index: 1000;
+
     height: 70px;
+
     display: flex;
     align-items: center;
+
     transition: var(--transition);
+
+    /*
+     * Estas definições de desfoque são sobrescritas pelo bloco
+     * de desempenho presente na parte 3 do arquivo.
+     */
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
 }
 
+/* Distribui marca, menu e ações de autenticação. */
 .navbar {
     width: 100%;
     max-width: 1300px;
     margin: 0 auto;
     padding: 0 24px;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
-.logo a { color: var(--text-primary); font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; }
-.logo a span { color: var(--primary); text-shadow: 0 0 15px rgba(229, 9, 20, 0.5); }
+/* Nome da plataforma no cabeçalho. */
+.logo a {
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
 
-.menu { display: flex; list-style: none; gap: 6px; align-items: center; }
+/* Destaca o trecho da marca envolvido por span. */
+.logo a span {
+    color: var(--primary);
+    text-shadow: 0 0 15px rgba(229, 9, 20, 0.5);
+}
+
+/* Organiza os links de navegação horizontalmente. */
+.menu {
+    display: flex;
+    list-style: none;
+    gap: 6px;
+    align-items: center;
+}
+
 .menu a {
     display: block;
+
     color: var(--text-secondary);
     font-size: 0.9rem;
     font-weight: 500;
+
     padding: 8px 14px;
     border-radius: var(--radius-pill);
+
     transition: var(--transition);
 }
-.menu a:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.06); }
-.menu a.active { color: var(--text-primary); background: rgba(229, 9, 20, 0.14); }
-.menu a.nav-link-anunciar { color: var(--primary); font-weight: 700; }
 
-.auth-actions { display: flex; align-items: center; gap: 12px; }
-#acoesDeslogado { display: flex; gap: 12px; }
+/* Realce de um link sob o ponteiro. */
+.menu a:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.06);
+}
 
-.btn-action, .btn-secondary {
+/* Identificação da opção de navegação selecionada. */
+.menu a.active {
+    color: var(--text-primary);
+    background: rgba(229, 9, 20, 0.14);
+}
+
+/* Destaca o atalho para anunciar um veículo. */
+.menu a.nav-link-anunciar {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+/* Área dos controles relacionados à conta. */
+.auth-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Organiza os atalhos apresentados ao visitante deslogado. */
+#acoesDeslogado {
+    display: flex;
+    gap: 12px;
+}
+
+
+/* ==========================================================
+   4. BOTÕES DO CABEÇALHO
+   ========================================================== */
+
+/* Dimensões e alinhamento compartilhados pelos botões. */
+.btn-action,
+.btn-secondary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     height: 40px;
     padding: 0 20px;
     border-radius: var(--radius-sm);
+
     font-size: 0.88rem;
     cursor: pointer;
+
     transition: var(--transition);
 }
-.btn-action { background: var(--primary); color: #fff; font-weight: 700; border: 1px solid transparent; box-shadow: 0 4px 15px rgba(229, 9, 20, 0.3); }
-.btn-action:hover { background: var(--primary-hover); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(229, 9, 20, 0.5); }
-.btn-secondary { background: transparent; color: var(--text-primary); border: 1px solid var(--border-color); font-weight: 600; }
-.btn-secondary:hover { border-color: var(--primary); color: #fff; background: rgba(229, 9, 20, 0.05); }
 
-/* Perfil logado (nome + foto = link direto para o painel) */
+/* Botão principal preenchido em vermelho. */
+.btn-action {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    border: 1px solid transparent;
+
+    box-shadow: 0 4px 15px rgba(229, 9, 20, 0.3);
+}
+
+.btn-action:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(229, 9, 20, 0.5);
+}
+
+/* Botão secundário com fundo transparente. */
+.btn-secondary {
+    background: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    font-weight: 600;
+}
+
+.btn-secondary:hover {
+    border-color: var(--primary);
+    color: #fff;
+    background: rgba(229, 9, 20, 0.05);
+}
+
+
+/* ==========================================================
+   5. PERFIL DO USUÁRIO CONECTADO
+   ========================================================== */
+
+/* Link que reúne o avatar e o nome do usuário. */
 .btn-config {
     display: flex;
     align-items: center;
     gap: 10px;
+
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.18);
+
     padding: 4px 18px 4px 5px;
     border-radius: var(--radius-pill);
+
     color: var(--text-primary);
     font-size: 0.9rem;
     font-weight: 700;
+
     cursor: pointer;
     height: 42px;
+
     transition: var(--transition);
 }
-.btn-config:hover { border-color: var(--primary); background: rgba(229, 9, 20, 0.1); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(229, 9, 20, 0.2); }
-#nomeUsuario { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+.btn-config:hover {
+    border-color: var(--primary);
+    background: rgba(229, 9, 20, 0.1);
+
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(229, 9, 20, 0.2);
+}
+
+/* Limita o nome a uma linha e utiliza reticências quando necessário. */
+#nomeUsuario {
+    max-width: 170px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Área circular que pode apresentar a foto ou as iniciais. */
 .avatar-usuario {
     width: 32px;
     height: 32px;
+
     background: var(--primary);
     border-radius: 50%;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     font-weight: 800;
     font-size: 0.85rem;
     color: #fff;
+
     overflow: hidden;
     position: relative;
+
+    /* Evita que o avatar seja comprimido pelo nome. */
     flex-shrink: 0;
 }
-.avatar-usuario img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: none; }
-.avatar-usuario span { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; text-align: center; line-height: 1; }
 
-/* ==========================================================================
-   HERO
-   ========================================================================== */
+/*
+ * Foto do perfil.
+ * Começa oculta; sua exibição depende do HTML ou JavaScript.
+ */
+.avatar-usuario img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    border-radius: 50%;
+    display: none;
+}
+
+/* Centraliza as iniciais utilizadas como alternativa à foto. */
+.avatar-usuario span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    text-align: center;
+    line-height: 1;
+}
+
+
+/* ==========================================================
+   6. APRESENTAÇÃO PRINCIPAL
+   ========================================================== */
+
+/* Área inicial com imagem de fundo e conteúdo centralizado. */
 .hero-banner {
     position: relative;
     min-height: calc(100vh - 70px);
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
+
     padding: 44px 24px 26px;
-    background: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1920') center/cover no-repeat;
+
+    background:
+        url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1920')
+        center/cover no-repeat;
+
     overflow: hidden;
 }
 
+/* Escurece a foto para favorecer a leitura dos textos. */
 .hero-overlay {
     position: absolute;
     inset: 0;
+
     background:
-        radial-gradient(ellipse at 50% 25%, rgba(8, 8, 10, 0.35), rgba(8, 8, 10, 0.88) 78%),
-        linear-gradient(180deg, rgba(8, 8, 10, 0.55) 0%, rgba(8, 8, 10, 0.92) 100%);
+        radial-gradient(
+            ellipse at 50% 25%,
+            rgba(8, 8, 10, 0.35),
+            rgba(8, 8, 10, 0.88) 78%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(8, 8, 10, 0.55) 0%,
+            rgba(8, 8, 10, 0.92) 100%
+        );
+
     z-index: 1;
 }
 
-/* z-index alto para as sugestões ficarem acima do carrossel */
+/* Mantém a busca e suas sugestões acima do carrossel. */
 .hero-content {
     position: relative;
     z-index: 5;
+
     max-width: 900px;
     width: 100%;
+
     text-align: center;
     margin-top: 10px;
 }
 
+/* Etiqueta apresentada acima do título principal. */
 .hero-badge {
     display: inline-flex;
     align-items: center;
     gap: 9px;
+
     padding: 7px 16px;
     margin-bottom: 20px;
     border-radius: var(--radius-pill);
+
     background: rgba(18, 18, 22, 0.7);
     border: 1px solid rgba(229, 9, 20, 0.4);
+
     color: #fff;
     font-size: 0.8rem;
     font-weight: 600;
+
     backdrop-filter: blur(10px);
     box-shadow: 0 0 20px rgba(229, 9, 20, 0.15);
 }
+
+/* Ponto verde com animação de pulsação. */
 .hero-badge-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
+
     background: #4ade80;
     box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+
     animation: pulsar 1.8s infinite;
 }
+
+/* Expande e dissolve o halo ao redor do ponto verde. */
 @keyframes pulsar {
-    0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6); }
-    70% { box-shadow: 0 0 0 9px rgba(74, 222, 128, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    0% {
+        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.6);
+    }
+
+    70% {
+        box-shadow: 0 0 0 9px rgba(74, 222, 128, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+    }
 }
 
+/* Título principal com tamanho adaptável à largura da tela. */
 .hero-title {
     font-size: clamp(2.1rem, 5vw, 3.6rem);
     font-weight: 800;
     line-height: 1.1;
     letter-spacing: -1px;
+
     color: #fff;
     margin-bottom: 12px;
+
     text-shadow: 0 3px 15px rgba(0, 0, 0, 0.8);
 }
+
+/* Aplica um gradiente recortado no trecho destacado do título. */
 .hero-title-accent {
-    background: linear-gradient(90deg, #ff4b54, #e50914 55%, #ff8087);
+    background: linear-gradient(
+        90deg,
+        #ff4b54,
+        #e50914 55%,
+        #ff8087
+    );
+
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+
     text-shadow: none;
 }
+
+/* Texto complementar da apresentação. */
 .hero-description {
     color: rgba(255, 255, 255, 0.92);
     font-size: 1rem;
+
     max-width: 640px;
     margin: 0 auto 24px;
     line-height: 1.6;
+
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
 }
+
+
+/* ==========================================================
+   7. ETIQUETA COM BRILHO DECORATIVO
+   ========================================================== */
 
 .badge-tag {
     position: relative;
     display: inline-block;
+
     color: #fff;
     font-size: 0.8rem;
     font-weight: 800;
     letter-spacing: 2.5px;
     text-transform: uppercase;
+
     padding: 6px 22px;
     border-radius: var(--radius-pill);
+
     background: rgba(18, 18, 22, 0.7);
     border: 1px solid rgba(229, 9, 20, 0.5);
+
     margin-bottom: 32px;
+
     backdrop-filter: blur(10px);
     box-shadow: 0 0 20px rgba(229, 9, 20, 0.2);
 }
+
+/* Cria o brilho difuso atrás da etiqueta. */
 .badge-tag::before {
     content: '';
+
     position: absolute;
     top: 50%;
     left: 50%;
+
     transform: translate(-50%, -50%);
+
     width: 140%;
     height: 220%;
-    background: radial-gradient(ellipse, rgba(229, 9, 20, 0.6) 0%, rgba(229, 9, 20, 0.2) 45%, transparent 75%);
+
+    background: radial-gradient(
+        ellipse,
+        rgba(229, 9, 20, 0.6) 0%,
+        rgba(229, 9, 20, 0.2) 45%,
+        transparent 75%
+    );
+
     filter: blur(14px);
     z-index: -1;
     border-radius: 50%;
+
     animation: fumacaSuave 3s infinite alternate ease-in-out;
 }
+
+/*
+ * Animação original do brilho.
+ * Uma definição posterior, na parte 3, substitui estes keyframes.
+ */
 @keyframes fumacaSuave {
-    0% { opacity: 0.6; transform: translate(-50%, -50%) scale(0.95); filter: blur(10px); }
-    100% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.15); filter: blur(18px); }
+    0% {
+        opacity: 0.6;
+        transform: translate(-50%, -50%) scale(0.95);
+        filter: blur(10px);
+    }
+
+    100% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(1.15);
+        filter: blur(18px);
+    }
 }
 
-/* ==========================================================================
-   BUSCA RÁPIDA
-   ========================================================================== */
+
+/* ==========================================================
+   8. BARRA DE BUSCA RÁPIDA
+   ========================================================== */
+
+/* Agrupa o campo de pesquisa e o botão de envio. */
 .quick-search-bar {
     position: relative;
+
     display: flex;
     align-items: center;
+
     max-width: 660px;
     margin: 0 auto 16px;
+
     background: rgba(18, 18, 22, 0.82);
     border: 1px solid var(--border-color);
+
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
+
     border-radius: var(--radius-pill);
     padding: 8px 8px 8px 22px;
+
     box-shadow: 0 14px 44px rgba(0, 0, 0, 0.55);
     transition: var(--transition);
 }
-.quick-search-bar:focus-within { border-color: var(--primary); box-shadow: 0 14px 44px rgba(229, 9, 20, 0.3); }
 
-.search-input-group { display: flex; align-items: center; flex: 1; gap: 12px; min-width: 0; }
-.search-icon { color: var(--text-secondary); font-size: 0.95rem; }
+/* Destaca a barra quando algum elemento interno recebe foco. */
+.quick-search-bar:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 14px 44px rgba(229, 9, 20, 0.3);
+}
+
+/* Faz o campo preencher o espaço ao lado do botão. */
+.search-input-group {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 12px;
+    min-width: 0;
+}
+
+.search-icon {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* Campo sem borda própria dentro da barra de busca. */
 .search-input-group input {
     width: 100%;
     background: transparent;
     border: none;
     outline: none;
+
     color: #fff;
     font-size: 0.95rem;
     font-family: inherit;
 }
-.search-input-group input::placeholder { color: rgba(255, 255, 255, 0.5); }
 
+.search-input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Botão que aciona a pesquisa. */
 .btn-quick-search {
     background: var(--primary);
     color: #fff;
     border: none;
+
     padding: 11px 28px;
     border-radius: var(--radius-pill);
+
     font-weight: 700;
     font-size: 0.9rem;
     cursor: pointer;
+
     transition: var(--transition);
     box-shadow: 0 0 15px rgba(229, 9, 20, 0.4);
 }
-.btn-quick-search:hover { background: var(--primary-hover); box-shadow: 0 0 25px rgba(229, 9, 20, 0.7); }
 
-/* Sugestões */
+.btn-quick-search:hover {
+    background: var(--primary-hover);
+    box-shadow: 0 0 25px rgba(229, 9, 20, 0.7);
+}
+
+
+/* ==========================================================
+   9. SUGESTÕES DA PESQUISA
+   ========================================================== */
+
+/* Lista suspensa posicionada abaixo da barra de busca. */
 .sugestoes-busca {
     position: absolute;
     top: calc(100% + 12px);
     left: 0;
     right: 0;
+
     list-style: none;
     padding: 8px;
+
     max-height: 430px;
     overflow-y: auto;
     text-align: left;
+
     background: rgba(18, 20, 26, 0.97);
+
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
+
     border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: var(--radius-md);
+
     box-shadow: 0 22px 50px rgba(0, 0, 0, 0.7);
     z-index: 9999;
+
     animation: fadeIn 0.2s ease-out;
 }
 
+/* Organiza foto, identificação e preço de uma sugestão. */
 .sugestao-item {
     display: flex;
     align-items: center;
     gap: 14px;
+
     padding: 10px 12px;
     border-radius: 10px;
+
     color: #eef1f5;
     cursor: pointer;
+
     transition: background 0.15s ease;
 }
-.sugestao-item:hover,
-.sugestao-item.ativo { background: rgba(229, 9, 20, 0.16); }
 
+/* Destaca a sugestão sob o ponteiro ou marcada como ativa. */
+.sugestao-item:hover,
+.sugestao-item.ativo {
+    background: rgba(229, 9, 20, 0.16);
+}
+
+/* Miniatura do veículo sugerido. */
 .sugestao-img {
     width: 68px;
     height: 48px;
     border-radius: 8px;
+
     object-fit: cover;
+
     border: 1px solid rgba(255, 255, 255, 0.14);
     background-color: var(--bg-surface);
+
     flex-shrink: 0;
 }
-.sugestao-texto { flex: 1; min-width: 0; }
-.sugestao-nome { font-size: 0.95rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sugestao-sub { font-size: 0.78rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-.sugestao-preco { font-size: 0.92rem; font-weight: 800; color: #4ade80; white-space: nowrap; }
 
+/* Permite que o bloco de texto encolha dentro da sugestão. */
+.sugestao-texto {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Nome do veículo limitado a uma linha. */
+.sugestao-nome {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #fff;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Informações complementares também limitadas a uma linha. */
+.sugestao-sub {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    margin-top: 2px;
+}
+
+.sugestao-preco {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #4ade80;
+    white-space: nowrap;
+}
+
+/* Destaca os trechos encontrados na pesquisa. */
 .sugestoes-busca mark {
     background: rgba(229, 9, 20, 0.35);
     color: #fff;
@@ -363,23 +795,32 @@ a { text-decoration: none; color: inherit; }
     padding: 0 2px;
 }
 
+/* Ação complementar na base da lista de sugestões. */
 .sugestao-rodape {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
+
     margin-top: 6px;
     padding: 12px;
+
     border-top: 1px solid var(--border-color);
     border-radius: 0 0 10px 10px;
+
     color: #ff5a62;
     font-size: 0.85rem;
     font-weight: 700;
+
     cursor: pointer;
 }
-.sugestao-rodape:hover,
-.sugestao-rodape.ativo { background: rgba(229, 9, 20, 0.12); }
 
+.sugestao-rodape:hover,
+.sugestao-rodape.ativo {
+    background: rgba(229, 9, 20, 0.12);
+}
+
+/* Mensagens de pesquisa sem resultados ou em carregamento. */
 .sugestao-vazio,
 .sugestao-carregando {
     padding: 18px 14px;
@@ -388,168 +829,413 @@ a { text-decoration: none; color: inherit; }
     text-align: center;
 }
 
-/* Marcas populares (vindas do banco) */
+
+/* ==========================================================
+   10. ATALHOS DE MARCAS E ACESSO AO CATÁLOGO
+   ========================================================== */
+
+/* Agrupa as marcas disponibilizadas pela aplicação. */
 .marcas-rapidas {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 8px;
+
     margin-bottom: 18px;
     font-size: 0.8rem;
     color: rgba(255, 255, 255, 0.7);
 }
+
+/* Botão ou link de uma marca. */
 .chip-marca {
     padding: 6px 14px;
     border-radius: var(--radius-pill);
+
     background: rgba(255, 255, 255, 0.07);
     border: 1px solid rgba(255, 255, 255, 0.15);
+
     color: #fff;
     font-weight: 600;
     font-size: 0.8rem;
+
     backdrop-filter: blur(8px);
     transition: var(--transition);
 }
-.chip-marca:hover { background: rgba(229, 9, 20, 0.2); border-color: var(--primary); transform: translateY(-1px); }
 
+.chip-marca:hover {
+    background: rgba(229, 9, 20, 0.2);
+    border-color: var(--primary);
+    transform: translateY(-1px);
+}
+
+/* Ação complementar da apresentação principal. */
 .btn-hero-cta {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     background: transparent;
     color: #fff;
+
     padding: 10px 24px;
     border-radius: var(--radius-pill);
+
     font-size: 0.88rem;
     font-weight: 600;
+
     border: 1px solid rgba(255, 255, 255, 0.3);
     transition: var(--transition);
 }
-.btn-hero-cta:hover { background: rgba(255, 255, 255, 0.12); border-color: #fff; transform: translateY(-2px); box-shadow: 0 5px 20px rgba(255, 255, 255, 0.1); }
 
+.btn-hero-cta:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: #fff;
+
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Linha decorativa que separa a busca do carrossel. */
 .hero-divider {
     position: relative;
     z-index: 2;
+
     width: 100%;
     max-width: 800px;
     margin: 22px auto 16px;
     height: 2px;
-    background: linear-gradient(90deg, transparent, rgba(229, 9, 20, 0.7), transparent);
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(229, 9, 20, 0.7),
+        transparent
+    );
 }
 
-/* ==========================================================================
-   CARROSSEL DE DESTAQUES (dados do banco)
-   ========================================================================== */
-.featured-cars-section { position: relative; z-index: 2; width: 100%; }
+/* ==========================================================
+   FIM DA PARTE 1 DE 3
 
+   A parte 2 começa no CARROSSEL DE DESTAQUES.
+   ========================================================== */
+
+/* ==========================================================
+   MOTORFLEX — PÁGINA INICIAL
+   PARTE 2 DE 3
+   ========================================================== */
+
+
+/* ==========================================================
+   11. CARROSSEL DE VEÍCULOS EM DESTAQUE
+   ========================================================== */
+
+/* Mantém o carrossel acima da camada de fundo da apresentação. */
+.featured-cars-section {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+/* Distribui título e link de acesso ao catálogo completo. */
 .featured-header {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     gap: 16px;
+
     max-width: 1300px;
     margin: 0 auto 14px;
     padding: 0 8px;
 }
-.featured-title { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.3px; }
-.featured-subtitle { font-size: 0.82rem; color: var(--text-secondary); margin-top: 2px; }
+
+.featured-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+}
+
+.featured-subtitle {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+/* Link para visualizar todos os veículos. */
 .ver-todos {
     display: inline-flex;
     align-items: center;
     gap: 8px;
+
     font-size: 0.85rem;
     font-weight: 700;
     color: #fff;
+
     padding: 8px 16px;
     border-radius: var(--radius-pill);
     border: 1px solid rgba(255, 255, 255, 0.2);
+
     white-space: nowrap;
     transition: var(--transition);
 }
-.ver-todos:hover { border-color: var(--primary); background: rgba(229, 9, 20, 0.12); }
-.ver-todos i { font-size: 0.75rem; transition: transform 0.2s ease; }
-.ver-todos:hover i { transform: translateX(3px); }
 
+.ver-todos:hover {
+    border-color: var(--primary);
+    background: rgba(229, 9, 20, 0.12);
+}
+
+/* Prepara e aplica o deslocamento da seta no hover. */
+.ver-todos i {
+    font-size: 0.75rem;
+    transition: transform 0.2s ease;
+}
+
+.ver-todos:hover i {
+    transform: translateX(3px);
+}
+
+/*
+ * Recorta os cards fora da área visível.
+ * A máscara original é substituída por gradientes na parte 3.
+ */
 .cars-scroll-wrapper {
     width: 100%;
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+
+    -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 5%,
+        #000 95%,
+        transparent
+    );
+
+    mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 5%,
+        #000 95%,
+        transparent
+    );
 }
 
-/* width: max-content faz o -50% considerar a largura real das duas metades */
+/*
+ * Organiza os cards em uma faixa horizontal.
+ * A rolagem de -50% pressupõe duas metades equivalentes
+ * para produzir uma repetição contínua.
+ */
 .cars-track {
     display: flex;
     width: max-content;
     padding: 8px 0;
-    animation: rolarCarros var(--duracao, 40s) linear infinite;
-}
-.cars-track:hover { animation-play-state: paused; }
-.cars-track.carregando,
-.cars-track.parado { animation: none; }
-.cars-track.parado { width: 100%; justify-content: center; }
-@keyframes rolarCarros { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
+    animation:
+        rolarCarros var(--duracao, 40s)
+        linear infinite;
+}
+
+/* Pausa a faixa enquanto o ponteiro está sobre ela. */
+.cars-track:hover {
+    animation-play-state: paused;
+}
+
+/* Desativa a animação nos estados definidos pela aplicação. */
+.cars-track.carregando,
+.cars-track.parado {
+    animation: none;
+}
+
+/* Centraliza os cards quando a faixa não deve se movimentar. */
+.cars-track.parado {
+    width: 100%;
+    justify-content: center;
+}
+
+/* Definição original; outra versão aparece na parte 3. */
+@keyframes rolarCarros {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+
+/* ==========================================================
+   12. CARDS DO CARROSSEL
+   ========================================================== */
+
+/* Estrutura de cada anúncio apresentado na faixa. */
 .car-card {
     flex: 0 0 290px;
     margin-right: 18px;
     display: block;
-    background: linear-gradient(160deg, rgba(24, 24, 30, 0.95), rgba(14, 14, 18, 0.95));
+
+    background: linear-gradient(
+        160deg,
+        rgba(24, 24, 30, 0.95),
+        rgba(14, 14, 18, 0.95)
+    );
+
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: var(--radius-md);
     overflow: hidden;
+
     backdrop-filter: blur(12px);
     transition: var(--transition);
     cursor: pointer;
 }
+
+/* Eleva o card e destaca sua borda. */
 .car-card:hover {
     transform: translateY(-6px);
     border-color: rgba(229, 9, 20, 0.7);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), 0 0 28px rgba(229, 9, 20, 0.25);
+
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.6),
+        0 0 28px rgba(229, 9, 20, 0.25);
 }
 
-.car-imagem { position: relative; width: 100%; height: 170px; overflow: hidden; background: var(--bg-surface-hover); }
-.car-imagem img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
-.car-imagem::after { content: ''; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to top, rgba(10, 10, 12, 0.85), transparent); pointer-events: none; }
-.car-card:hover .car-imagem img { transform: scale(1.1); }
+/* Área da foto e das etiquetas sobrepostas. */
+.car-imagem {
+    position: relative;
+    width: 100%;
+    height: 170px;
+    overflow: hidden;
+    background: var(--bg-surface-hover);
+}
 
+/* Preenche a área da foto preservando sua proporção. */
+.car-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transition:
+        transform 0.5s
+        cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Escurece a parte inferior da foto. */
+.car-imagem::after {
+    content: '';
+
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 45%;
+
+    background: linear-gradient(
+        to top,
+        rgba(10, 10, 12, 0.85),
+        transparent
+    );
+
+    pointer-events: none;
+}
+
+/* Amplia a foto dentro da área recortada do card. */
+.car-card:hover .car-imagem img {
+    transform: scale(1.1);
+}
+
+/* Etiqueta posicionada no canto superior esquerdo da foto. */
 .car-tag {
     position: absolute;
     top: 10px;
     left: 10px;
     z-index: 2;
+
     background: rgba(0, 0, 0, 0.7);
     backdrop-filter: blur(6px);
     border: 1px solid rgba(255, 255, 255, 0.15);
+
     color: #fff;
     font-size: 0.72rem;
     font-weight: 700;
+
     padding: 4px 10px;
     border-radius: var(--radius-pill);
 }
 
-.car-info { padding: 14px 16px 16px; }
-.car-nome { font-size: 1rem; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.car-versao { font-size: 0.8rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 2px 0 10px; min-height: 1.2em; }
-.car-rodape { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-.car-preco { font-size: 1.05rem; font-weight: 800; color: #4ade80; }
-.car-km { font-size: 0.75rem; color: var(--text-secondary); }
+/* Espaçamento dos dados abaixo da foto. */
+.car-info {
+    padding: 14px 16px 16px;
+}
+
+/* Nome do veículo limitado a uma linha. */
+.car-nome {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #fff;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Versão do veículo com espaço reservado mesmo sem texto. */
+.car-versao {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    margin: 2px 0 10px;
+    min-height: 1.2em;
+}
+
+/* Alinha preço, quilometragem e acesso aos detalhes. */
+.car-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.car-preco {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #4ade80;
+}
+
+.car-km {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* Indicador circular de acesso ao anúncio. */
 .car-ver {
     width: 32px;
     height: 32px;
     border-radius: 50%;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     background: rgba(229, 9, 20, 0.15);
     border: 1px solid rgba(229, 9, 20, 0.4);
     color: var(--primary);
+
     font-size: 0.75rem;
     flex-shrink: 0;
+
     transition: var(--transition);
 }
-.car-card:hover .car-ver { background: var(--primary); color: #fff; }
 
+.car-card:hover .car-ver {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* Mensagem apresentada quando não há veículos no carrossel. */
 .carrossel-vazio {
     padding: 34px 20px;
     color: var(--text-secondary);
@@ -557,341 +1243,1360 @@ a { text-decoration: none; color: inherit; }
     text-align: center;
 }
 
-/* Esqueleto de carregamento */
-.car-card.skeleton { pointer-events: none; }
+
+/* ==========================================================
+   13. CARREGAMENTO DO CARROSSEL
+   ========================================================== */
+
+/* Impede interação pelo ponteiro nos cards de carregamento. */
+.car-card.skeleton {
+    pointer-events: none;
+}
+
+/* Gradiente animado que representa conteúdo sendo carregado. */
 .skeleton .car-imagem,
 .skeleton .linha {
-    background: linear-gradient(90deg, #1a1a20 25%, #262630 37%, #1a1a20 63%);
+    background: linear-gradient(
+        90deg,
+        #1a1a20 25%,
+        #262630 37%,
+        #1a1a20 63%
+    );
+
     background-size: 400% 100%;
     animation: shimmer 1.4s ease infinite;
 }
-.skeleton .linha { height: 12px; border-radius: 6px; margin-bottom: 10px; }
-.skeleton .linha.curta { width: 55%; }
-@keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
 
-.smoke-particle { position: fixed; pointer-events: none; border-radius: 50%; background: radial-gradient(circle, rgba(229, 9, 20, 0.9) 0%, rgba(180, 180, 180, 0.35) 40%, transparent 75%); filter: blur(10px); animation: emitSmoke 1.2s ease forwards; z-index: 9999; }
-@keyframes emitSmoke {
-    0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.2); }
-    50% { opacity: 0.7; }
-    100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(var(--scale)); filter: blur(24px); }
+/* Bloco que simula uma linha de texto. */
+.skeleton .linha {
+    height: 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
 }
 
-/* ==========================================================================
-   SEÇÃO SOBRE
-   ========================================================================== */
-.about-hero-header { text-align: center; max-width: 780px; margin: 0 auto 40px; }
-.about-grid-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 36px; }
-.about-card-info { background: linear-gradient(135deg, rgba(18, 18, 22, 0.8), rgba(25, 25, 32, 0.5)); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: var(--radius-md); padding: 32px; transition: var(--transition); position: relative; overflow: hidden; }
-.about-card-info::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--primary); opacity: 0.7; transition: var(--transition); }
-.about-card-info:hover { border-color: rgba(229, 9, 20, 0.5); transform: translateY(-6px); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(229, 9, 20, 0.12); }
-.about-card-info:hover::before { opacity: 1; box-shadow: 0 0 10px var(--primary); }
-.about-icon-box { width: 50px; height: 50px; background: rgba(229, 9, 20, 0.15); border: 1px solid rgba(229, 9, 20, 0.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.2rem; margin-bottom: 20px; box-shadow: 0 0 20px rgba(229, 9, 20, 0.2); }
-.about-card-info h3 { font-size: 1.2rem; font-weight: 800; color: #fff; margin-bottom: 12px; letter-spacing: -0.3px; }
-.about-card-info p { color: var(--text-secondary); font-size: 0.93rem; line-height: 1.7; }
-.about-gallery-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 40px; }
-.about-img-card { position: relative; height: 260px; border-radius: var(--radius-md); overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
-.about-img-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
-.about-img-card:hover img { transform: scale(1.08); }
-.about-img-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(8, 8, 10, 0.9) 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; }
-.about-img-overlay h4 { font-size: 1.15rem; font-weight: 800; color: #fff; margin-bottom: 4px; text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8); }
-.about-img-overlay p { font-size: 0.85rem; color: var(--text-secondary); font-weight: 500; }
-.about-steps-container { background: linear-gradient(135deg, rgba(18, 18, 22, 0.9), rgba(12, 12, 15, 0.95)); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 36px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
-.about-steps-title { font-size: 1.3rem; font-weight: 800; color: #fff; text-align: center; margin-bottom: 30px; letter-spacing: -0.5px; }
-.about-steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
-.step-box { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: var(--radius-sm); padding: 24px; text-align: center; transition: var(--transition); }
-.step-box:hover { background: rgba(229, 9, 20, 0.03); border-color: rgba(229, 9, 20, 0.3); transform: translateY(-3px); }
-.step-num { display: inline-block; font-size: 0.75rem; font-weight: 900; color: var(--primary); background: rgba(229, 9, 20, 0.12); border: 1px solid rgba(229, 9, 20, 0.3); padding: 5px 12px; border-radius: var(--radius-pill); margin-bottom: 14px; box-shadow: 0 0 12px rgba(229, 9, 20, 0.2); }
-.step-box h4 { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
-.step-box p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
+/* Variação reduzida da linha de carregamento. */
+.skeleton .linha.curta {
+    width: 55%;
+}
 
-/* ==========================================================================
-   SEÇÃO CONTATO
-   ========================================================================== */
-.contact-header { text-align: center; max-width: 700px; margin: 0 auto 40px; }
-.section-title { font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 800; color: var(--text-primary); margin-top: 8px; margin-bottom: 12px; letter-spacing: -0.5px; }
-.section-subtitle { color: var(--text-secondary); font-size: 0.98rem; line-height: 1.6; }
-.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto 48px; }
-.contact-card { background: rgba(18, 18, 22, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: var(--radius-md); padding: 32px 24px; text-align: center; transition: all 0.3s ease; }
-.contact-card:hover { transform: translateY(-6px); border-color: rgba(229, 9, 20, 0.4); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(229, 9, 20, 0.15); }
-.contact-card.featured { border-color: rgba(229, 9, 20, 0.3); background: radial-gradient(circle at top, rgba(229, 9, 20, 0.08), rgba(18, 18, 22, 0.8)); }
-.icon-wrapper { width: 52px; height: 52px; background: rgba(229, 9, 20, 0.12); border: 1px solid rgba(229, 9, 20, 0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; color: var(--primary); font-size: 1.25rem; box-shadow: 0 0 15px rgba(229, 9, 20, 0.2); transition: var(--transition); }
-.contact-card:hover .icon-wrapper { background: var(--primary); color: #fff; box-shadow: 0 0 20px rgba(229, 9, 20, 0.8); }
-.contact-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 8px; }
-.contact-card p { color: var(--text-secondary); font-size: 0.95rem; font-weight: 500; margin-bottom: 6px; }
-.contact-card p.highlight-text { color: #fff; font-weight: 700; font-size: 1.05rem; }
-.contact-card small { color: var(--text-secondary); opacity: 0.6; font-size: 0.8rem; display: block; }
-.contact-form-container { max-width: 800px; margin: 0 auto; background: rgba(18, 18, 22, 0.8); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 36px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); }
-.form-title { font-size: 1.3rem; font-weight: 700; color: var(--text-primary); margin-bottom: 24px; text-align: center; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
-.form-group label { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); }
-.form-group input, .form-group textarea { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px 16px; color: var(--text-primary); font-size: 0.9rem; font-family: inherit; outline: none; transition: var(--transition); }
-.form-group input:focus, .form-group textarea:focus { border-color: var(--primary); background: rgba(255, 255, 255, 0.05); box-shadow: 0 0 10px rgba(229, 9, 20, 0.2); }
-.btn-submit-contact { width: 100%; background: var(--primary); color: #fff; border: none; padding: 14px 24px; border-radius: var(--radius-sm); font-size: 0.95rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: var(--transition); box-shadow: 0 0 15px rgba(229, 9, 20, 0.4); }
-.btn-submit-contact:hover { background: var(--primary-hover); box-shadow: 0 0 25px rgba(229, 9, 20, 0.7); transform: translateY(-1px); }
+/* Desloca o gradiente para criar o efeito de brilho. */
+@keyframes shimmer {
+    0% {
+        background-position: 100% 50%;
+    }
 
-/* ==========================================================================
-   FOOTER
-   ========================================================================== */
+    100% {
+        background-position: 0 50%;
+    }
+}
+
+
+/* ==========================================================
+   14. PARTÍCULAS DECORATIVAS
+   ========================================================== */
+
+/* Partícula posicionada pelo JavaScript na janela. */
+.smoke-particle {
+    position: fixed;
+    pointer-events: none;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(229, 9, 20, 0.9) 0%,
+        rgba(180, 180, 180, 0.35) 40%,
+        transparent 75%
+    );
+
+    filter: blur(10px);
+    animation: emitSmoke 1.2s ease forwards;
+    z-index: 9999;
+}
+
+/*
+ * Expande e dissolve a partícula.
+ * --dx, --dy e --scale definem seu destino e tamanho final.
+ */
+@keyframes emitSmoke {
+    0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.2);
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translate(
+                calc(-50% + var(--dx)),
+                calc(-50% + var(--dy))
+            )
+            scale(var(--scale));
+
+        filter: blur(24px);
+    }
+}
+
+
+/* ==========================================================
+   15. SEÇÃO SOBRE — APRESENTAÇÃO E CARDS
+   ========================================================== */
+
+/* Centraliza a apresentação da seção Sobre. */
+.about-hero-header {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 40px;
+}
+
+/* Distribui os cards de informações conforme a largura disponível. */
+.about-grid-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-bottom: 36px;
+}
+
+/* Card de informação sobre a plataforma. */
+.about-card-info {
+    background: linear-gradient(
+        135deg,
+        rgba(18, 18, 22, 0.8),
+        rgba(25, 25, 32, 0.5)
+    );
+
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+
+    padding: 32px;
+    transition: var(--transition);
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Faixa decorativa na lateral do card. */
+.about-card-info::before {
+    content: '';
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+
+    background: var(--primary);
+    opacity: 0.7;
+
+    transition: var(--transition);
+}
+
+.about-card-info:hover {
+    border-color: rgba(229, 9, 20, 0.5);
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(229, 9, 20, 0.12);
+}
+
+.about-card-info:hover::before {
+    opacity: 1;
+    box-shadow: 0 0 10px var(--primary);
+}
+
+/* Moldura circular do ícone de cada informação. */
+.about-icon-box {
+    width: 50px;
+    height: 50px;
+
+    background: rgba(229, 9, 20, 0.15);
+    border: 1px solid rgba(229, 9, 20, 0.4);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--primary);
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+
+    box-shadow: 0 0 20px rgba(229, 9, 20, 0.2);
+}
+
+.about-card-info h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+}
+
+.about-card-info p {
+    color: var(--text-secondary);
+    font-size: 0.93rem;
+    line-height: 1.7;
+}
+
+
+/* ==========================================================
+   16. SEÇÃO SOBRE — GALERIA
+   ========================================================== */
+
+.about-gallery-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+/* Card com imagem e legenda sobreposta. */
+.about-img-card {
+    position: relative;
+    height: 260px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.about-img-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transition:
+        transform 0.6s
+        cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-img-card:hover img {
+    transform: scale(1.08);
+}
+
+/* Escurece a base da foto e posiciona os textos na parte inferior. */
+.about-img-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        transparent 30%,
+        rgba(8, 8, 10, 0.9) 100%
+    );
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+}
+
+.about-img-overlay h4 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 4px;
+
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+.about-img-overlay p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+
+/* ==========================================================
+   17. SEÇÃO SOBRE — ETAPAS DE UTILIZAÇÃO
+   ========================================================== */
+
+/* Contêiner que reúne as etapas explicativas. */
+.about-steps-container {
+    background: linear-gradient(
+        135deg,
+        rgba(18, 18, 22, 0.9),
+        rgba(12, 12, 15, 0.95)
+    );
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+
+    padding: 36px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.about-steps-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #fff;
+
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: -0.5px;
+}
+
+.about-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+/* Bloco individual de uma etapa. */
+.step-box {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: var(--radius-sm);
+
+    padding: 24px;
+    text-align: center;
+
+    transition: var(--transition);
+}
+
+.step-box:hover {
+    background: rgba(229, 9, 20, 0.03);
+    border-color: rgba(229, 9, 20, 0.3);
+    transform: translateY(-3px);
+}
+
+/* Identificação numérica da etapa. */
+.step-num {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 900;
+    color: var(--primary);
+
+    background: rgba(229, 9, 20, 0.12);
+    border: 1px solid rgba(229, 9, 20, 0.3);
+
+    padding: 5px 12px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 14px;
+
+    box-shadow: 0 0 12px rgba(229, 9, 20, 0.2);
+}
+
+.step-box h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.step-box p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+
+/* ==========================================================
+   18. SEÇÃO CONTATO — APRESENTAÇÃO
+   ========================================================== */
+
+.contact-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+/* Título compartilhado pelas seções. */
+.section-title {
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-weight: 800;
+    color: var(--text-primary);
+
+    margin-top: 8px;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+
+.section-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+    line-height: 1.6;
+}
+
+/* Organiza os canais de contato em uma grade adaptável. */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+
+    max-width: 1100px;
+    margin: 0 auto 48px;
+}
+
+/* Card de um canal de contato. */
+.contact-card {
+    background: rgba(18, 18, 22, 0.6);
+    backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+
+    padding: 32px 24px;
+    text-align: center;
+
+    transition: all 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(229, 9, 20, 0.4);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(229, 9, 20, 0.15);
+}
+
+/* Variação de card com maior destaque. */
+.contact-card.featured {
+    border-color: rgba(229, 9, 20, 0.3);
+
+    background: radial-gradient(
+        circle at top,
+        rgba(229, 9, 20, 0.08),
+        rgba(18, 18, 22, 0.8)
+    );
+}
+
+/* Moldura circular do ícone do canal. */
+.icon-wrapper {
+    width: 52px;
+    height: 52px;
+
+    background: rgba(229, 9, 20, 0.12);
+    border: 1px solid rgba(229, 9, 20, 0.3);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 18px;
+    color: var(--primary);
+    font-size: 1.25rem;
+
+    box-shadow: 0 0 15px rgba(229, 9, 20, 0.2);
+    transition: var(--transition);
+}
+
+.contact-card:hover .icon-wrapper {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(229, 9, 20, 0.8);
+}
+
+.contact-card h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.contact-card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+/* Texto de contato que precisa receber maior destaque. */
+.contact-card p.highlight-text {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.contact-card small {
+    color: var(--text-secondary);
+    opacity: 0.6;
+    font-size: 0.8rem;
+    display: block;
+}
+
+
+/* ==========================================================
+   19. FORMULÁRIO DE CONTATO
+   ========================================================== */
+
+.contact-form-container {
+    max-width: 800px;
+    margin: 0 auto;
+
+    background: rgba(18, 18, 22, 0.8);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+
+    padding: 36px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.form-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+/* Distribui os campos de uma linha em duas colunas. */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+/* Mantém rótulo e controle organizados verticalmente. */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+/* Aparência compartilhada pelos campos do formulário. */
+.form-group input,
+.form-group textarea {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+
+    padding: 12px 16px;
+    color: var(--text-primary);
+
+    font-size: 0.9rem;
+    font-family: inherit;
+
+    outline: none;
+    transition: var(--transition);
+}
+
+/* Destaca o campo que está recebendo interação. */
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 10px rgba(229, 9, 20, 0.2);
+}
+
+/* Botão de envio da mensagem de contato. */
+.btn-submit-contact {
+    width: 100%;
+
+    background: var(--primary);
+    color: #fff;
+    border: none;
+
+    padding: 14px 24px;
+    border-radius: var(--radius-sm);
+
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    transition: var(--transition);
+    box-shadow: 0 0 15px rgba(229, 9, 20, 0.4);
+}
+
+.btn-submit-contact:hover {
+    background: var(--primary-hover);
+    box-shadow: 0 0 25px rgba(229, 9, 20, 0.7);
+    transform: translateY(-1px);
+}
+
+/* ==========================================================
+   FIM DA PARTE 2 DE 3
+
+   A parte 3 começa no FOOTER e inclui todas as regras finais
+   de responsividade, desempenho e ajuste da Home.
+   ========================================================== */
+
+/* ==========================================================
+   MOTORFLEX — PÁGINA INICIAL
+   PARTE 3 DE 3
+
+   As regras finais sobrescrevem algumas definições anteriores.
+   Preserve a ordem dos blocos.
+   ========================================================== */
+
+
+/* ==========================================================
+   20. RODAPÉ
+   ========================================================== */
+
+/* Aparência inicial do rodapé. */
 .footer {
     border-top: 1px solid var(--border-color);
     background: rgba(8, 8, 10, 0.9);
     padding: 36px 24px 22px;
 }
+
+/* Distribui a marca e os links, permitindo quebra de linha. */
 .footer-inner {
     max-width: 1200px;
     margin: 0 auto;
+
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 30px;
+
     flex-wrap: wrap;
 }
-.footer-logo { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.5px; }
-.footer-logo span { color: var(--primary); }
-.footer-brand p { color: var(--text-secondary); font-size: 0.85rem; margin-top: 6px; max-width: 320px; }
-.footer-links { list-style: none; display: flex; gap: 22px; flex-wrap: wrap; }
-.footer-links a { color: var(--text-secondary); font-size: 0.88rem; font-weight: 500; transition: var(--transition); }
-.footer-links a:hover { color: #fff; }
+
+/* Nome da plataforma no rodapé. */
+.footer-logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.footer-logo span {
+    color: var(--primary);
+}
+
+/* Texto complementar da marca. */
+.footer-brand p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-top: 6px;
+    max-width: 320px;
+}
+
+/* Lista dos links de navegação do rodapé. */
+.footer-links {
+    list-style: none;
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+/* Linha de direitos autorais. */
 .footer-copy {
     max-width: 1200px;
     margin: 24px auto 0;
     padding-top: 18px;
+
     border-top: 1px solid rgba(255, 255, 255, 0.06);
+
     color: var(--text-secondary);
     opacity: 0.7;
     font-size: 0.78rem;
     text-align: center;
 }
 
-/* ==========================================================================
-   MENU MOBILE E RESPONSIVO
-   ========================================================================== */
-.btn-mobile { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 8px; }
-.btn-mobile span { width: 22px; height: 2px; background: var(--text-primary); border-radius: 2px; }
+
+/* ==========================================================
+   21. BOTÃO DO MENU MOBILE
+   ========================================================== */
+
+/* Começa oculto e aparece nas regras para telas menores. */
+.btn-mobile {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+}
+
+/* Barras que formam o ícone do menu. */
+.btn-mobile span {
+    width: 22px;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+}
+
+
+/* ==========================================================
+   22. RESPONSIVIDADE INICIAL — ATÉ 768 PX
+   ========================================================== */
 
 @media (max-width: 768px) {
-    .btn-mobile { display: flex; }
-    .menu { display: none; }
-    .menu.active, .menu.ativo {
+    /* Exibe o botão de abrir o menu. */
+    .btn-mobile {
+        display: flex;
+    }
+
+    /* Mantém a navegação recolhida inicialmente. */
+    .menu {
+        display: none;
+    }
+
+    /*
+     * Abre o menu quando o JavaScript aplica uma das classes.
+     * Ambas são aceitas para compatibilidade com o projeto.
+     */
+    .menu.active,
+    .menu.ativo {
         display: flex;
         flex-direction: column;
         align-items: stretch;
         gap: 4px;
+
         position: absolute;
         top: 70px;
         left: 0;
         width: 100%;
+
         background: var(--bg-surface);
         padding: 16px 20px;
         border-bottom: 1px solid var(--border-color);
     }
-    .hero-banner { padding-top: 28px; }
-    .hero-title { font-size: 1.9rem; }
-    .hero-description { font-size: 0.9rem; }
-    .quick-search-bar { flex-direction: column; border-radius: var(--radius-md); padding: 12px; gap: 10px; align-items: stretch; }
-    .btn-quick-search { width: 100%; border-radius: var(--radius-sm); }
-    .sugestao-preco { display: none; }
-    .form-row { grid-template-columns: 1fr; }
-    .contact-form-container { padding: 24px 16px; }
-    .car-card { flex: 0 0 236px; margin-right: 12px; }
-    .car-imagem { height: 130px; }
-    .featured-header { align-items: center; }
-    .featured-subtitle { display: none; }
-    .footer-inner { flex-direction: column; }
+
+    .hero-banner {
+        padding-top: 28px;
+    }
+
+    .hero-title {
+        font-size: 1.9rem;
+    }
+
+    .hero-description {
+        font-size: 0.9rem;
+    }
+
+    /*
+     * Configuração inicial da busca móvel.
+     * O bloco final deste arquivo volta a organizá-la em uma linha.
+     */
+    .quick-search-bar {
+        flex-direction: column;
+        border-radius: var(--radius-md);
+        padding: 12px;
+        gap: 10px;
+        align-items: stretch;
+    }
+
+    .btn-quick-search {
+        width: 100%;
+        border-radius: var(--radius-sm);
+    }
+
+    /* Oculta o preço nas sugestões para liberar espaço. */
+    .sugestao-preco {
+        display: none;
+    }
+
+    /* Empilha os campos do formulário de contato. */
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form-container {
+        padding: 24px 16px;
+    }
+
+    /* Dimensões iniciais dos cards no celular. */
+    .car-card {
+        flex: 0 0 236px;
+        margin-right: 12px;
+    }
+
+    .car-imagem {
+        height: 130px;
+    }
+
+    .featured-header {
+        align-items: center;
+    }
+
+    .featured-subtitle {
+        display: none;
+    }
+
+    /* Empilha o conteúdo do rodapé. */
+    .footer-inner {
+        flex-direction: column;
+    }
 }
+
+
+/* ==========================================================
+   23. RESPONSIVIDADE — ATÉ 480 PX
+   ========================================================== */
 
 @media (max-width: 480px) {
-    #nomeUsuario { display: none; }
-    .btn-config { padding: 4px; }
+    /* Mantém somente o avatar no acesso à conta. */
+    #nomeUsuario {
+        display: none;
+    }
+
+    .btn-config {
+        padding: 4px;
+    }
 }
+
+
+/* ==========================================================
+   24. PREFERÊNCIA POR MOVIMENTO REDUZIDO
+   ========================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-    .cars-track { animation: none; }
-    .cars-scroll-wrapper { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-    .hero-badge-dot, .badge-tag::before { animation: none; }
+    /* Interrompe a rolagem automática dos veículos. */
+    .cars-track {
+        animation: none;
+    }
+
+    /* Permite que a faixa seja percorrida manualmente. */
+    .cars-scroll-wrapper {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    /* Interrompe a pulsação e o brilho animado neste ponto da cascata. */
+    .hero-badge-dot,
+    .badge-tag::before {
+        animation: none;
+    }
 }
 
-/* ==========================================================================
-   TRANSIÇÃO DE PÁGINAS (só opacidade: evita quebrar elementos position: fixed)
-   ========================================================================== */
+
+/* ==========================================================
+   25. TRANSIÇÕES DE ENTRADA E SAÍDA DA PÁGINA
+   ========================================================== */
+
+/*
+ * Utiliza apenas opacidade na transição do body.
+ * Uma regra posterior ajusta os valores da entrada.
+ */
 body {
     opacity: 0;
     animation: pageFadeIn 0.4s ease-out forwards;
 }
-body.page-exit { animation: pageFadeOut 0.3s ease-in forwards !important; }
 
-@keyframes pageFadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes pageFadeOut { 0% { opacity: 1; } 100% { opacity: 0; } }
+/* A classe page-exit pode ser aplicada antes da navegação. */
+body.page-exit {
+    animation: pageFadeOut 0.3s ease-in forwards !important;
+}
 
-/* ==========================================================================
-   PERFORMANCE + CORREÇÕES
-   ========================================================================== */
+/* Entrada gradual da página. */
+@keyframes pageFadeIn {
+    0% {
+        opacity: 0;
+    }
 
-/* Sem blur em tempo real (fundos mais opacos dão o mesmo visual e não travam) */
-.header, .quick-search-bar, .sugestoes-busca, .hero-badge, .badge-tag,
-.car-card, .about-card-info, .contact-card {
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Saída gradual da página. */
+@keyframes pageFadeOut {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+
+/* ==========================================================
+   26. AJUSTES DE DESEMPENHO E SOBREPOSIÇÃO
+   ========================================================== */
+
+/*
+ * Remove o desfoque de fundo dos componentes listados.
+ * Estas regras sobrescrevem os valores das partes anteriores.
+ */
+.header,
+.quick-search-bar,
+.sugestoes-busca,
+.hero-badge,
+.badge-tag,
+.car-card,
+.about-card-info,
+.contact-card {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
 }
-.header { background: rgba(8, 8, 10, 0.96); transition: background 0.3s ease, box-shadow 0.3s ease; }
-.header.rolado { background: rgba(4, 4, 5, 0.98); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7); }
-.quick-search-bar { background: rgba(18, 18, 22, 0.92); }
-.sugestoes-busca { background: #12141a; }
-.car-card { background: #121216; }
 
-/* A barra de busca (e suas sugestões) fica sempre acima do resto do hero */
-.quick-search-bar:focus-within { z-index: 30; }
+/* Compensa a retirada do desfoque com um fundo mais opaco. */
+.header {
+    background: rgba(8, 8, 10, 0.96);
 
-/* Carrossel: sem máscara, animação na GPU e bordas com degradê simples */
-.cars-scroll-wrapper { position: relative; -webkit-mask-image: none; mask-image: none; }
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Estado aplicado pelo JavaScript após a rolagem da página. */
+.header.rolado {
+    background: rgba(4, 4, 5, 0.98);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.quick-search-bar {
+    background: rgba(18, 18, 22, 0.92);
+}
+
+.sugestoes-busca {
+    background: #12141a;
+}
+
+.car-card {
+    background: #121216;
+}
+
+/* Eleva a busca e suas sugestões enquanto há foco dentro dela. */
+.quick-search-bar:focus-within {
+    z-index: 30;
+}
+
+
+/* ==========================================================
+   27. AJUSTES FINAIS DO CARROSSEL
+   ========================================================== */
+
+/* Substitui as máscaras por camadas laterais com gradiente. */
+.cars-scroll-wrapper {
+    position: relative;
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+/* Cria as duas camadas que suavizam as extremidades da faixa. */
 .cars-scroll-wrapper::before,
 .cars-scroll-wrapper::after {
     content: "";
+
     position: absolute;
     top: 0;
     bottom: 0;
     width: 60px;
+
     z-index: 2;
     pointer-events: none;
 }
-.cars-scroll-wrapper::before { left: 0; background: linear-gradient(90deg, rgba(8, 8, 10, 0.9), transparent); }
-.cars-scroll-wrapper::after { right: 0; background: linear-gradient(270deg, rgba(8, 8, 10, 0.9), transparent); }
 
-.cars-track { will-change: transform; backface-visibility: hidden; }
-.cars-track.pausado { animation-play-state: paused; }
+/* Gradiente da extremidade esquerda. */
+.cars-scroll-wrapper::before {
+    left: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(8, 8, 10, 0.9),
+        transparent
+    );
+}
+
+/* Gradiente da extremidade direita. */
+.cars-scroll-wrapper::after {
+    right: 0;
+
+    background: linear-gradient(
+        270deg,
+        rgba(8, 8, 10, 0.9),
+        transparent
+    );
+}
+
+/* Sinaliza ao navegador que a faixa terá transformações frequentes. */
+.cars-track {
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+/* Permite pausar o carrossel por meio do JavaScript. */
+.cars-track.pausado {
+    animation-play-state: paused;
+}
+
+/* Substitui os keyframes anteriores pela transformação em três eixos. */
 @keyframes rolarCarros {
-    0% { transform: translate3d(0, 0, 0); }
-    100% { transform: translate3d(-50%, 0, 0); }
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
 }
 
-/* Blur animado é muito caro: deixa estático e anima só opacidade/escala */
-.badge-tag::before { filter: blur(12px); animation: fumacaSuave 3s infinite alternate ease-in-out; }
+
+/* ==========================================================
+   28. AJUSTE DO BRILHO DA ETIQUETA
+   ========================================================== */
+
+/*
+ * Mantém o desfoque estático e anima opacidade e escala.
+ * Por estar depois da media query de movimento reduzido,
+ * esta declaração também prevalece sobre ela para este elemento.
+ */
+.badge-tag::before {
+    filter: blur(12px);
+    animation: fumacaSuave 3s infinite alternate ease-in-out;
+}
+
+/* Substitui a definição anterior da animação com o mesmo nome. */
 @keyframes fumacaSuave {
-    0% { opacity: 0.6; transform: translate(-50%, -50%) scale(0.95); }
-    100% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.1); }
+    0% {
+        opacity: 0.6;
+        transform: translate(-50%, -50%) scale(0.95);
+    }
+
+    100% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
 }
 
-/* Entrada da página sem deixar o body preso em uma camada de composição */
-body { opacity: 1; animation: pageFadeIn 0.3s ease-out; }
 
-/* Rodapé só com o copyright */
-.footer { padding: 18px 24px; }
-.footer-copy { margin: 0 auto; padding-top: 0; border-top: none; }
+/* ==========================================================
+   29. AJUSTES FINAIS DA ENTRADA E DO RODAPÉ
+   ========================================================== */
+
+/* Define o estado normal do body após a animação de entrada. */
+body {
+    opacity: 1;
+    animation: pageFadeIn 0.3s ease-out;
+}
+
+/* Compacta o rodapé; esta regra não oculta seus elementos internos. */
+.footer {
+    padding: 18px 24px;
+}
+
+.footer-copy {
+    margin: 0 auto;
+    padding-top: 0;
+    border-top: none;
+}
 
 
-/* ==========================================================================
-   HOME EM UMA TELA (sem rolagem) + SELO DE COMBUSTÍVEL
-   Tudo aqui vem por último de propósito: sobrescreve as regras anteriores.
-   A altura da tela (vh) define o tamanho do título, dos espaços e dos cards,
-   então hero + busca + carrossel sempre cabem em uma única tela.
-   ========================================================================== */
+/* ==========================================================
+   30. DIMENSIONAMENTO DA HOME PELA ALTURA DA TELA
+   ========================================================== */
 
-/* Home trava a rolagem e esconde o rodapé; Sobre e Contato continuam rolando */
+/*
+ * A classe tela-home bloqueia a rolagem da página inicial.
+ * As outras seções dependem da remoção dessa classe pelo JavaScript.
+ */
 html.tela-home,
-html.tela-home body { height: 100%; overflow: hidden; }
-html.tela-home .footer { display: none; }
+html.tela-home body {
+    height: 100%;
+    overflow: hidden;
+}
 
+/* Oculta o rodapé enquanto a Home está ativa. */
+html.tela-home .footer {
+    display: none;
+}
+
+/* Reserva para a Home a altura da janela descontando o cabeçalho. */
 #sec-home {
-    --img-h: clamp(80px, 17vh, 170px);              /* altura da foto dos cards */
+    /* Altura da imagem utilizada para dimensionar os cards. */
+    --img-h: clamp(80px, 17vh, 170px);
+
     min-height: 0;
+
+    /* Fallback para navegadores sem suporte a dvh. */
     height: calc(100vh - 70px);
+
+    /* Considera a altura dinâmica disponível no navegador. */
     height: calc(100dvh - 70px);
 }
 
+/* Ajusta o espaçamento da apresentação conforme a altura da janela. */
 #sec-home .hero-banner {
     height: 100%;
     min-height: 0;
-    padding: clamp(12px, 3vh, 40px) 24px clamp(8px, 2vh, 22px);
+
+    padding:
+        clamp(12px, 3vh, 40px)
+        24px
+        clamp(8px, 2vh, 22px);
 }
 
-/* Hero compacto: espaços e fontes acompanham a altura da tela */
-#sec-home .hero-content { margin-top: 0; }
-.hero-badge { margin-bottom: clamp(8px, 1.8vh, 20px); }
+/* Retira a margem superior adicional dentro da Home. */
+#sec-home .hero-content {
+    margin-top: 0;
+}
+
+/*
+ * As regras abaixo não estão limitadas por #sec-home.
+ * Elas afetam todos os elementos que utilizam esses seletores.
+ */
+.hero-badge {
+    margin-bottom: clamp(8px, 1.8vh, 20px);
+}
+
 .hero-title {
-    font-size: clamp(1.7rem, min(5vw, 6.2vh), 3.6rem);
+    font-size: clamp(
+        1.7rem,
+        min(5vw, 6.2vh),
+        3.6rem
+    );
+
     margin-bottom: clamp(6px, 1.2vh, 12px);
 }
+
 .hero-description {
     font-size: clamp(0.85rem, 1.8vh, 1rem);
     margin-bottom: clamp(10px, 2.4vh, 24px);
 }
-.quick-search-bar { margin-bottom: clamp(8px, 1.6vh, 16px); }
-.sugestoes-busca { max-height: min(430px, 50vh); max-height: min(430px, 50dvh); }
-.hero-divider { margin: clamp(10px, 2vh, 22px) auto clamp(8px, 1.6vh, 16px); }
-.featured-header { margin-bottom: clamp(6px, 1.4vh, 14px); }
-.cars-track { padding: 4px 0; }
 
-/* Cards do carrossel proporcionais à altura da tela */
-.car-card { flex: 0 0 clamp(200px, calc(var(--img-h) * 1.75), 290px); }
-.car-imagem { height: var(--img-h); }
-.car-info { padding: clamp(8px, 1.4vh, 14px) 16px clamp(8px, 1.6vh, 16px); }
-.car-versao { margin: 2px 0 clamp(4px, 1vh, 10px); }
-.car-rodape { padding-top: clamp(6px, 1vh, 10px); }
+.quick-search-bar {
+    margin-bottom: clamp(8px, 1.6vh, 16px);
+}
 
-/* Selo do combustível no canto superior direito da foto (o ano fica no esquerdo).
-   Folha = combustível líquido · raio = elétrico · híbrido = os dois ícones juntos */
+/* Limita as sugestões à altura disponível na janela. */
+.sugestoes-busca {
+    max-height: min(430px, 50vh);
+    max-height: min(430px, 50dvh);
+}
+
+.hero-divider {
+    margin:
+        clamp(10px, 2vh, 22px)
+        auto
+        clamp(8px, 1.6vh, 16px);
+}
+
+.featured-header {
+    margin-bottom: clamp(6px, 1.4vh, 14px);
+}
+
+.cars-track {
+    padding: 4px 0;
+}
+
+
+/* ==========================================================
+   31. CARDS PROPORCIONAIS À ALTURA DA TELA
+   ========================================================== */
+
+/* Calcula a largura do card com base na altura da imagem. */
+.car-card {
+    flex: 0 0 clamp(
+        200px,
+        calc(var(--img-h) * 1.75),
+        290px
+    );
+}
+
+.car-imagem {
+    height: var(--img-h);
+}
+
+/* Ajusta os espaços internos conforme a altura da janela. */
+.car-info {
+    padding:
+        clamp(8px, 1.4vh, 14px)
+        16px
+        clamp(8px, 1.6vh, 16px);
+}
+
+.car-versao {
+    margin: 2px 0 clamp(4px, 1vh, 10px);
+}
+
+.car-rodape {
+    padding-top: clamp(6px, 1vh, 10px);
+}
+
+
+/* ==========================================================
+   32. SELO DO TIPO DE COMBUSTÍVEL
+   ========================================================== */
+
+/*
+ * Posiciona o selo no canto superior direito da foto.
+ * Os ícones ficam lado a lado nos veículos híbridos.
+ */
 .car-comb {
     position: absolute;
     top: 10px;
     right: 10px;
     z-index: 2;
+
     min-width: 30px;
     height: 30px;
     padding: 0 8px;
+
     display: inline-flex;
-    flex-direction: row;          /* ícones lado a lado (no híbrido: raio e folha na mesma linha) */
+    flex-direction: row;
     flex-wrap: nowrap;
     align-items: center;
     justify-content: center;
     gap: 6px;
+
     width: auto;
     white-space: nowrap;
+
     border-radius: var(--radius-pill);
     font-size: 0.8rem;
     line-height: 1;
+
     background: rgba(0, 0, 0, 0.72);
     border: 1px solid rgba(255, 255, 255, 0.15);
 }
-.car-comb i { display: block; flex: 0 0 auto; }
-.car-card .car-comb .ic-raio  { color: #ffd43b; }
-.car-card .car-comb .ic-folha { color: #4ade80; }   /* folha sempre verde */
 
+/* Evita que os ícones sejam comprimidos pelo flexbox. */
+.car-comb i {
+    display: block;
+    flex: 0 0 auto;
+}
+
+/* Convenção visual do projeto: raio amarelo e folha verde. */
+.car-card .car-comb .ic-raio {
+    color: #ffd43b;
+}
+
+.car-card .car-comb .ic-folha {
+    color: #4ade80;
+}
+
+/* Selo dos veículos elétricos. */
 .car-comb--eletrico {
     border-color: rgba(255, 212, 59, 0.55);
     box-shadow: 0 0 12px rgba(255, 212, 59, 0.35);
 }
+
+/* Selo dos veículos a combustível líquido. */
 .car-comb--liquido {
     border-color: rgba(74, 222, 128, 0.55);
     box-shadow: 0 0 12px rgba(74, 222, 128, 0.3);
 }
+
+/* Combina as cores das duas motorizações no selo híbrido. */
 .car-comb--hibrido {
     border-color: rgba(255, 255, 255, 0.32);
-    box-shadow: -4px 0 12px rgba(255, 212, 59, 0.3), 4px 0 12px rgba(74, 222, 128, 0.3);
+
+    box-shadow:
+        -4px 0 12px rgba(255, 212, 59, 0.3),
+        4px 0 12px rgba(74, 222, 128, 0.3);
 }
 
-/* Telas baixas (notebooks, janelas pequenas): tira o que é opcional para tudo caber */
-@media (max-height: 760px) { .hero-description { display: none; } }
-@media (max-height: 680px) { .btn-hero-cta { display: none; } }
+
+/* ==========================================================
+   33. AJUSTES PARA TELAS BAIXAS
+   ========================================================== */
+
+/* Retira o texto complementar em janelas com pouca altura. */
+@media (max-height: 760px) {
+    .hero-description {
+        display: none;
+    }
+}
+
+/* Oculta a ação complementar para liberar espaço vertical. */
+@media (max-height: 680px) {
+    .btn-hero-cta {
+        display: none;
+    }
+}
+
+/* Compacta ainda mais a apresentação em telas muito baixas. */
 @media (max-height: 540px) {
     .hero-badge,
-    .featured-subtitle { display: none; }
-    .hero-title { font-size: 1.5rem; }
-    .quick-search-bar { padding: 5px 5px 5px 18px; }
-    .btn-quick-search { padding: 9px 22px; }
+    .featured-subtitle {
+        display: none;
+    }
+
+    .hero-title {
+        font-size: 1.5rem;
+    }
+
+    .quick-search-bar {
+        padding: 5px 5px 5px 18px;
+    }
+
+    .btn-quick-search {
+        padding: 9px 22px;
+    }
 }
 
-/* Celular: busca em uma linha só e sem a descrição, para sobrar espaço ao carrossel */
+
+/* ==========================================================
+   34. AJUSTES FINAIS PARA CELULARES
+   ========================================================== */
+
 @media (max-width: 768px) {
-    .hero-description { display: none; }
-    .hero-title { font-size: clamp(1.5rem, min(7.4vw, 5.4vh), 1.9rem); }
+    /* Libera espaço para a busca e o carrossel. */
+    .hero-description {
+        display: none;
+    }
+
+    /* Considera tanto a largura quanto a altura da tela. */
+    .hero-title {
+        font-size: clamp(
+            1.5rem,
+            min(7.4vw, 5.4vh),
+            1.9rem
+        );
+    }
+
+    /* Substitui o empilhamento anterior por uma busca em linha. */
     .quick-search-bar {
         flex-direction: row;
         align-items: center;
         gap: 8px;
+
         padding: 6px 6px 6px 16px;
         border-radius: var(--radius-pill);
     }
-    .btn-quick-search { width: auto; padding: 10px 18px; border-radius: var(--radius-pill); }
-    .car-card { flex: 0 0 clamp(190px, calc(var(--img-h) * 1.7), 236px); margin-right: 12px; }
+
+    /* Mantém o botão ao lado do campo de pesquisa. */
+    .btn-quick-search {
+        width: auto;
+        padding: 10px 18px;
+        border-radius: var(--radius-pill);
+    }
+
+    /* Ajusta a largura dos cards à altura das fotos no celular. */
+    .car-card {
+        flex: 0 0 clamp(
+            190px,
+            calc(var(--img-h) * 1.7),
+            236px
+        );
+
+        margin-right: 12px;
+    }
 }
+
+/* ==========================================================
+   FIM DA PARTE 3 DE 3 — ARQUIVO ENCERRADO
+   ========================================================== */
+
+   

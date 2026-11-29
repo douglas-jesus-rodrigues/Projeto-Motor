@@ -1,51 +1,80 @@
+/* ==========================================================
+   MOTORFLEX — ESTILOS DO CATÁLOGO
+   PARTE 1 DE 3
+
+   Os comentários explicam os estilos.
+   Os seletores e valores originais foram preservados.
+   ========================================================== */
+
+
+/* ==========================================================
+   VARIÁVEIS GERAIS
+   Centraliza cores, fontes, arredondamentos e sombras.
+   ========================================================== */
+
 :root {
+    /* Fundos da página e das superfícies internas. */
     --bg: #070809;
     --bg-soft: #0d0f12;
     --panel: #12151a;
     --panel-2: #181c22;
     --panel-3: #20252d;
 
+    /* Bordas com intensidade normal e reforçada. */
     --line: rgba(255, 255, 255, 0.09);
     --line-strong: rgba(255, 255, 255, 0.16);
 
+    /* Cores dos textos: principal, secundário e discreto. */
     --text: #f5f7fa;
     --muted: #9299a6;
     --faint: #626a78;
 
+    /* Variações do vermelho utilizado na identidade visual. */
     --red: #f20d1b;
     --red-bright: #ff2633;
     --red-dark: #a9000b;
     --red-soft: rgba(242, 13, 27, 0.13);
 
+    /* Cores utilizadas nas mensagens de retorno. */
     --success: #38d78b;
     --danger: #ff6570;
 
+    /*
+     * Fonte dos títulos e fonte dos textos.
+     * As fontes externas precisam ser carregadas no HTML.
+     */
     --display: "Barlow Condensed", Impact, sans-serif;
     --body: "Inter", system-ui, sans-serif;
 
+    /* Tamanhos de arredondamento reutilizáveis. */
     --radius-sm: 10px;
     --radius: 16px;
     --radius-lg: 26px;
 
+    /* Sombra dos componentes de maior destaque. */
     --shadow:
         0 28px 70px
         rgba(0, 0, 0, 0.42);
 }
 
-/* ==========================================
-   RESET
-========================================== */
 
+/* ==========================================================
+   RESET E CONFIGURAÇÕES BÁSICAS
+   ========================================================== */
+
+/* Inclui bordas e preenchimento nas dimensões dos elementos. */
 *,
 *::before,
 *::after {
     box-sizing: border-box;
 }
 
+/* Suaviza a rolagem para âncoras e operações compatíveis. */
 html {
     scroll-behavior: smooth;
 }
 
+/* Define o fundo, a fonte e a cor padrão da página. */
 body {
     margin: 0;
     min-height: 100vh;
@@ -55,10 +84,15 @@ body {
     line-height: 1.5;
 }
 
+/*
+ * Bloqueia a rolagem da página quando o JavaScript
+ * adiciona esta classe ao abrir os filtros.
+ */
 body.filters-open {
     overflow: hidden;
 }
 
+/* Faz os controles utilizarem a fonte do contexto. */
 button,
 input,
 select,
@@ -66,24 +100,32 @@ textarea {
     font: inherit;
 }
 
+/* Retira o realce de toque dos navegadores compatíveis. */
 button,
 a {
     -webkit-tap-highlight-color:
         transparent;
 }
 
+/* Faz os botões herdarem a cor do texto. */
 button {
     color: inherit;
 }
 
+/* Impede imagens de ultrapassarem a largura do contêiner. */
 img {
     max-width: 100%;
 }
 
+/* Oculta os elementos que possuem o atributo hidden. */
 [hidden] {
     display: none !important;
 }
 
+/*
+ * Oculta conteúdo visualmente, preservando sua disponibilidade
+ * para tecnologias assistivas, como leitores de tela.
+ */
 .sr-only {
     position: absolute;
     width: 1px;
@@ -96,6 +138,7 @@ img {
     border: 0;
 }
 
+/* Destaca o foco em interações como navegação por teclado. */
 :focus-visible {
     outline:
         2px solid
@@ -104,13 +147,16 @@ img {
     outline-offset: 3px;
 }
 
-/* Remove as setas dos campos numéricos. */
-
+/*
+ * Remove as setas dos campos numéricos.
+ * Os campos continuam com o comportamento de input number.
+ */
 input[type="number"] {
     appearance: textfield;
     -moz-appearance: textfield;
 }
 
+/* Remove os controles numéricos em navegadores WebKit/Blink. */
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
     appearance: none;
@@ -118,10 +164,15 @@ input[type="number"]::-webkit-outer-spin-button {
     margin: 0;
 }
 
-/* ==========================================
-   CABEÇALHO
-========================================== */
 
+/* ==========================================================
+   CABEÇALHO
+   ========================================================== */
+
+/*
+ * Mantém o cabeçalho junto ao topo durante a rolagem.
+ * O fundo translúcido permite o efeito de desfoque.
+ */
 .site-header {
     position: sticky;
     top: 0;
@@ -138,6 +189,10 @@ input[type="number"]::-webkit-outer-spin-button {
         blur(18px);
 }
 
+/*
+ * Centraliza o conteúdo e organiza três áreas:
+ * marca, navegação e ações da conta.
+ */
 .header-inner {
     width:
         min(
@@ -158,6 +213,7 @@ input[type="number"]::-webkit-outer-spin-button {
     gap: 40px;
 }
 
+/* Aparência do link da marca MotorFlex. */
 .brand {
     color: #ffffff;
     text-decoration: none;
@@ -167,10 +223,12 @@ input[type="number"]::-webkit-outer-spin-button {
     letter-spacing: -0.04em;
 }
 
+/* Destaca o trecho da marca envolvido por strong. */
 .brand strong {
     color: var(--red);
 }
 
+/* Agrupa os links de navegação em uma faixa arredondada. */
 .main-nav {
     justify-self: center;
 
@@ -190,6 +248,7 @@ input[type="number"]::-webkit-outer-spin-button {
     border-radius: 999px;
 }
 
+/* Estilo padrão dos links de navegação. */
 .nav-link {
     padding: 9px 18px;
 
@@ -206,6 +265,7 @@ input[type="number"]::-webkit-outer-spin-button {
         box-shadow 0.2s ease;
 }
 
+/* Realça o link quando o ponteiro está sobre ele. */
 .nav-link:hover {
     color: #ffffff;
 
@@ -213,6 +273,7 @@ input[type="number"]::-webkit-outer-spin-button {
         rgba(255, 255, 255, 0.06);
 }
 
+/* Identifica a opção de navegação selecionada. */
 .nav-link.active {
     color: #ffffff;
     background: var(--red);
@@ -222,11 +283,13 @@ input[type="number"]::-webkit-outer-spin-button {
         rgba(242, 13, 27, 0.3);
 }
 
+/* Alinha os atalhos do cabeçalho horizontalmente. */
 .header-actions {
     display: flex;
     gap: 10px;
 }
 
+/* Estilo compartilhado pelos atalhos e pelo acesso à conta. */
 .header-link,
 .header-account {
     min-height: 42px;
@@ -253,6 +316,7 @@ input[type="number"]::-webkit-outer-spin-button {
         background-color 0.2s ease;
 }
 
+/* Realce dos atalhos durante a interação com o ponteiro. */
 .header-link:hover,
 .header-account:hover {
     color: #ffffff;
@@ -263,26 +327,35 @@ input[type="number"]::-webkit-outer-spin-button {
         var(--panel-2);
 }
 
+/* Mantém o acesso à conta com texto mais destacado. */
 .header-account {
     color: #ffffff;
 }
 
-/* ==========================================
-   ABAS
-========================================== */
 
+/* ==========================================================
+   ABAS DE CONTEÚDO
+   ========================================================== */
+
+/* As seções das abas começam ocultas. */
 .page-tab {
     display: none;
 }
 
+/* Exibe a aba que recebeu a classe active. */
 .page-tab.active {
     display: block;
 }
 
-/* ==========================================
-   TOPO COMPACTO
-========================================== */
 
+/* ==========================================================
+   SEÇÃO DE ABERTURA DO CATÁLOGO
+   ========================================================== */
+
+/*
+ * Organiza a apresentação e o veículo de destaque em duas colunas.
+ * isolation mantém as camadas decorativas no contexto da seção.
+ */
 .catalog-hero {
     position: relative;
     isolation: isolate;
@@ -337,6 +410,10 @@ input[type="number"]::-webkit-outer-spin-button {
     box-shadow: var(--shadow);
 }
 
+/*
+ * Cria uma grade decorativa de linhas.
+ * A máscara reduz sua visibilidade em direção à direita.
+ */
 .catalog-hero::before {
     content: "";
     position: absolute;
@@ -367,6 +444,7 @@ input[type="number"]::-webkit-outer-spin-button {
         );
 }
 
+/* Insere as iniciais MF como marca d'água no fundo da seção. */
 .catalog-hero::after {
     content: "MF";
 
@@ -390,6 +468,7 @@ input[type="number"]::-webkit-outer-spin-button {
     letter-spacing: -0.08em;
 }
 
+/* Adiciona um brilho vermelho difuso atrás do conteúdo. */
 .hero-glow {
     position: absolute;
     z-index: -1;
@@ -406,6 +485,7 @@ input[type="number"]::-webkit-outer-spin-button {
     border-radius: 50%;
 }
 
+/* Pequenas identificações exibidas acima dos títulos. */
 .eyebrow,
 .eyebrow-small {
     display: inline-flex;
@@ -419,6 +499,7 @@ input[type="number"]::-webkit-outer-spin-button {
     font-weight: 800;
 }
 
+/* Tipografia compartilhada pelos títulos principais. */
 .hero-content h1,
 .form-intro h1,
 .service-copy h1 {
@@ -438,15 +519,18 @@ input[type="number"]::-webkit-outer-spin-button {
     text-transform: uppercase;
 }
 
+/* Destaca em vermelho o trecho do título marcado com em. */
 .hero-content h1 em {
     color: var(--red);
     font-style: normal;
 }
 
-/* ==========================================
-   BUSCA DO TOPO
-========================================== */
 
+/* ==========================================================
+   PESQUISA PRINCIPAL
+   ========================================================== */
+
+/* Distribui ícone, campo de texto e botão de pesquisa. */
 .hero-search {
     max-width: 760px;
     height: 58px;
@@ -476,10 +560,15 @@ input[type="number"]::-webkit-outer-spin-button {
         rgba(0, 0, 0, 0.28);
 }
 
+/* Cor do ícone diretamente dentro da barra de busca. */
 .hero-search > i {
     color: #555d69;
 }
 
+/*
+ * O campo ocupa o espaço disponível.
+ * min-width permite que ele encolha dentro do grid.
+ */
 .hero-search input {
     min-width: 0;
     width: 100%;
@@ -492,10 +581,12 @@ input[type="number"]::-webkit-outer-spin-button {
     font-size: 0.93rem;
 }
 
+/* Texto de exemplo exibido enquanto o campo está vazio. */
 .hero-search input::placeholder {
     color: #828895;
 }
 
+/* Botão de envio da pesquisa. */
 .hero-search button {
     height: 46px;
     padding: 0 22px;
@@ -521,6 +612,12 @@ input[type="number"]::-webkit-outer-spin-button {
         translateY(-1px);
 }
 
+
+/* ==========================================================
+   FILTROS RÁPIDOS
+   ========================================================== */
+
+/* Agrupa os atalhos e permite quebra de linha. */
 .quick-filters {
     margin-top: 12px;
 
@@ -533,6 +630,7 @@ input[type="number"]::-webkit-outer-spin-button {
     font-size: 0.7rem;
 }
 
+/* Aparência dos botões de pesquisa rápida. */
 .quick-filters button {
     padding: 6px 10px;
 
@@ -559,6 +657,7 @@ input[type="number"]::-webkit-outer-spin-button {
         background-color 0.2s ease;
 }
 
+/* Realça o atalho sob o ponteiro. */
 .quick-filters button:hover {
     color: #ffffff;
 
@@ -574,10 +673,12 @@ input[type="number"]::-webkit-outer-spin-button {
         var(--red-soft);
 }
 
-/* ==========================================
-   VEÍCULO EM DESTAQUE
-========================================== */
 
+/* ==========================================================
+   VEÍCULO EM DESTAQUE
+   ========================================================== */
+
+/* Moldura do destaque com pequena rotação decorativa. */
 .hero-feature {
     min-width: 0;
     padding: 10px;
@@ -603,6 +704,7 @@ input[type="number"]::-webkit-outer-spin-button {
     transform: rotate(1deg);
 }
 
+/* Linha de identificação acima da imagem. */
 .feature-topline {
     padding: 2px 4px 9px;
 
@@ -624,6 +726,7 @@ input[type="number"]::-webkit-outer-spin-button {
     margin-right: 5px;
 }
 
+/* Contêiner da foto e das informações sobrepostas. */
 .featured-car {
     min-height: 230px;
     position: relative;
@@ -633,6 +736,7 @@ input[type="number"]::-webkit-outer-spin-button {
     background: var(--panel);
 }
 
+/* Preenche a área da foto preservando suas proporções. */
 .featured-car > img {
     width: 100%;
     height: 230px;
@@ -640,6 +744,10 @@ input[type="number"]::-webkit-outer-spin-button {
     object-fit: cover;
 }
 
+/*
+ * Posiciona os dados sobre a base da foto.
+ * O gradiente escurece o fundo para melhorar a leitura.
+ */
 .featured-car .featured-info {
     position: absolute;
     inset: auto 0 0;
@@ -661,11 +769,13 @@ input[type="number"]::-webkit-outer-spin-button {
         );
 }
 
+/* Permite que o bloco do nome encolha ao lado do preço. */
 .featured-car
 .featured-info > div {
     min-width: 0;
 }
 
+/* Informação complementar acima do nome do veículo. */
 .featured-car
 .featured-kicker {
     display: block;
@@ -674,6 +784,7 @@ input[type="number"]::-webkit-outer-spin-button {
     margin-bottom: 3px;
 }
 
+/* Limita o nome a uma linha e aplica reticências quando necessário. */
 .featured-car
 .featured-name {
     display: block;
@@ -688,6 +799,7 @@ input[type="number"]::-webkit-outer-spin-button {
     text-transform: uppercase;
 }
 
+/* Evita que o preço seja comprimido pelo restante do conteúdo. */
 .featured-car .price {
     flex: 0 0 auto;
 
@@ -696,6 +808,7 @@ input[type="number"]::-webkit-outer-spin-button {
     font-weight: 800;
 }
 
+/* Área utilizada enquanto não há um destaque disponível. */
 .featured-placeholder {
     min-height: 230px;
 
@@ -705,10 +818,12 @@ input[type="number"]::-webkit-outer-spin-button {
     color: var(--muted);
 }
 
-/* ==========================================
-   BARRA DE FERRAMENTAS
-========================================== */
 
+/* ==========================================================
+   BARRA DE FERRAMENTAS
+   ========================================================== */
+
+/* Mantém as áreas principais alinhadas na mesma largura. */
 .catalog-toolbar,
 .catalog-shell,
 .active-filters {
@@ -721,6 +836,7 @@ input[type="number"]::-webkit-outer-spin-button {
     margin-inline: auto;
 }
 
+/* Distribui o resumo dos resultados e os controles. */
 .catalog-toolbar {
     min-height: 78px;
 
@@ -736,6 +852,7 @@ input[type="number"]::-webkit-outer-spin-button {
         var(--line);
 }
 
+/* Alinha os elementos internos das duas áreas. */
 .toolbar-summary,
 .toolbar-controls {
     display: flex;
@@ -743,6 +860,7 @@ input[type="number"]::-webkit-outer-spin-button {
     gap: 15px;
 }
 
+/* Coloca título e informação complementar em linhas próprias. */
 .toolbar-summary strong,
 .toolbar-summary span {
     display: block;
@@ -759,6 +877,10 @@ div > span {
     font-size: 0.72rem;
 }
 
+/*
+ * Botão para abrir os filtros em telas menores.
+ * Sua exibição é ativada nas regras de responsividade.
+ */
 .filter-toggle {
     display: none;
     align-items: center;
@@ -778,6 +900,7 @@ div > span {
     font-weight: 700;
 }
 
+/* Indicador da quantidade de filtros aplicados. */
 .filter-badge {
     min-width: 20px;
     height: 20px;
@@ -791,6 +914,7 @@ div > span {
     font-size: 0.66rem;
 }
 
+/* Aparência compartilhada pelos controles dos formulários. */
 .sort-select,
 .filters-panel select,
 .filters-panel input,
@@ -814,6 +938,7 @@ div > span {
         box-shadow 0.2s ease;
 }
 
+/* Dimensões do seletor de ordenação dos resultados. */
 .sort-select {
     height: 42px;
     min-width: 178px;
@@ -825,6 +950,7 @@ div > span {
         13px;
 }
 
+/* Agrupa os botões de visualização em grade e lista. */
 .view-switch {
     padding: 4px;
 
@@ -839,6 +965,7 @@ div > span {
     background: var(--panel);
 }
 
+/* Aparência padrão dos botões de visualização. */
 .view-switch button {
     width: 34px;
     height: 32px;
@@ -852,15 +979,29 @@ div > span {
     cursor: pointer;
 }
 
+/* Identifica o modo de visualização selecionado. */
 .view-switch button.active {
     background: var(--panel-3);
     color: #ffffff;
 }
 
-/* ==========================================
-   FILTROS ATIVOS
-========================================== */
+/* ==========================================================
+   FIM DA PARTE 1 DE 3
 
+   A parte 2 começa na seção FILTROS ATIVOS.
+   ========================================================== */
+
+/* ==========================================================
+   MOTORFLEX — ESTILOS DO CATÁLOGO
+   PARTE 2 DE 3
+   ========================================================== */
+
+
+/* ==========================================================
+   FILTROS ATIVOS
+   ========================================================== */
+
+/* Organiza os marcadores dos filtros aplicados à pesquisa. */
 .active-filters {
     min-height: 16px;
     padding-top: 14px;
@@ -870,6 +1011,7 @@ div > span {
     gap: 8px;
 }
 
+/* Aparência de cada marcador de filtro. */
 .filter-chip {
     padding: 7px 10px;
 
@@ -893,6 +1035,7 @@ div > span {
     font-size: 0.7rem;
 }
 
+/* Botão utilizado para remover um filtro individual. */
 .filter-chip button {
     border: 0;
     padding: 0;
@@ -902,10 +1045,15 @@ div > span {
     cursor: pointer;
 }
 
-/* ==========================================
-   PAINEL DE FILTROS
-========================================== */
 
+/* ==========================================================
+   PAINEL DE FILTROS
+   ========================================================== */
+
+/*
+ * Divide a área principal entre filtros e resultados.
+ * minmax(0, 1fr) permite que a coluna de resultados encolha.
+ */
 .catalog-shell {
     padding-top: 26px;
     padding-bottom: 75px;
@@ -919,6 +1067,10 @@ div > span {
     gap: 30px;
 }
 
+/*
+ * Mantém o painel próximo ao topo durante a rolagem.
+ * align-self impede que ele seja esticado à altura do grid.
+ */
 .filters-panel {
     position: sticky;
     top: 102px;
@@ -941,6 +1093,7 @@ div > span {
         );
 }
 
+/* Alinha o título e o botão de fechar o painel. */
 .filters-heading {
     margin-bottom: 22px;
 
@@ -950,6 +1103,7 @@ div > span {
         space-between;
 }
 
+/* Título principal do painel de filtros. */
 .filters-heading h2 {
     margin: 2px 0 0;
 
@@ -959,6 +1113,10 @@ div > span {
     text-transform: uppercase;
 }
 
+/*
+ * Começa oculto no layout amplo.
+ * As regras responsivas exibem o botão no painel móvel.
+ */
 .close-filters {
     display: none;
 
@@ -968,6 +1126,7 @@ div > span {
     font-size: 1.2rem;
 }
 
+/* Separa visualmente cada conjunto de filtros. */
 .filter-group {
     padding: 17px 0;
 
@@ -976,6 +1135,7 @@ div > span {
         var(--line);
 }
 
+/* Identificação do grupo ou campo de filtro. */
 .filter-label {
     display: block;
     margin-bottom: 10px;
@@ -985,6 +1145,7 @@ div > span {
     font-weight: 700;
 }
 
+/* Organiza dois campos lado a lado, como mínimo e máximo. */
 .dual-fields {
     display: grid;
 
@@ -994,11 +1155,13 @@ div > span {
     gap: 8px;
 }
 
+/* Rótulos dos campos de intervalo. */
 .dual-fields label {
     color: var(--faint);
     font-size: 0.64rem;
 }
 
+/* Dimensões dos controles dentro do painel. */
 .filters-panel input,
 .filters-panel select {
     height: 42px;
@@ -1007,6 +1170,10 @@ div > span {
     font-size: 0.76rem;
 }
 
+/*
+ * Destaca o controle que está recebendo foco.
+ * Esta regra também atende aos formulários das outras seções.
+ */
 .filters-panel input:focus,
 .filters-panel select:focus,
 .sort-select:focus,
@@ -1020,16 +1187,19 @@ div > span {
         var(--red-soft);
 }
 
+/* Empilha as ações de aplicar e limpar filtros. */
 .filter-actions {
     display: grid;
     gap: 9px;
     margin-top: 18px;
 }
 
-/* ==========================================
-   BOTÕES
-========================================== */
 
+/* ==========================================================
+   BOTÕES COMPARTILHADOS
+   ========================================================== */
+
+/* Configurações comuns dos botões principais e secundários. */
 .btn-primary,
 .btn-ghost {
     min-height: 46px;
@@ -1046,6 +1216,7 @@ div > span {
         box-shadow 0.2s ease;
 }
 
+/* Botão principal preenchido com a cor da marca. */
 .btn-primary {
     border:
         1px solid
@@ -1055,6 +1226,7 @@ div > span {
     color: #ffffff;
 }
 
+/* Realça o botão principal durante a interação. */
 .btn-primary:hover {
     background:
         var(--red-bright);
@@ -1070,12 +1242,14 @@ div > span {
         rgba(242, 13, 27, 0.2);
 }
 
+/* Indica visualmente que o botão está desabilitado. */
 .btn-primary:disabled {
     opacity: 0.55;
     cursor: not-allowed;
     transform: none;
 }
 
+/* Botão secundário com fundo transparente. */
 .btn-ghost {
     border:
         1px solid
@@ -1085,6 +1259,7 @@ div > span {
     color: var(--muted);
 }
 
+/* Realce do botão secundário. */
 .btn-ghost:hover {
     color: #ffffff;
 
@@ -1100,14 +1275,17 @@ div > span {
         );
 }
 
-/* ==========================================
-   CARDS
-========================================== */
 
+/* ==========================================================
+   GRADE E CARDS DOS VEÍCULOS
+   ========================================================== */
+
+/* Evita que o conteúdo force a coluna de resultados a crescer. */
 .results-area {
     min-width: 0;
 }
 
+/* Exibe três veículos por linha no layout amplo. */
 .cars-grid {
     display: grid;
 
@@ -1120,6 +1298,7 @@ div > span {
     gap: 18px;
 }
 
+/* Estrutura externa de cada anúncio. */
 .vehicle-card {
     position: relative;
     min-width: 0;
@@ -1138,6 +1317,7 @@ div > span {
         box-shadow 0.25s ease;
 }
 
+/* Eleva o card e aumenta seu destaque quando recebe hover. */
 .vehicle-card:hover {
     transform:
         translateY(-6px);
@@ -1155,6 +1335,10 @@ div > span {
         rgba(0, 0, 0, 0.38);
 }
 
+/*
+ * Área da foto, do ano e do botão de favorito.
+ * overflow recorta a imagem durante a ampliação.
+ */
 .vehicle-media {
     position: relative;
     height: 225px;
@@ -1162,6 +1346,7 @@ div > span {
     background: var(--panel-2);
 }
 
+/* Adiciona um sombreado na parte inferior da imagem. */
 .vehicle-media::after {
     content: "";
     position: absolute;
@@ -1174,9 +1359,11 @@ div > span {
             rgba(0, 0, 0, 0.45)
         );
 
+    /* Mantém os cliques disponíveis aos elementos abaixo. */
     pointer-events: none;
 }
 
+/* Preenche a área de mídia preservando a proporção da foto. */
 .vehicle-media img {
     width: 100%;
     height: 100%;
@@ -1187,11 +1374,13 @@ div > span {
         transform 0.45s ease;
 }
 
+/* Amplia suavemente a foto quando o card recebe hover. */
 .vehicle-card:hover
 .vehicle-media img {
     transform: scale(1.055);
 }
 
+/* Indicador do ano exibido no canto da imagem. */
 .vehicle-year {
     position: absolute;
     left: 13px;
@@ -1213,6 +1402,7 @@ div > span {
     font-weight: 800;
 }
 
+/* Botão circular para salvar ou remover o anúncio dos favoritos. */
 .favorite-button {
     position: absolute;
     top: 12px;
@@ -1251,6 +1441,10 @@ div > span {
         background-color 0.2s ease;
 }
 
+/*
+ * Realça o botão sob o ponteiro ou quando o veículo
+ * está marcado como favorito.
+ */
 .favorite-button:hover,
 .favorite-button.is-favorite {
     background: var(--red);
@@ -1258,10 +1452,12 @@ div > span {
     transform: scale(1.06);
 }
 
+/* Espaçamento interno dos dados do anúncio. */
 .vehicle-body {
     padding: 18px;
 }
 
+/* Identificação da categoria do veículo. */
 .vehicle-category {
     color: var(--red-bright);
     text-transform: uppercase;
@@ -1270,6 +1466,10 @@ div > span {
     font-weight: 800;
 }
 
+/*
+ * Título do anúncio.
+ * A altura mínima ajuda a alinhar os cards da grade.
+ */
 .vehicle-body h3 {
     min-height: 50px;
     margin: 7px 0 3px;
@@ -1281,6 +1481,7 @@ div > span {
     text-transform: uppercase;
 }
 
+/* Mantém a versão em uma linha, com reticências se necessário. */
 .vehicle-version {
     min-height: 20px;
     margin: 0;
@@ -1293,6 +1494,7 @@ div > span {
     text-overflow: ellipsis;
 }
 
+/* Agrupa as especificações resumidas do veículo. */
 .vehicle-specs {
     display: flex;
     flex-wrap: wrap;
@@ -1300,6 +1502,7 @@ div > span {
     margin: 16px 0;
 }
 
+/* Marcadores individuais de quilometragem, câmbio e outros dados. */
 .vehicle-specs span {
     padding: 6px 8px;
 
@@ -1322,6 +1525,7 @@ div > span {
     font-size: 0.65rem;
 }
 
+/* Separa e alinha o preço e o acesso aos detalhes do veículo. */
 .vehicle-footer {
     padding-top: 15px;
 
@@ -1337,16 +1541,19 @@ div > span {
         var(--line);
 }
 
+/* Identificação complementar acima do valor. */
 .vehicle-price small {
     display: block;
     color: var(--faint);
     font-size: 0.62rem;
 }
 
+/* Valor principal do anúncio. */
 .vehicle-price strong {
     font-size: 1rem;
 }
 
+/* Link circular de acesso à página do veículo. */
 .details-link {
     width: 40px;
     height: 40px;
@@ -1366,18 +1573,24 @@ div > span {
         transform 0.2s ease;
 }
 
+/* Realça o acesso aos detalhes com mudança de cor e rotação. */
 .details-link:hover {
     background: var(--red);
     color: #ffffff;
     transform: rotate(-8deg);
 }
 
-/* Visualização em lista. */
 
+/* ==========================================================
+   VISUALIZAÇÃO EM LISTA
+   ========================================================== */
+
+/* A classe list-view altera a grade para uma única coluna. */
 .cars-grid.list-view {
     grid-template-columns: 1fr;
 }
 
+/* Posiciona a imagem à esquerda e os dados à direita. */
 .cars-grid.list-view
 .vehicle-card {
     display: grid;
@@ -1386,26 +1599,34 @@ div > span {
         280px 1fr;
 }
 
+/* Faz a área da foto acompanhar a altura do card em lista. */
 .cars-grid.list-view
 .vehicle-media {
     height: 100%;
     min-height: 210px;
 }
 
+/* Retira a altura mínima necessária apenas no modo grade. */
 .cars-grid.list-view
 .vehicle-body h3 {
     min-height: 0;
 }
 
+/* Ajusta o espaçamento das especificações no modo lista. */
 .cars-grid.list-view
 .vehicle-specs {
     margin: 13px 0;
 }
 
-/* ==========================================
-   ESTADOS
-========================================== */
 
+/* ==========================================================
+   ESTADOS DE CARREGAMENTO E LISTA VAZIA
+   ========================================================== */
+
+/*
+ * Ocupa todas as colunas dos resultados.
+ * É utilizado para indicar carregamento ou ausência de veículos.
+ */
 .empty-state,
 .loading-state {
     grid-column: 1 / -1;
@@ -1434,6 +1655,7 @@ div > span {
         );
 }
 
+/* Ícone de identificação do estado apresentado. */
 .empty-state i,
 .loading-state i {
     display: block;
@@ -1442,6 +1664,7 @@ div > span {
     font-size: 2rem;
 }
 
+/* Título apresentado quando a pesquisa não retorna veículos. */
 .empty-state h3 {
     margin: 0 0 7px;
 
@@ -1453,11 +1676,13 @@ div > span {
     text-transform: uppercase;
 }
 
+/* Explicação ou orientação complementar do estado vazio. */
 .empty-state p {
     margin: 0 0 17px;
     font-size: 0.8rem;
 }
 
+/* Botão para solicitar ou apresentar mais resultados. */
 .load-more {
     min-width: 230px;
     height: 48px;
@@ -1479,15 +1704,18 @@ div > span {
     font-weight: 700;
 }
 
+/* Realce do botão de carregar mais veículos. */
 .load-more:hover {
     border-color: var(--red);
     background: var(--red-soft);
 }
 
-/* ==========================================
-   OFERTAS
-========================================== */
 
+/* ==========================================================
+   SEÇÃO DE OFERTAS
+   ========================================================== */
+
+/* Separa as ofertas dos demais resultados do catálogo. */
 .deals-section {
     margin-top: 70px;
     padding-top: 30px;
@@ -1497,6 +1725,7 @@ div > span {
         var(--line);
 }
 
+/* Alinha o título e a informação complementar da seção. */
 .section-heading {
     margin-bottom: 20px;
 
@@ -1508,6 +1737,7 @@ div > span {
     gap: 20px;
 }
 
+/* Título principal da seção de ofertas. */
 .section-heading h2 {
     margin: 2px 0 0;
 
@@ -1517,11 +1747,13 @@ div > span {
     text-transform: uppercase;
 }
 
+/* Informação secundária posicionada ao lado do título. */
 .section-heading > span {
     color: var(--faint);
     font-size: 0.72rem;
 }
 
+/* Exibe quatro ofertas por linha em telas amplas. */
 .top-deals {
     display: grid;
 
@@ -1534,6 +1766,7 @@ div > span {
     gap: 12px;
 }
 
+/* Link de oferta com miniatura e resumo do veículo. */
 .deal-item {
     min-width: 0;
     padding: 10px;
@@ -1562,6 +1795,7 @@ div > span {
         border-color 0.2s ease;
 }
 
+/* Eleva levemente a oferta e destaca sua borda. */
 .deal-item:hover {
     border-color:
         rgba(
@@ -1575,6 +1809,7 @@ div > span {
         translateY(-2px);
 }
 
+/* Miniatura que acompanha o resumo da oferta. */
 .deal-item img {
     width: 76px;
     height: 64px;
@@ -1582,6 +1817,7 @@ div > span {
     border-radius: 9px;
 }
 
+/* Nome do veículo limitado a uma linha. */
 .deal-title {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1590,21 +1826,37 @@ div > span {
     font-weight: 700;
 }
 
+/* Dados complementares da oferta. */
 .deal-meta {
     color: var(--faint);
     font-size: 0.62rem;
 }
 
+/* Preço destacado em vermelho. */
 .deal-price {
     color: var(--red-bright);
     font-size: 0.72rem;
     font-weight: 800;
 }
 
-/* ==========================================
-   FORMULÁRIOS
-========================================== */
+/* ==========================================================
+   FIM DA PARTE 2 DE 3
 
+   A parte 3 começa na seção FORMULÁRIOS e inclui:
+   upload, serviços, modal, notificações e responsividade.
+   ========================================================== */
+
+/* ==========================================================
+   MOTORFLEX — ESTILOS DO CATÁLOGO
+   PARTE 3 DE 3
+   ========================================================== */
+
+
+/* ==========================================================
+   FORMULÁRIOS E PÁGINAS INTERNAS
+   ========================================================== */
+
+/* Limita a largura e centraliza as páginas internas. */
 .inner-page {
     width:
         min(
@@ -1618,6 +1870,7 @@ div > span {
         80px;
 }
 
+/* Aparência compartilhada pelos formulários e serviços. */
 .form-card,
 .service-layout {
     overflow: hidden;
@@ -1631,6 +1884,7 @@ div > span {
     box-shadow: var(--shadow);
 }
 
+/* Divide a apresentação e o formulário em duas colunas. */
 .form-card {
     display: grid;
 
@@ -1639,6 +1893,7 @@ div > span {
         1.28fr;
 }
 
+/* Área de apresentação dos formulários e serviços. */
 .form-intro,
 .service-copy {
     position: relative;
@@ -1659,6 +1914,7 @@ div > span {
         );
 }
 
+/* Insere a marca d'água MF nas áreas de apresentação. */
 .form-intro::after,
 .service-copy::after {
     content: "MF";
@@ -1681,6 +1937,7 @@ div > span {
     line-height: 1;
 }
 
+/* Ajusta o tamanho dos títulos conforme a largura da tela. */
 .form-intro h1,
 .service-copy h1 {
     font-size:
@@ -1691,11 +1948,13 @@ div > span {
         );
 }
 
+/* Cor dos textos de apresentação. */
 .form-intro p,
 .service-copy p {
     color: var(--muted);
 }
 
+/* Espaçamento interno da área que contém os campos. */
 .form-card > form,
 .service-form {
     padding:
@@ -1706,6 +1965,7 @@ div > span {
         );
 }
 
+/* Organiza os campos em duas colunas de mesma largura. */
 .form-grid {
     display: grid;
 
@@ -1718,14 +1978,17 @@ div > span {
     gap: 17px;
 }
 
+/* Permite que o conteúdo do campo encolha dentro do grid. */
 .field {
     min-width: 0;
 }
 
+/* Faz um campo ocupar todas as colunas do formulário. */
 .field-wide {
     grid-column: 1 / -1;
 }
 
+/* Rótulos dos campos. */
 .field label {
     display: block;
     margin-bottom: 7px;
@@ -1735,6 +1998,7 @@ div > span {
     font-weight: 700;
 }
 
+/* Dimensões e preenchimento dos controles do formulário. */
 .field input,
 .field select,
 .field textarea {
@@ -1742,21 +2006,25 @@ div > span {
     padding: 11px 13px;
 }
 
+/* Permite redimensionar a área de texto apenas na vertical. */
 .field textarea {
     resize: vertical;
 }
 
+/* Textos de exemplo dos campos. */
 .field input::placeholder,
 .field textarea::placeholder {
     color: var(--faint);
 }
 
+/* Destaca inputs identificados como inválidos pelo atributo ARIA. */
 .field input[
     aria-invalid="true"
 ] {
     border-color: var(--danger);
 }
 
+/* Reserva espaço para as mensagens de validação. */
 .field-error {
     display: block;
     min-height: 17px;
@@ -1766,10 +2034,12 @@ div > span {
     font-size: 0.66rem;
 }
 
+/* Define a referência de posição para o símbolo monetário. */
 .money-field {
     position: relative;
 }
 
+/* Posiciona o símbolo de moeda dentro da área do campo. */
 .money-field span {
     position: absolute;
     left: 13px;
@@ -1782,25 +2052,34 @@ div > span {
     font-size: 0.75rem;
 }
 
+/* Reserva espaço à esquerda para o símbolo monetário. */
 .money-field input {
     padding-left: 40px;
 }
 
+/* Botão de envio que ocupa toda a largura disponível. */
 .submit-button {
     width: 100%;
     margin-top: 24px;
 }
 
-/* ==========================================
-   UPLOAD
-========================================== */
 
+/* ==========================================================
+   UPLOAD E PRÉVIA DA IMAGEM
+   ========================================================== */
+
+/* Alinha a seleção de arquivo, a miniatura e o botão de prévia. */
 .upload-box {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
+/*
+ * Área clicável utilizada para selecionar a imagem.
+ * As declarações com !important prevalecem sobre regras comuns
+ * de margem e exibição, como as aplicadas aos labels.
+ */
 .upload-trigger {
     flex: 1;
 
@@ -1821,10 +2100,12 @@ div > span {
     cursor: pointer;
 }
 
+/* Destaca a área de upload quando recebe hover. */
 .upload-trigger:hover {
     border-color: var(--red);
 }
 
+/* Miniatura da imagem selecionada. */
 #miniaturaPreview {
     width: 47px;
     height: 47px;
@@ -1832,6 +2113,7 @@ div > span {
     border-radius: 10px;
 }
 
+/* Botão para abrir a visualização ampliada da imagem. */
 .preview-button {
     min-height: 47px;
     padding: 0 14px;
@@ -1845,15 +2127,18 @@ div > span {
     cursor: pointer;
 }
 
+/* Indica que a prévia está indisponível. */
 .preview-button:disabled {
     opacity: 0.45;
     cursor: not-allowed;
 }
 
-/* ==========================================
-   AVALIAÇÃO E FINANCIAMENTO
-========================================== */
 
+/* ==========================================================
+   AVALIAÇÃO E FINANCIAMENTO
+   ========================================================== */
+
+/* Distribui a apresentação e o formulário do serviço. */
 .service-layout {
     display: grid;
 
@@ -1862,6 +2147,7 @@ div > span {
         1.15fr;
 }
 
+/* Organiza os resultados financeiros em duas colunas. */
 .finance-result {
     margin-top: 16px;
     padding: 20px;
@@ -1881,27 +2167,32 @@ div > span {
     background: var(--panel);
 }
 
+/* Bloco individual de um valor apresentado no resultado. */
 .finance-result div {
     padding: 14px;
     border-radius: 11px;
     background: var(--panel-2);
 }
 
+/* Identificação do valor, como parcela ou total. */
 .finance-result span {
     display: block;
     color: var(--muted);
     font-size: 0.67rem;
 }
 
+/* Valor destacado abaixo da identificação. */
 .finance-result strong {
     display: block;
     margin-top: 4px;
 }
 
-/* ==========================================
-   MODAL
-========================================== */
 
+/* ==========================================================
+   MODAL DE FOTOS
+   ========================================================== */
+
+/* Cobre a janela e centraliza a visualização da imagem. */
 .photo-modal {
     position: fixed;
     inset: 0;
@@ -1924,6 +2215,7 @@ div > span {
         blur(12px);
 }
 
+/* Contêiner do cabeçalho e da imagem do modal. */
 .modal-content {
     width:
         min(
@@ -1942,6 +2234,7 @@ div > span {
     box-shadow: var(--shadow);
 }
 
+/* Alinha o título e o botão de fechar. */
 .modal-header {
     padding:
         2px
@@ -1954,6 +2247,7 @@ div > span {
         space-between;
 }
 
+/* Título da visualização ampliada. */
 .modal-header h3 {
     margin: 0;
 
@@ -1963,6 +2257,7 @@ div > span {
     text-transform: uppercase;
 }
 
+/* Botão circular de fechamento. */
 .modal-header button {
     width: 36px;
     height: 36px;
@@ -1974,6 +2269,10 @@ div > span {
     cursor: pointer;
 }
 
+/*
+ * Exibe a imagem inteira dentro do espaço disponível.
+ * A altura máxima corresponde a 70% da altura da janela.
+ */
 .modal-content img {
     width: 100%;
     max-height: 70vh;
@@ -1983,10 +2282,12 @@ div > span {
     background: #050506;
 }
 
-/* ==========================================
-   NOTIFICAÇÕES
-========================================== */
 
+/* ==========================================================
+   NOTIFICAÇÕES TEMPORÁRIAS
+   ========================================================== */
+
+/* Empilha as notificações no canto inferior direito. */
 .toast-container {
     position: fixed;
     right: 20px;
@@ -2003,6 +2304,7 @@ div > span {
     gap: 9px;
 }
 
+/* Aparência padrão de cada notificação. */
 .toast {
     padding: 14px 16px;
 
@@ -2026,16 +2328,19 @@ div > span {
         0.25s ease;
 }
 
+/* Identifica uma operação concluída com sucesso. */
 .toast.sucesso {
     border-left-color:
         var(--success);
 }
 
+/* Identifica uma falha na operação. */
 .toast.erro {
     border-left-color:
         var(--danger);
 }
 
+/* Anima a entrada da notificação com deslocamento e opacidade. */
 @keyframes toast-in {
     from {
         opacity: 0;
@@ -2052,11 +2357,13 @@ div > span {
     }
 }
 
-/* ==========================================
-   RESPONSIVIDADE
-========================================== */
+
+/* ==========================================================
+   RESPONSIVIDADE — TELAS DE ATÉ 1180 PX
+   ========================================================== */
 
 @media (max-width: 1180px) {
+    /* Reduz o preenchimento e reajusta as colunas da abertura. */
     .catalog-hero {
         padding: 32px;
 
@@ -2065,6 +2372,7 @@ div > span {
             minmax(320px, 0.8fr);
     }
 
+    /* Passa a apresentar dois veículos por linha. */
     .cars-grid {
         grid-template-columns:
             repeat(
@@ -2073,6 +2381,7 @@ div > span {
             );
     }
 
+    /* Passa a apresentar duas ofertas por linha. */
     .top-deals {
         grid-template-columns:
             repeat(
@@ -2081,17 +2390,25 @@ div > span {
             );
     }
 
+    /* Empilha a apresentação e os campos do formulário. */
     .form-card {
         grid-template-columns:
             1fr;
     }
 
+    /* Reserva altura para o conteúdo introdutório. */
     .form-intro {
         min-height: 300px;
     }
 }
 
+
+/* ==========================================================
+   RESPONSIVIDADE — TELAS DE ATÉ 900 PX
+   ========================================================== */
+
 @media (max-width: 900px) {
+    /* Mantém marca e ações da conta na faixa superior. */
     .header-inner {
         grid-template-columns:
             auto 1fr;
@@ -2099,6 +2416,7 @@ div > span {
         min-height: 68px;
     }
 
+    /* Move a navegação para uma faixa fixa na parte inferior. */
     .main-nav {
         position: fixed;
         left: 12px;
@@ -2125,14 +2443,17 @@ div > span {
             blur(18px);
     }
 
+    /* Ajusta o espaço interno dos links na navegação inferior. */
     .nav-link {
         padding: 10px 13px;
     }
 
+    /* Mantém os atalhos alinhados à direita do cabeçalho. */
     .header-actions {
         justify-self: end;
     }
 
+    /* Empilha a busca e o veículo em destaque. */
     .catalog-hero {
         grid-template-columns:
             1fr;
@@ -2140,10 +2461,12 @@ div > span {
         gap: 24px;
     }
 
+    /* Limita a largura do título da abertura. */
     .hero-content h1 {
         max-width: 760px;
     }
 
+    /* Retira a rotação do destaque no layout empilhado. */
     .hero-feature {
         max-width: 650px;
         width: 100%;
@@ -2156,15 +2479,21 @@ div > span {
         height: 230px;
     }
 
+    /* A listagem passa a ocupar uma única coluna principal. */
     .catalog-shell {
         grid-template-columns:
             1fr;
     }
 
+    /* Exibe o botão de abrir os filtros móveis. */
     .filter-toggle {
         display: inline-flex;
     }
 
+    /*
+     * Transforma o painel lateral em uma gaveta fixa.
+     * Inicialmente, ela fica deslocada para fora da tela.
+     */
     .filters-panel {
         position: fixed;
         z-index: 2500;
@@ -2190,15 +2519,21 @@ div > span {
             transform 0.25s ease;
     }
 
+    /* Traz a gaveta para dentro da tela quando recebe .open. */
     .filters-panel.open {
         transform:
             translateX(0);
     }
 
+    /* Disponibiliza o botão de fechar o painel. */
     .close-filters {
         display: block;
     }
 
+    /*
+     * Escurece a página atrás dos filtros.
+     * A exibição pode ser controlada pelo atributo hidden.
+     */
     .filter-overlay {
         position: fixed;
         inset: 0;
@@ -2218,13 +2553,20 @@ div > span {
             blur(4px);
     }
 
+    /* Empilha apresentação e formulário dos serviços. */
     .service-layout {
         grid-template-columns:
             1fr;
     }
 }
 
+
+/* ==========================================================
+   RESPONSIVIDADE — TELAS DE ATÉ 680 PX
+   ========================================================== */
+
 @media (max-width: 680px) {
+    /* Reduz as margens laterais das áreas principais. */
     .header-inner,
     .catalog-hero,
     .catalog-toolbar,
@@ -2238,10 +2580,12 @@ div > span {
             );
     }
 
+    /* Oculta os spans dos atalhos para economizar espaço. */
     .header-actions span {
         display: none;
     }
 
+    /* Centraliza o conteúdo dos atalhos em botões compactos. */
     .header-link,
     .header-account {
         width: 40px;
@@ -2249,6 +2593,7 @@ div > span {
         justify-content: center;
     }
 
+    /* Compacta a abertura do catálogo no celular. */
     .catalog-hero {
         min-height: auto;
         margin-top: 10px;
@@ -2256,6 +2601,7 @@ div > span {
         border-radius: 20px;
     }
 
+    /* Ajusta o título à largura da tela. */
     .hero-content h1 {
         margin-bottom: 15px;
 
@@ -2267,6 +2613,7 @@ div > span {
             );
     }
 
+    /* Mantém ícone e campo na primeira linha da busca. */
     .hero-search {
         height: auto;
 
@@ -2277,12 +2624,14 @@ div > span {
             14px 15px;
     }
 
+    /* Coloca o botão de busca em uma segunda linha completa. */
     .hero-search button {
         grid-column: 1 / -1;
         width: 100%;
         height: 46px;
     }
 
+    /* Faz o texto introdutório dos filtros ocupar uma linha. */
     .quick-filters span {
         width: 100%;
     }
@@ -2291,12 +2640,14 @@ div > span {
         padding: 10px;
     }
 
+    /* Reduz a altura da foto de destaque. */
     .featured-car,
     .featured-car > img {
         min-height: 200px;
         height: 200px;
     }
 
+    /* Empilha nome e preço sobre a foto do destaque. */
     .featured-car
     .featured-info {
         padding:
@@ -2311,6 +2662,7 @@ div > span {
             column;
     }
 
+    /* Coloca os controles abaixo do resumo dos resultados. */
     .catalog-toolbar {
         padding: 18px 0;
 
@@ -2325,16 +2677,19 @@ div > span {
         width: 100%;
     }
 
+    /* Permite ao seletor de ordenação ocupar o espaço restante. */
     .sort-select {
         flex: 1;
         min-width: 0;
     }
 
+    /* Exibe um veículo por linha no modo grade. */
     .cars-grid {
         grid-template-columns:
             1fr;
     }
 
+    /* Reduz a coluna da imagem no modo lista. */
     .cars-grid.list-view
     .vehicle-card {
         grid-template-columns:
@@ -2346,35 +2701,42 @@ div > span {
         min-height: 100%;
     }
 
+    /* Compacta o conteúdo do card no modo lista. */
     .cars-grid.list-view
     .vehicle-body {
         padding: 13px;
     }
 
+    /* Mostra apenas os dois primeiros marcadores de especificação. */
     .cars-grid.list-view
     .vehicle-specs
     span:nth-child(n+3) {
         display: none;
     }
 
+    /* Empilha as ofertas. */
     .top-deals {
         grid-template-columns:
             1fr;
     }
 
+    /* Oculta a informação complementar do cabeçalho da seção. */
     .section-heading > span {
         display: none;
     }
 
+    /* Distribui os campos do formulário em uma única coluna. */
     .form-grid {
         grid-template-columns:
             1fr;
     }
 
+    /* Retira a necessidade de atravessar múltiplas colunas. */
     .field-wide {
         grid-column: auto;
     }
 
+    /* Reduz o preenchimento interno dos formulários e serviços. */
     .form-card > form,
     .service-form,
     .form-intro,
@@ -2382,24 +2744,29 @@ div > span {
         padding: 26px 20px;
     }
 
+    /* Permite quebra de linha nos controles de upload. */
     .upload-box {
         flex-wrap: wrap;
     }
 
+    /* Reserva espaço para a miniatura ao lado do seletor. */
     .upload-trigger {
         flex-basis:
             calc(100% - 58px);
     }
 
+    /* Coloca o botão de prévia em uma linha inteira. */
     .preview-button {
         width: 100%;
     }
 
+    /* Empilha os resultados financeiros. */
     .finance-result {
         grid-template-columns:
             1fr;
     }
 
+    /* Permite rolar os links da navegação inferior horizontalmente. */
     .main-nav {
         overflow-x: auto;
         justify-content:
@@ -2407,6 +2774,15 @@ div > span {
     }
 }
 
+
+/* ==========================================================
+   ACESSIBILIDADE — MOVIMENTO REDUZIDO
+   ========================================================== */
+
+/*
+ * Respeita a preferência por menos movimento configurada
+ * no dispositivo, reduzindo animações e transições.
+ */
 @media (
     prefers-reduced-motion:
     reduce
@@ -2414,13 +2790,20 @@ div > span {
     *,
     *::before,
     *::after {
+        /* Desativa a rolagem suave. */
         scroll-behavior:
             auto !important;
 
+        /* Reduz a duração das animações. */
         animation-duration:
             0.01ms !important;
 
+        /* Reduz a duração das transições. */
         transition-duration:
             0.01ms !important;
     }
 }
+
+/* ==========================================================
+   FIM DA PARTE 3 DE 3 — ARQUIVO ENCERRADO
+   ========================================================== */

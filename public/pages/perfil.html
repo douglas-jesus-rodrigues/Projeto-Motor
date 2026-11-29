@@ -1,231 +1,876 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!-- Permite exibir acentos e caracteres especiais. -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Adapta a página à largura do dispositivo. -->
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
     <title>Meu Perfil | MotorFlex</title>
-    <link rel="icon" href="/imagens/favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/css/perfil.css">
+
+    <!-- Ícone da aba do navegador. -->
+    <link
+        rel="icon"
+        href="/imagens/favicon.ico"
+    >
+
+    <!-- Antecipa as conexões utilizadas pela fonte Inter. -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Biblioteca de ícones dos títulos, botões e mensagens. -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    >
+
+    <!-- Estilos específicos da página de perfil. -->
+    <link
+        rel="stylesheet"
+        href="/css/perfil.css"
+    >
 </head>
+
 <body>
+    <!-- ==========================================================
+         1. CABEÇALHO
+
+         O perfil.js ajusta os destinos da marca e do botão Voltar
+         conforme a conta: administrador, empresa ou cliente.
+         ========================================================== -->
 
     <header class="header">
-        <!-- Os href do logo e do botão Voltar são definidos pelo JS conforme o tipo de login (admin / empresa / cliente) -->
-        <a href="/pages/painel-cliente.html" class="logo" id="logoLink">Motor<span>Flex</span></a>
+        <a
+            href="/pages/painel-cliente.html"
+            class="logo"
+            id="logoLink"
+        >
+            Motor<span>Flex</span>
+        </a>
 
-        <nav class="nav-menu" aria-label="Navegação do perfil">
-            <a href="/pages/painel-cliente.html" id="btnVoltar" class="btn-voltar">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" width="14" height="14" fill="currentColor" aria-hidden="true">
-                    <path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32L109.3 224 214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/>
+        <nav
+            class="nav-menu"
+            aria-label="Navegação do perfil"
+        >
+            <a
+                href="/pages/painel-cliente.html"
+                id="btnVoltar"
+                class="btn-voltar"
+            >
+                <!-- Ícone decorativo: o texto identifica a ação. -->
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 448 512"
+                    width="14"
+                    height="14"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                >
+                    <path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 416 288c17.7 0 32-14.3 32-32s-14.3-32-32-32L109.3 224 214.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"></path>
                 </svg>
+
                 <span>Voltar ao painel</span>
             </a>
         </nav>
     </header>
 
-    <main class="container">
 
+    <!-- ==========================================================
+         2. APRESENTAÇÃO DO PERFIL
+         ========================================================== -->
+
+    <main class="container">
         <section class="hero">
-            <div class="hero-avatar" id="heroAvatar" aria-hidden="true"><span id="heroIniciais">?</span></div>
+
+            <!-- Avatar decorativo: o nome está apresentado ao lado.
+                 O JavaScript pode preencher iniciais ou uma foto. -->
+            <div
+                class="hero-avatar"
+                id="heroAvatar"
+                aria-hidden="true"
+            >
+                <span id="heroIniciais">?</span>
+            </div>
+
             <div class="hero-info">
-                <p class="eyebrow"><i class="fa-solid fa-user-lock"></i> Minhas informações</p>
-                <h1 id="heroNome">Meu perfil</h1>
-                <p class="hero-sub" id="heroSub">Visualize os dados de cadastro da sua conta na plataforma.</p>
-                <span id="badgeTipoConta" class="badge">Carregando...</span>
+                <p class="eyebrow">
+                    <i
+                        class="fa-solid fa-user-lock"
+                        aria-hidden="true"
+                    ></i>
+
+                    Minhas informações
+                </p>
+
+                <h1 id="heroNome">
+                    Meu perfil
+                </h1>
+
+                <p
+                    class="hero-sub"
+                    id="heroSub"
+                >
+                    Visualize os dados de cadastro
+                    da sua conta na plataforma.
+                </p>
+
+                <!-- O JavaScript define o texto e a classe
+                     correspondente ao tipo de conta. -->
+                <span
+                    id="badgeTipoConta"
+                    class="badge"
+                >
+                    Carregando...
+                </span>
             </div>
         </section>
 
-        <div class="aviso-erro" id="avisoErro" role="alert" hidden>
-            <i class="fa-solid fa-circle-exclamation"></i>
-            <span id="avisoErroTexto">Não foi possível carregar as informações.</span>
-            <button type="button" class="btn-tentar" id="btnTentarNovamente"><i class="fa-solid fa-rotate-right"></i> Tentar de novo</button>
+
+        <!-- ======================================================
+             3. AVISO DE ERRO
+
+             Inicialmente oculto. O JavaScript apresenta o aviso
+             quando não consegue consultar as informações.
+             ====================================================== -->
+
+        <div
+            class="aviso-erro"
+            id="avisoErro"
+            role="alert"
+            hidden
+        >
+            <i
+                class="fa-solid fa-circle-exclamation"
+                aria-hidden="true"
+            ></i>
+
+            <span id="avisoErroTexto">
+                Não foi possível carregar as informações.
+            </span>
+
+            <button
+                type="button"
+                class="btn-tentar"
+                id="btnTentarNovamente"
+            >
+                <i
+                    class="fa-solid fa-rotate-right"
+                    aria-hidden="true"
+                ></i>
+
+                Tentar de novo
+            </button>
         </div>
 
-        <form id="formPerfil" class="perfil-form carregando" autocomplete="off" novalidate>
 
-            <!-- DADOS PESSOAIS (todos os tipos; o título muda para conta empresa) -->
-            <section class="card" id="secaoPessoal">
-                <div class="card-head"><i class="fa-solid fa-id-card"></i><h2 id="tituloPessoal">Dados pessoais</h2></div>
+        <!-- ======================================================
+             4. INFORMAÇÕES DA CONTA
+
+             Os campos são somente leitura.
+             readonly não constitui uma proteção de acesso:
+             a API deve autorizar a consulta dos dados.
+
+             A classe carregando representa o estado inicial
+             e deve ser removida quando a consulta terminar.
+             ====================================================== -->
+
+        <form
+            id="formPerfil"
+            class="perfil-form carregando"
+            autocomplete="off"
+            novalidate
+        >
+
+            <!-- ==================================================
+                 5. DADOS PESSOAIS
+
+                 Disponíveis para os tipos de conta previstos.
+                 O JavaScript pode alterar o título para empresas.
+                 ================================================== -->
+
+            <section
+                class="card"
+                id="secaoPessoal"
+            >
+                <div class="card-head">
+                    <i
+                        class="fa-solid fa-id-card"
+                        aria-hidden="true"
+                    ></i>
+
+                    <h2 id="tituloPessoal">
+                        Dados pessoais
+                    </h2>
+                </div>
 
                 <div class="form-grid">
                     <div class="form-group">
-                        <label for="nome">Nome</label>
-                        <input type="text" id="nome" placeholder="—" readonly>
+                        <label for="nome">
+                            Nome
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nome"
+                            placeholder="—"
+                            readonly
+                        >
                     </div>
 
                     <div class="form-group">
-                        <label for="sobrenome">Sobrenome</label>
-                        <input type="text" id="sobrenome" placeholder="—" readonly>
+                        <label for="sobrenome">
+                            Sobrenome
+                        </label>
+
+                        <input
+                            type="text"
+                            id="sobrenome"
+                            placeholder="—"
+                            readonly
+                        >
                     </div>
 
+                    <!-- la-inteira ocupa toda a largura da grade. -->
                     <div class="form-group la-inteira">
-                        <label for="email">E-mail</label>
+                        <label for="email">
+                            E-mail
+                        </label>
+
                         <div class="input-com-botao">
-                            <input type="email" id="email" placeholder="—" readonly>
-                            <button type="button" class="btn-revelar" data-alvo="email" aria-pressed="false">Ver</button>
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="—"
+                                readonly
+                            >
+
+                            <!-- data-alvo identifica o campo no JS.
+                                 aria-pressed deve acompanhar
+                                 o estado de revelação. -->
+                            <button
+                                type="button"
+                                class="btn-revelar"
+                                data-alvo="email"
+                                aria-controls="email"
+                                aria-pressed="false"
+                            >
+                                Ver
+                            </button>
                         </div>
                     </div>
 
                     <div class="form-group">
-                        <label for="telefone">Telefone</label>
-                        <input type="text" id="telefone" placeholder="—" readonly>
+                        <label for="telefone">
+                            Telefone
+                        </label>
+
+                        <input
+                            type="text"
+                            id="telefone"
+                            placeholder="—"
+                            readonly
+                        >
                     </div>
 
                     <div class="form-group">
-                        <label for="cpf">CPF</label>
+                        <label for="cpf">
+                            CPF
+                        </label>
+
                         <div class="input-com-botao">
-                            <input type="text" id="cpf" placeholder="—" readonly>
-                            <button type="button" class="btn-revelar" data-alvo="cpf" aria-pressed="false">Ver</button>
+                            <input
+                                type="text"
+                                id="cpf"
+                                placeholder="—"
+                                readonly
+                            >
+
+                            <!-- Mascarar um valor apenas na interface
+                                 não impede seu acesso se a API já
+                                 tiver enviado o conteúdo completo. -->
+                            <button
+                                type="button"
+                                class="btn-revelar"
+                                data-alvo="cpf"
+                                aria-controls="cpf"
+                                aria-pressed="false"
+                            >
+                                Ver
+                            </button>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- DADOS CORPORATIVOS (só conta empresa) -->
-            <section class="card" id="secaoEmpresa" hidden>
-                <div class="card-head"><i class="fa-solid fa-building"></i><h2>Dados corporativos</h2></div>
+
+            <!-- ==================================================
+                 6. DADOS CORPORATIVOS
+
+                 A seção começa oculta e é apresentada pelo JS
+                 quando os dados pertencem a uma conta empresarial.
+
+                 A API deve definir quais informações podem ser
+                 consultadas pelo usuário autenticado.
+                 ================================================== -->
+
+            <section
+                class="card"
+                id="secaoEmpresa"
+                hidden
+            >
+                <div class="card-head">
+                    <i
+                        class="fa-solid fa-building"
+                        aria-hidden="true"
+                    ></i>
+
+                    <h2>Dados corporativos</h2>
+                </div>
 
                 <div class="form-grid">
+
+                    <!-- Situação da verificação da empresa.
+                         As classes da badge são definidas pelo JS. -->
                     <div class="form-group la-inteira">
                         <label>Verificação da empresa</label>
+
                         <div class="status-linha">
-                            <span id="badgeVerificacao" class="badge">—</span>
-                            <span class="status-nota" id="notaVerificacao"></span>
+                            <span
+                                id="badgeVerificacao"
+                                class="badge"
+                            >
+                                —
+                            </span>
+
+                            <span
+                                class="status-nota"
+                                id="notaVerificacao"
+                            ></span>
                         </div>
                     </div>
 
-                    <div class="form-group la-inteira" id="grupoMotivo" hidden>
-                        <label for="motivoRecusa">Motivo da recusa</label>
-                        <input type="text" id="motivoRecusa" placeholder="—" readonly>
+                    <!-- Apresentado somente quando existir
+                         um motivo de recusa a informar. -->
+                    <div
+                        class="form-group la-inteira"
+                        id="grupoMotivo"
+                        hidden
+                    >
+                        <label for="motivoRecusa">
+                            Motivo da recusa
+                        </label>
+
+                        <input
+                            type="text"
+                            id="motivoRecusa"
+                            placeholder="—"
+                            readonly
+                        >
+                    </div>
+
+                    <!-- Documentos são mantidos como texto
+                         para preservar zeros e formatação. -->
+                    <div class="form-group">
+                        <label for="cnpj">
+                            CNPJ
+                        </label>
+
+                        <input
+                            type="text"
+                            id="cnpj"
+                            placeholder="—"
+                            readonly
+                        >
                     </div>
 
                     <div class="form-group">
-                        <label for="cnpj">CNPJ</label>
-                        <input type="text" id="cnpj" placeholder="—" readonly>
+                        <label for="nomeEmpresa">
+                            Nome da empresa
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nomeEmpresa"
+                            placeholder="—"
+                            readonly
+                        >
                     </div>
 
                     <div class="form-group">
-                        <label for="nomeEmpresa">Nome da empresa</label>
-                        <input type="text" id="nomeEmpresa" placeholder="—" readonly>
+                        <label for="razaoSocial">
+                            Razão social
+                        </label>
+
+                        <input
+                            type="text"
+                            id="razaoSocial"
+                            placeholder="—"
+                            readonly
+                        >
                     </div>
 
                     <div class="form-group">
-                        <label for="razaoSocial">Razão social</label>
-                        <input type="text" id="razaoSocial" placeholder="—" readonly>
-                    </div>
+                        <label for="inscricaoEstadual">
+                            Inscrição estadual
+                        </label>
 
-                    <div class="form-group">
-                        <label for="inscricaoEstadual">Inscrição estadual</label>
-                        <input type="text" id="inscricaoEstadual" placeholder="—" readonly>
+                        <input
+                            type="text"
+                            id="inscricaoEstadual"
+                            placeholder="—"
+                            readonly
+                        >
                     </div>
 
                     <div class="form-group la-inteira">
-                        <label for="site">Website</label>
-                        <input type="text" id="site" placeholder="—" readonly>
+                        <label for="site">
+                            Website
+                        </label>
+
+                        <input
+                            type="text"
+                            id="site"
+                            placeholder="—"
+                            readonly
+                        >
                     </div>
                 </div>
             </section>
 
-            <!-- ENDEREÇO (aparece só se houver endereço cadastrado) -->
-            <section class="card" id="secaoEndereco" hidden>
-                <div class="card-head"><i class="fa-solid fa-location-dot"></i><h2>Endereço</h2></div>
+            <!-- FIM DA PARTE 1 DE 2.
+
+                 A parte 2 continua dentro deste formulário
+                 com endereço, informações administrativas,
+                 segurança, modal e JavaScript.
+
+                 Não feche form, main, body ou html neste ponto. -->
+
+                        <!-- ==================================================
+                 7. ENDEREÇO
+
+                 A seção começa oculta e deve aparecer somente
+                 quando houver um endereço disponível para a conta.
+                 ================================================== -->
+
+            <section
+                class="card"
+                id="secaoEndereco"
+                hidden
+            >
+                <div class="card-head">
+                    <i
+                        class="fa-solid fa-location-dot"
+                        aria-hidden="true"
+                    ></i>
+
+                    <h2>Endereço</h2>
+                </div>
 
                 <div class="form-grid">
+                    <!-- Mantido como texto para preservar
+                         os zeros iniciais e a formatação do CEP. -->
                     <div class="form-group">
-                        <label for="cep">CEP</label>
-                        <input type="text" id="cep" placeholder="—" readonly>
+                        <label for="cep">
+                            CEP
+                        </label>
+
+                        <input
+                            type="text"
+                            id="cep"
+                            placeholder="—"
+                            readonly
+                        >
                     </div>
+
                     <div class="form-group">
-                        <label for="estado">Estado</label>
-                        <input type="text" id="estado" placeholder="—" readonly>
+                        <label for="estado">
+                            Estado
+                        </label>
+
+                        <input
+                            type="text"
+                            id="estado"
+                            placeholder="—"
+                            readonly
+                        >
                     </div>
+
                     <div class="form-group">
-                        <label for="cidade">Cidade</label>
-                        <input type="text" id="cidade" placeholder="—" readonly>
+                        <label for="cidade">
+                            Cidade
+                        </label>
+
+                        <input
+                            type="text"
+                            id="cidade"
+                            placeholder="—"
+                            readonly
+                        >
                     </div>
+
                     <div class="form-group">
-                        <label for="bairro">Bairro</label>
-                        <input type="text" id="bairro" placeholder="—" readonly>
+                        <label for="bairro">
+                            Bairro
+                        </label>
+
+                        <input
+                            type="text"
+                            id="bairro"
+                            placeholder="—"
+                            readonly
+                        >
                     </div>
+
+                    <!-- Ocupa toda a largura da grade. -->
                     <div class="form-group la-inteira">
-                        <label for="rua">Rua</label>
-                        <input type="text" id="rua" placeholder="—" readonly>
+                        <label for="rua">
+                            Rua
+                        </label>
+
+                        <input
+                            type="text"
+                            id="rua"
+                            placeholder="—"
+                            readonly
+                        >
                     </div>
+
+                    <!-- Texto permite valores como “s/n”. -->
                     <div class="form-group">
-                        <label for="numero">Número</label>
-                        <input type="text" id="numero" placeholder="—" readonly>
+                        <label for="numero">
+                            Número
+                        </label>
+
+                        <input
+                            type="text"
+                            id="numero"
+                            placeholder="—"
+                            readonly
+                        >
                     </div>
+
                     <div class="form-group">
-                        <label for="complemento">Complemento</label>
-                        <input type="text" id="complemento" placeholder="—" readonly>
+                        <label for="complemento">
+                            Complemento
+                        </label>
+
+                        <input
+                            type="text"
+                            id="complemento"
+                            placeholder="—"
+                            readonly
+                        >
                     </div>
                 </div>
             </section>
 
-            <!-- ACESSO ADMINISTRATIVO (só admin) -->
-            <section class="card" id="secaoAdmin" hidden>
-                <div class="card-head"><i class="fa-solid fa-user-shield"></i><h2>Acesso administrativo</h2></div>
+
+            <!-- ==================================================
+                 8. INFORMAÇÕES ADMINISTRATIVAS
+
+                 O JavaScript apresenta esta seção para contas
+                 administrativas, conforme os dados autorizados.
+
+                 O atributo hidden não protege informações:
+                 a API deve controlar o acesso aos dados.
+                 ================================================== -->
+
+            <section
+                class="card"
+                id="secaoAdmin"
+                hidden
+            >
+                <div class="card-head">
+                    <i
+                        class="fa-solid fa-user-shield"
+                        aria-hidden="true"
+                    ></i>
+
+                    <h2>Acesso administrativo</h2>
+                </div>
+
                 <div class="form-grid">
                     <div class="form-group">
-                        <label for="adminStatus">Status da conta</label>
-                        <input type="text" id="adminStatus" placeholder="—" readonly>
+                        <label for="adminStatus">
+                            Status da conta
+                        </label>
+
+                        <input
+                            type="text"
+                            id="adminStatus"
+                            placeholder="—"
+                            readonly
+                        >
                     </div>
+
+                    <!-- O JavaScript deve formatar a data recebida
+                         conforme o fuso e o padrão adotados no projeto. -->
                     <div class="form-group">
-                        <label for="adminUltimoLogin">Último acesso</label>
-                        <input type="text" id="adminUltimoLogin" placeholder="—" readonly>
+                        <label for="adminUltimoLogin">
+                            Último acesso
+                        </label>
+
+                        <input
+                            type="text"
+                            id="adminUltimoLogin"
+                            placeholder="—"
+                            readonly
+                        >
                     </div>
                 </div>
             </section>
 
-            <!-- SEGURANÇA (todos os tipos) -->
+
+            <!-- ==================================================
+                 9. SEGURANÇA DA CONTA
+
+                 Os asteriscos abaixo são uma representação visual.
+                 Eles não são a senha real do usuário.
+
+                 Senhas devem ser armazenadas como hash no servidor
+                 e nunca retornadas pela API.
+
+                 Os IDs e data-alvo foram preservados para manter
+                 os vínculos existentes com perfil.js. Esse script
+                 também deve respeitar a regra de não expor senhas.
+                 ================================================== -->
+
             <section class="card">
-                <div class="card-head"><i class="fa-solid fa-shield-halved"></i><h2>Segurança</h2></div>
+                <div class="card-head">
+                    <i
+                        class="fa-solid fa-shield-halved"
+                        aria-hidden="true"
+                    ></i>
+
+                    <h2>Segurança</h2>
+                </div>
 
                 <div class="form-grid">
                     <div class="form-group la-inteira">
-                        <label for="senhaAtualPerfil">Senha da conta</label>
+                        <label for="senhaAtualPerfil">
+                            Senha da conta
+                        </label>
+
                         <div class="input-com-botao">
-                            <input type="password" id="senhaAtualPerfil" value="********" readonly>
-                            <button type="button" class="btn-revelar" data-alvo="senhaAtualPerfil" aria-pressed="false">Ver</button>
+                            <!-- Valor fictício utilizado como máscara.
+                                 Não deve ser substituído pela senha real
+                                 nem pelo hash armazenado no banco. -->
+                            <input
+                                type="password"
+                                id="senhaAtualPerfil"
+                                value="********"
+                                aria-describedby="dicaSeguranca"
+                                readonly
+                            >
+
+                            <!-- Mantido o seletor usado pelo JavaScript.
+                                 Se houver alternância para texto,
+                                 apenas a máscara deve ser apresentada. -->
+                            <button
+                                type="button"
+                                class="btn-revelar"
+                                data-alvo="senhaAtualPerfil"
+                                aria-controls="senhaAtualPerfil"
+                                aria-pressed="false"
+                            >
+                                Ver
+                            </button>
                         </div>
-                        <p class="dica"><i class="fa-solid fa-lock"></i> Para ver a senha, confirme sua identidade digitando a senha atual.</p>
+
+                        <!-- Orientação corrigida para não prometer
+                             a recuperação ou exibição da senha. -->
+                        <p
+                            class="dica"
+                            id="dicaSeguranca"
+                        >
+                            <i
+                                class="fa-solid fa-lock"
+                                aria-hidden="true"
+                            ></i>
+
+                            Sua senha não é exibida. Para visualizar
+                            dados protegidos, confirme sua identidade
+                            digitando a senha atual.
+                        </p>
                     </div>
                 </div>
             </section>
-
         </form>
     </main>
 
-    <div class="toast-area" id="toastArea" aria-live="polite"></div>
 
-    <div id="modalSenha" class="modal-overlay" hidden>
-        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalSenhaTitulo">
-            <div class="modal-icone"><i class="fa-solid fa-lock"></i></div>
-            <h3 id="modalSenhaTitulo">Segurança da conta</h3>
-            <p>Por motivos de segurança, digite sua senha atual para visualizar os dados protegidos.</p>
+    <!-- ==========================================================
+         10. NOTIFICAÇÕES TEMPORÁRIAS
+
+         Recebe os avisos criados pelo perfil.js.
+         aria-live anuncia atualizações sem deslocar o foco.
+         ========================================================== -->
+
+    <div
+        class="toast-area"
+        id="toastArea"
+        aria-live="polite"
+    ></div>
+
+
+    <!-- ==========================================================
+         11. MODAL DE CONFIRMAÇÃO DE IDENTIDADE
+
+         O JavaScript deve controlar:
+         - abertura e fechamento pelo atributo hidden;
+         - foco inicial no campo de senha;
+         - navegação pelo teclado dentro da janela;
+         - fechamento com Escape;
+         - retorno do foco ao botão que abriu o modal.
+
+         A confirmação precisa ser verificada no servidor.
+         Uma comparação apenas no navegador não protege os dados.
+         ========================================================== -->
+
+    <div
+        id="modalSenha"
+        class="modal-overlay"
+        hidden
+    >
+        <div
+            class="modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modalSenhaTitulo"
+            aria-describedby="modalSenhaDescricao"
+        >
+            <div class="modal-icone">
+                <i
+                    class="fa-solid fa-lock"
+                    aria-hidden="true"
+                ></i>
+            </div>
+
+            <h3 id="modalSenhaTitulo">
+                Segurança da conta
+            </h3>
+
+            <p id="modalSenhaDescricao">
+                Por motivos de segurança, digite sua senha atual
+                para visualizar os dados protegidos.
+            </p>
+
+
+            <!-- ==============================================
+                 CAMPO DE CONFIRMAÇÃO
+                 ============================================== -->
 
             <div class="campo-modal">
                 <div class="input-wrapper">
-                    <input type="password" id="senhaDigitadaModal" placeholder="Digite sua senha atual" autocomplete="current-password">
-                    <button type="button" class="btn-mostrar-senha-modal" id="btnVerSenhaModal" aria-pressed="false">Ver</button>
+                    <!-- current-password auxilia gerenciadores
+                         de senhas a reconhecer a credencial existente.
+
+                         O JavaScript deve limpar o campo ao fechar
+                         a janela e não persistir a senha digitada. -->
+                    <input
+                        type="password"
+                        id="senhaDigitadaModal"
+                        placeholder="Digite sua senha atual"
+                        autocomplete="current-password"
+                        aria-label="Senha atual"
+                        aria-describedby="erroSenha"
+                    >
+
+                    <!-- Alterna somente a visibilidade da senha
+                         que o próprio usuário está digitando. -->
+                    <button
+                        type="button"
+                        class="btn-mostrar-senha-modal"
+                        id="btnVerSenhaModal"
+                        aria-controls="senhaDigitadaModal"
+                        aria-pressed="false"
+                    >
+                        Ver
+                    </button>
                 </div>
-                <p class="campo-erro" id="erroSenha" role="alert" hidden></p>
+
+                <!-- O JavaScript define o texto e remove hidden
+                     quando ocorrer uma falha de validação. -->
+                <p
+                    class="campo-erro"
+                    id="erroSenha"
+                    role="alert"
+                    hidden
+                ></p>
             </div>
 
+
+            <!-- A recuperação permite redefinir a senha,
+                 sem revelar a senha anterior. -->
             <div class="esqueci-senha-container">
-                <a href="/pages/esqueci-senha.html" id="btnEsqueciSenha">Esqueceu sua senha?</a>
+                <a
+                    href="/pages/esqueci-senha.html"
+                    id="btnEsqueciSenha"
+                >
+                    Esqueceu sua senha?
+                </a>
             </div>
+
+
+            <!-- ==============================================
+                 AÇÕES DO MODAL
+                 ============================================== -->
 
             <div class="modal-acoes">
-                <button type="button" class="btn-cancelar" id="btnCancelarModal">Cancelar</button>
-                <button type="button" class="btn-confirmar" id="btnConfirmarModal">Confirmar</button>
+                <button
+                    type="button"
+                    class="btn-cancelar"
+                    id="btnCancelarModal"
+                >
+                    Cancelar
+                </button>
+
+                <!-- Durante a requisição, o JavaScript deve impedir
+                     envios repetidos e tratar a resposta da API.
+
+                     O servidor deve limitar tentativas de confirmação
+                     e autorizar somente os dados solicitados. -->
+                <button
+                    type="button"
+                    class="btn-confirmar"
+                    id="btnConfirmarModal"
+                >
+                    Confirmar
+                </button>
             </div>
         </div>
     </div>
+
+
+    <!-- ==========================================================
+         12. JAVASCRIPT DA PÁGINA
+
+         Carregado após o conteúdo para encontrar os elementos.
+
+         Responsável pelos comportamentos implementados no projeto:
+         carregamento do perfil, identificação do tipo de conta,
+         exibição das seções, dados protegidos, modal e notificações.
+
+         A proteção efetiva depende também das verificações da API.
+         ========================================================== -->
 
     <script src="/js/perfil.js"></script>
 </body>

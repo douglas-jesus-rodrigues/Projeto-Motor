@@ -1,173 +1,2226 @@
-body.chat-page{--chat-bg:#08080b;--chat-panel:#111116;--chat-panel-light:#17171e;--chat-panel-hover:#202029;--chat-border:rgba(255,255,255,.09);--chat-border-strong:rgba(255,255,255,.15);--chat-text:#f5f5f7;--chat-text-secondary:#a3a3b2;--chat-text-muted:#707080;--chat-primary:#e50914;--chat-primary-hover:#ff2632;--chat-primary-dark:#9d0710;--chat-success:#3ddc84;--chat-message-in:#202028;--chat-message-out:#a30710;--chat-transition:.2s ease;min-height:100vh;color:var(--chat-text);background:radial-gradient(circle at 100% 0%,rgba(229,9,20,.07),transparent 32%),#08080a}
-body.chat-page *,body.chat-page *::before,body.chat-page *::after{box-sizing:border-box}
-body.chat-page [hidden]{display:none!important}
-body.chat-page button,body.chat-page input,body.chat-page textarea{font:inherit}
-body.chat-page button{margin:0}
-body.chat-page .header{height:70px;min-height:70px;background:rgba(8,8,10,.92);border-bottom:1px solid var(--chat-border);backdrop-filter:blur(14px)}
-body.chat-page .navbar{width:100%;max-width:1300px;height:100%;display:flex;align-items:center;justify-content:space-between;margin:0 auto;padding:0 24px}
-body.chat-page .logo a{color:#fff;font-size:1.5rem;font-weight:800;text-decoration:none}
-body.chat-page .logo a span{color:var(--chat-primary)}
-body.chat-page .nav-back-btn{height:42px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0 20px;color:#e4e4e8;font-size:.86rem;font-weight:700;text-decoration:none;background:rgba(255,255,255,.055);border:1px solid var(--chat-border-strong);border-radius:999px;transition:color var(--chat-transition),background var(--chat-transition),border-color var(--chat-transition),transform var(--chat-transition)}
-body.chat-page .nav-back-btn:hover{color:#fff;background:var(--chat-primary);border-color:var(--chat-primary);transform:translateY(-1px)}
-body.chat-page .nav-back-btn i{transition:transform var(--chat-transition)}
-body.chat-page .nav-back-btn:hover i{transform:translateX(-3px)}
-body.chat-page main.chat-main-container{width:100%;max-width:1280px;margin:0 auto;padding:20px}
-body.chat-page #chatWrapper.chat-wrapper{width:100%;height:calc(100dvh - 110px);min-height:560px;display:grid!important;grid-template-columns:350px minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr);overflow:hidden;background:var(--chat-panel);border:1px solid var(--chat-border);border-radius:20px;box-shadow:0 24px 65px rgba(0,0,0,.5)}
-body.chat-page #chatWrapper>.chat-sidebar{position:relative!important;width:100%!important;min-width:0!important;height:100%!important;min-height:0!important;display:flex!important;flex-direction:column!important;grid-column:1!important;grid-row:1!important;overflow:hidden!important;background:var(--chat-panel-light);border-right:1px solid var(--chat-border)}
-body.chat-page .chat-sidebar>.chat-sidebar-header{position:relative!important;width:100%!important;height:auto!important;min-height:70px;display:flex!important;align-items:center!important;justify-content:space-between!important;flex:0 0 auto!important;gap:12px;margin:0!important;padding:16px 18px 12px!important}
-body.chat-page .chat-sidebar-header h2{margin:0;padding:0;color:#fff;font-size:1.22rem;font-weight:800;line-height:1.2}
-body.chat-page .chat-sidebar-acoes{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:0 0 auto;gap:9px}
-body.chat-page .chat-badge-count{min-width:28px;height:26px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px;color:#ff6a72;font-size:.72rem;font-weight:800;line-height:1;background:rgba(229,9,20,.1);border:1px solid rgba(229,9,20,.45);border-radius:999px}
-body.chat-page .btn-nova-conversa{width:38px!important;min-width:38px!important;max-width:38px!important;height:38px!important;min-height:38px!important;max-height:38px!important;display:grid!important;place-items:center!important;flex:0 0 38px!important;padding:0!important;cursor:pointer;color:#fff;font-size:.9rem;line-height:1;background:var(--chat-primary);border:1px solid var(--chat-primary);border-radius:50%!important;box-shadow:0 7px 18px rgba(229,9,20,.28);transition:background var(--chat-transition),transform var(--chat-transition),box-shadow var(--chat-transition)}
-body.chat-page .btn-nova-conversa:hover{background:var(--chat-primary-hover);transform:translateY(-2px);box-shadow:0 9px 24px rgba(229,9,20,.4)}
-body.chat-page .btn-nova-conversa:focus-visible{outline:2px solid #fff;outline-offset:3px}
-body.chat-page .chat-sidebar>.chat-search-box{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;display:block!important;flex:0 0 auto!important;margin:0!important;padding:0 16px 12px!important}
-body.chat-page .chat-search-box i{position:absolute!important;top:20px!important;left:31px!important;z-index:2;color:var(--chat-text-muted);font-size:.82rem;line-height:1;transform:translateY(-50%)!important;pointer-events:none}
-body.chat-page .chat-search-box input{position:static!important;width:100%!important;min-width:0!important;max-width:none!important;height:42px!important;min-height:42px!important;margin:0!important;padding:0 14px 0 40px!important;color:#fff;font-size:.84rem;line-height:normal;outline:0;background:#101015;border:1px solid var(--chat-border);border-radius:12px;box-shadow:none;transition:border-color var(--chat-transition),box-shadow var(--chat-transition),background var(--chat-transition)}
-body.chat-page .chat-search-box input::placeholder{color:#747484;opacity:1}
-body.chat-page .chat-search-box input:hover{border-color:var(--chat-border-strong)}
-body.chat-page .chat-search-box input:focus{background:#0e0e13;border-color:var(--chat-primary);box-shadow:0 0 0 3px rgba(229,9,20,.13)}
-body.chat-page .chat-sidebar>.chat-filtros{position:relative!important;width:100%!important;height:auto!important;min-height:50px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;flex:0 0 auto!important;gap:8px;margin:0!important;padding:0 16px 12px!important;overflow:visible!important;border-bottom:1px solid var(--chat-border)}
-body.chat-page .chat-filtros>button.filtro{width:auto!important;min-width:0!important;max-width:none!important;height:34px!important;min-height:34px!important;max-height:34px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;gap:6px;margin:0!important;padding:0 14px!important;cursor:pointer;color:var(--chat-text-secondary);font-size:.76rem;font-weight:700;line-height:1!important;white-space:nowrap;background:transparent;border:1px solid var(--chat-border);border-radius:999px!important;box-shadow:none!important;transform:none;transition:color var(--chat-transition),background var(--chat-transition),border-color var(--chat-transition)}
-body.chat-page .chat-filtros>button.filtro:hover{color:#fff;background:var(--chat-panel-hover);border-color:var(--chat-border-strong)}
-body.chat-page .chat-filtros>button.filtro.ativo{color:#fff;background:var(--chat-primary);border-color:var(--chat-primary)}
-body.chat-page .filtro span{min-width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;color:#fff;font-size:.65rem;font-weight:800;line-height:18px;background:rgba(255,255,255,.2);border-radius:999px}
-body.chat-page .chat-sidebar>.conversas-list{position:relative!important;width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;display:block!important;flex:1 1 auto!important;margin:0!important;padding:0!important;overflow-x:hidden!important;overflow-y:auto!important;background:transparent;overscroll-behavior:contain}
-body.chat-page .conversas-list::-webkit-scrollbar,body.chat-page .chat-messages-scroll::-webkit-scrollbar,body.chat-page .lista-contas-busca::-webkit-scrollbar{width:6px}
-body.chat-page .conversas-list::-webkit-scrollbar-thumb,body.chat-page .chat-messages-scroll::-webkit-scrollbar-thumb,body.chat-page .lista-contas-busca::-webkit-scrollbar-thumb{background:#353540;border-radius:999px}
-body.chat-page .conversas-list::-webkit-scrollbar-track,body.chat-page .chat-messages-scroll::-webkit-scrollbar-track{background:transparent}
-body.chat-page .chat-loading,body.chat-page .lista-vazia{width:100%;padding:38px 20px;color:var(--chat-text-muted);text-align:center;font-size:.84rem;line-height:1.5}
-body.chat-page .lista-vazia i{display:block;margin-bottom:12px;color:#41414e;font-size:1.75rem}
-body.chat-page .conversa-item{position:relative;width:100%;min-height:72px;display:flex;align-items:center;gap:12px;margin:0;padding:12px 15px;cursor:pointer;background:transparent;border:0;border-bottom:1px solid var(--chat-border);border-left:3px solid transparent;transition:background var(--chat-transition),border-color var(--chat-transition)}
-body.chat-page .conversa-item:hover{background:var(--chat-panel-hover)}
-body.chat-page .conversa-item.ativo{background:#22222b;border-left-color:var(--chat-primary)}
-body.chat-page .conversa-item:focus-visible{outline:2px solid var(--chat-primary);outline-offset:-2px}
-body.chat-page .conversa-info{min-width:0;flex:1 1 auto}
-body.chat-page .conversa-linha{display:flex;align-items:center;justify-content:space-between;gap:8px}
-body.chat-page .conversa-linha+.conversa-linha{margin-top:4px}
-body.chat-page .conversa-info h4{min-width:0;overflow:hidden;margin:0;color:#fff;font-size:.89rem;font-weight:700;line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
-body.chat-page .conversa-info p{min-width:0;overflow:hidden;margin:0;color:var(--chat-text-secondary);font-size:.76rem;line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
-body.chat-page .conversa-hora{flex:0 0 auto;color:var(--chat-text-muted);font-size:.66rem;white-space:nowrap}
-body.chat-page .conversa-item.tem-nova .conversa-hora{color:var(--chat-success);font-weight:800}
-body.chat-page .conversa-item.tem-nova .conversa-info p{color:#e3e3e8;font-weight:700}
-body.chat-page .badge-nova{min-width:20px;height:20px;display:grid;place-items:center;flex:0 0 auto;padding:0 6px;color:#06120b;font-size:.65rem;font-weight:900;background:var(--chat-success);border-radius:999px}
-body.chat-page .conversa-veic{max-width:100%;display:inline-flex;align-items:center;gap:5px;margin-top:4px;overflow:hidden;color:#ff5962;font-size:.66rem;font-weight:700;line-height:1.25;text-overflow:ellipsis;white-space:nowrap}
-body.chat-page .av{position:relative;display:inline-grid;place-items:center;flex:0 0 auto;overflow:hidden;color:#fff;font-weight:800;letter-spacing:.02em;background:linear-gradient(135deg,#e50914,#78050b);border:1px solid var(--chat-border);border-radius:50%;user-select:none}
-body.chat-page .av-md{width:44px;height:44px;font-size:.86rem}
-body.chat-page .av-lg{width:50px;height:50px;font-size:.95rem}
-body.chat-page .av img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;border-radius:50%}
-body.chat-page #chatWrapper>.chat-content-area{position:relative!important;width:100%!important;min-width:0!important;height:100%!important;min-height:0!important;display:flex!important;flex-direction:column!important;grid-column:2!important;grid-row:1!important;overflow:hidden!important;background:radial-gradient(circle at 75% 20%,rgba(229,9,20,.035),transparent 38%),var(--chat-bg)}
-body.chat-page .chat-content-area>.chat-empty-state{width:100%;max-width:480px;display:flex!important;flex-direction:column;align-items:center;justify-content:center;margin:auto!important;padding:40px 24px;color:var(--chat-text-muted);text-align:center}
-body.chat-page .empty-icone{width:88px;height:88px;display:grid;place-items:center;margin:0 auto 20px;color:var(--chat-primary);font-size:2.15rem;background:rgba(229,9,20,.08);border:1px solid rgba(229,9,20,.32);border-radius:50%;box-shadow:0 0 35px rgba(229,9,20,.08)}
-body.chat-page .chat-empty-state h3{margin:0 0 7px;color:#fff;font-size:1.18rem;font-weight:800}
-body.chat-page .chat-empty-state p{max-width:360px;margin:0;color:var(--chat-text-secondary);font-size:.84rem;line-height:1.55}
-body.chat-page .chat-active-box{width:100%;height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-body.chat-page .chat-header-info{width:100%;min-height:70px;display:flex;align-items:center;flex:0 0 auto;gap:12px;padding:10px 18px;background:rgba(17,17,22,.96);border-bottom:1px solid var(--chat-border)}
-body.chat-page .chat-header-texto{min-width:0;flex:1}
-body.chat-page .chat-header-info h3{overflow:hidden;margin:0;color:#fff;font-size:.94rem;font-weight:800;line-height:1.35;text-overflow:ellipsis;white-space:nowrap}
-body.chat-page .chat-veiculo-ref{max-width:100%;display:inline-flex;align-items:center;gap:6px;overflow:hidden;color:#ff5c65;font-size:.7rem;font-weight:700;line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
-body.chat-page .btn-lista{width:38px;min-width:38px;height:38px;display:none;place-items:center;padding:0;cursor:pointer;color:#fff;background:transparent;border:0;border-radius:50%}
-body.chat-page .btn-lista:hover{background:var(--chat-panel-hover)}
-body.chat-page .chat-messages-wrap{position:relative;width:100%;min-height:0;display:flex;flex:1 1 auto;overflow:hidden}
-body.chat-page .chat-messages-scroll{width:100%;min-width:0;min-height:0;display:flex;flex:1 1 auto;flex-direction:column;gap:4px;padding:20px 5% 14px;overflow-x:hidden;overflow-y:auto;background:radial-gradient(circle at 15% 10%,rgba(229,9,20,.04),transparent 40%),radial-gradient(circle at 85% 90%,rgba(255,255,255,.025),transparent 42%),var(--chat-bg);overscroll-behavior:contain}
-body.chat-page .dia-sep,body.chat-page .msg-sistema{align-self:center;margin:8px 0;padding:5px 13px;color:var(--chat-text-secondary);text-align:center;font-size:.67rem;font-weight:700;background:rgba(30,30,38,.95);border:1px solid var(--chat-border);border-radius:999px}
-body.chat-page .msg-bubble{position:relative;width:fit-content;min-width:0;max-width:min(72%,570px);min-height:0;display:inline-flex;flex:0 0 auto;flex-direction:column;padding:7px 9px 5px;overflow-wrap:anywhere;font-size:.91rem;line-height:1.32;word-break:break-word;box-shadow:0 2px 5px rgba(0,0,0,.28);animation:mensagemEntrada .16s ease-out both}
-body.chat-page .msg-bubble.recebida{align-self:flex-start;margin-right:auto;color:var(--chat-text);background:var(--chat-message-in);border-radius:8px 8px 8px 2px}
-body.chat-page .msg-bubble.enviada{align-self:flex-end;margin-left:auto;color:#fff;background:var(--chat-message-out);border-radius:8px 8px 2px 8px}
-body.chat-page .autor-msg{display:block;margin-bottom:3px;color:#ff727a;font-size:.68rem;font-weight:900}
-body.chat-page .msg-bubble.enviada .autor-msg{color:rgba(255,255,255,.8)}
-body.chat-page .conteudo-texto{display:block;width:auto;min-width:0;max-width:100%;color:inherit;font-size:inherit;line-height:inherit;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal}
-body.chat-page .rodape-msg{width:fit-content;min-width:0;height:15px;display:flex;align-self:flex-end;align-items:center;justify-content:flex-end;gap:4px;margin:2px 0 0 10px;padding:0;white-space:nowrap}
-body.chat-page .rodape-msg .hora{color:rgba(255,255,255,.55);font-size:.62rem;line-height:1}
-body.chat-page .status-leitura{display:inline-flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55);font-size:.68rem;line-height:1;margin-left:2px}
-body.chat-page .status-leitura i{display:block}
-body.chat-page .status-leitura.lida{color:#53bdeb}
-body.chat-page .msg-bubble.recebida .status-leitura{color:#8b8b98}
-body.chat-page .btn-opcoes-msg{position:absolute;top:2px;right:3px;width:20px;min-width:0;height:20px;display:grid;place-items:center;padding:0;cursor:pointer;color:rgba(255,255,255,.48);font-size:.62rem;background:transparent;border:0;border-radius:50%;opacity:0;transition:opacity var(--chat-transition),background var(--chat-transition)}
-body.chat-page .msg-bubble:hover .btn-opcoes-msg,body.chat-page .btn-opcoes-msg:focus-visible{opacity:1}
-body.chat-page .msg-bubble:hover .conteudo-texto,body.chat-page .msg-bubble:focus-within .conteudo-texto{padding-right:17px}
-body.chat-page .btn-opcoes-msg:hover{color:#fff;background:rgba(255,255,255,.15)}
-body.chat-page .msg-bubble.enviando{opacity:.62}
-body.chat-page .msg-bubble.falhou{cursor:pointer;background:#3a1014;border:1px solid var(--chat-primary)}
-@keyframes mensagemEntrada{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-body.chat-page .btn-baixo{position:absolute;right:18px;bottom:14px;width:42px;height:42px;display:grid;place-items:center;padding:0;cursor:pointer;color:#fff;background:var(--chat-panel-light);border:1px solid var(--chat-border);border-radius:50%;box-shadow:0 7px 22px rgba(0,0,0,.48);transition:background var(--chat-transition),border-color var(--chat-transition)}
-body.chat-page .btn-baixo:hover{background:var(--chat-primary);border-color:var(--chat-primary)}
-body.chat-page .btn-baixo span{position:absolute;top:-6px;right:-5px;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px;color:#06120b;font-size:.62rem;font-weight:900;background:var(--chat-success);border-radius:999px}
-body.chat-page .respostas-rapidas{width:100%;display:flex;flex:0 0 auto;gap:8px;padding:10px 15px;overflow-x:auto;background:var(--chat-panel);border-top:1px solid var(--chat-border)}
-body.chat-page .respostas-rapidas::-webkit-scrollbar{display:none}
-body.chat-page .resposta-chip{width:auto;height:34px;display:inline-flex;align-items:center;flex:0 0 auto;padding:0 14px;cursor:pointer;color:#fff;font-size:.74rem;font-weight:700;white-space:nowrap;background:var(--chat-panel-light);border:1px solid var(--chat-border);border-radius:999px}
-body.chat-page .resposta-chip:hover{background:var(--chat-primary);border-color:var(--chat-primary)}
-body.chat-page .emoji-panel{width:100%;max-height:160px;display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));flex:0 0 auto;gap:3px;padding:10px 14px;overflow-y:auto;background:var(--chat-panel);border-top:1px solid var(--chat-border)}
-body.chat-page .emoji-panel button{width:38px;height:38px;display:grid;place-items:center;padding:0;cursor:pointer;font-size:1.3rem;background:transparent;border:0;border-radius:8px}
-body.chat-page .emoji-panel button:hover{background:var(--chat-panel-hover)}
-body.chat-page .chat-input-form{width:100%;display:flex;align-items:flex-end;flex:0 0 auto;gap:8px;margin:0;padding:12px 15px calc(12px + env(safe-area-inset-bottom));background:var(--chat-panel);border-top:1px solid var(--chat-border)}
-body.chat-page .chat-input-form textarea{width:auto;min-width:0;min-height:44px;max-height:130px;display:block;flex:1 1 auto;margin:0;padding:11px 16px;resize:none;overflow-y:auto;color:#fff;font-size:.86rem;line-height:1.4;outline:0;background:var(--chat-panel-light);border:1px solid var(--chat-border);border-radius:22px}
-body.chat-page .chat-input-form textarea::placeholder{color:#777786}
-body.chat-page .chat-input-form textarea:focus{border-color:var(--chat-primary);box-shadow:0 0 0 3px rgba(229,9,20,.12)}
-body.chat-page .chat-input-form textarea:disabled{cursor:not-allowed;opacity:.5}
-body.chat-page .btn-icone,body.chat-page .btn-enviar{width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;display:grid!important;place-items:center!important;flex:0 0 44px!important;margin:0!important;padding:0!important;cursor:pointer;border:0;border-radius:50%!important}
-body.chat-page .btn-icone{color:var(--chat-text-secondary);background:transparent}
-body.chat-page .btn-icone:hover,body.chat-page .btn-icone.ativo{color:#fff;background:var(--chat-panel-hover)}
-body.chat-page .btn-icone.ativo{color:#ff5962}
-body.chat-page .btn-enviar{color:#fff;background:var(--chat-primary);box-shadow:0 5px 16px rgba(229,9,20,.3);transition:background var(--chat-transition),transform var(--chat-transition)}
-body.chat-page .btn-enviar:hover:not(:disabled){background:var(--chat-primary-hover);transform:scale(1.05)}
-body.chat-page .btn-enviar:disabled{cursor:not-allowed;opacity:.38;box-shadow:none}
-body.chat-page .chat-feedback{width:100%;min-height:0;flex:0 0 auto;overflow:hidden;padding:0 18px;color:var(--chat-success);font-size:.7rem;background:var(--chat-panel)}
-body.chat-page .chat-feedback:not(:empty){min-height:30px;padding-top:7px;padding-bottom:7px;border-top:1px solid var(--chat-border)}
-body.chat-page .chat-feedback.erro{color:#ff747c}
-body.chat-page .modal-delete-overlay{position:fixed;inset:0;z-index:9999;width:100vw;height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.78);backdrop-filter:blur(4px)}
-body.chat-page .modal-delete-card.wa-style{width:min(100%,380px);display:flex;flex-direction:column;gap:12px;margin:0;padding:22px;color:var(--chat-text);background:var(--chat-panel-light);border:1px solid var(--chat-border);border-radius:17px;box-shadow:0 22px 60px rgba(0,0,0,.7);animation:modalEntrada .18s ease-out}
-body.chat-page .modal-delete-card h3{margin:0;color:#fff;font-size:1.06rem;font-weight:800}
-body.chat-page .modal-delete-card p{margin:0;color:var(--chat-text-secondary);font-size:.82rem;line-height:1.5}
-body.chat-page .modal-delete-acoes.wa-acoes{display:flex;flex-direction:column;align-items:stretch;gap:5px;margin-top:8px}
-body.chat-page .btn-wa{width:100%;min-height:40px;padding:8px 12px;cursor:pointer;color:#ff5a63;text-align:right;font-size:.76rem;font-weight:800;text-transform:uppercase;background:transparent;border:0;border-radius:8px}
-body.chat-page .btn-wa:hover{background:rgba(229,9,20,.1)}
-body.chat-page .btn-wa.btn-cancelar{color:var(--chat-text-secondary)}
-body.chat-page .btn-wa.btn-cancelar:hover{color:#fff;background:rgba(255,255,255,.06)}
-body.chat-page .modal-contas-overlay{position:fixed;inset:0;z-index:9998;width:100vw;height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.8);backdrop-filter:blur(5px)}
-body.chat-page .modal-contas-card{width:min(100%,520px);max-height:min(680px,calc(100dvh - 36px));display:flex;flex-direction:column;overflow:hidden;color:var(--chat-text);background:var(--chat-panel-light);border:1px solid var(--chat-border);border-radius:18px;box-shadow:0 25px 70px rgba(0,0,0,.72);animation:modalEntrada .18s ease-out}
-body.chat-page .modal-contas-header{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 20px;border-bottom:1px solid var(--chat-border)}
-body.chat-page .modal-contas-header h3{margin:0;color:#fff;font-size:1.05rem;font-weight:800}
-body.chat-page .btn-fechar-contas{width:38px;min-width:38px;height:38px;display:grid;place-items:center;padding:0;cursor:pointer;color:var(--chat-text-secondary);background:transparent;border:1px solid var(--chat-border);border-radius:50%}
-body.chat-page .btn-fechar-contas:hover{color:#fff;background:var(--chat-primary);border-color:var(--chat-primary)}
-body.chat-page .busca-contas-box{position:relative;width:100%;padding:16px 20px 10px}
-body.chat-page .busca-contas-box i{position:absolute;top:38px;left:35px;z-index:2;color:var(--chat-text-muted);font-size:.84rem;transform:translateY(-50%);pointer-events:none}
-body.chat-page .busca-contas-box input{width:100%;height:44px;margin:0;padding:0 14px 0 42px;color:#fff;font-size:.84rem;outline:0;background:#101015;border:1px solid var(--chat-border);border-radius:12px}
-body.chat-page .busca-contas-box input:focus{border-color:var(--chat-primary);box-shadow:0 0 0 3px rgba(229,9,20,.13)}
-body.chat-page .busca-contas-ajuda{margin:0;padding:0 20px 12px;color:var(--chat-text-secondary);font-size:.73rem;line-height:1.45}
-body.chat-page .lista-contas-busca{min-height:190px;max-height:430px;overflow-x:hidden;overflow-y:auto;padding:4px 12px 16px}
-body.chat-page .resultado-conta,body.chat-page .resultado-contas-vazio{width:100%;display:flex;align-items:center;gap:12px;padding:12px;color:var(--chat-text);background:transparent;border:1px solid transparent;border-radius:13px}
-body.chat-page button.resultado-conta{min-height:70px;cursor:pointer;text-align:left}
-body.chat-page button.resultado-conta:hover,body.chat-page button.resultado-conta:focus-visible{background:var(--chat-panel-hover);border-color:rgba(229,9,20,.35);outline:0}
-body.chat-page .resultado-conta-avatar{width:46px;height:46px;display:grid;place-items:center;flex:0 0 auto;overflow:hidden;color:#fff;font-weight:800;background:linear-gradient(135deg,var(--chat-primary),#6f050b);border:1px solid var(--chat-border);border-radius:50%}
-body.chat-page .resultado-conta-avatar img{width:100%;height:100%;object-fit:cover}
-body.chat-page .resultado-conta-info{min-width:0;flex:1}
-body.chat-page .resultado-conta-info strong,body.chat-page .resultado-conta-info small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-body.chat-page .resultado-conta-info strong{color:#fff;font-size:.86rem}
-body.chat-page .resultado-conta-info small{margin-top:4px;color:var(--chat-text-secondary);font-size:.7rem;text-transform:capitalize}
-body.chat-page .resultado-conta-seta{flex:0 0 auto;color:var(--chat-text-muted);font-size:.78rem}
-body.chat-page .resultado-contas-vazio{min-height:165px;flex-direction:column;justify-content:center;color:var(--chat-text-secondary);text-align:center;font-size:.8rem}
-body.chat-page .resultado-contas-vazio i{color:var(--chat-primary-hover);font-size:1.6rem}
-body.chat-page .resultado-contas-vazio.erro{color:#ff747c}
-@keyframes modalEntrada{from{opacity:0;transform:scale(.94) translateY(7px)}to{opacity:1;transform:scale(1) translateY(0)}}
-body.chat-page .toast-area{position:fixed;top:84px;right:20px;z-index:10000;display:flex;flex-direction:column;gap:10px;pointer-events:none}
-body.chat-page .toast{max-width:350px;display:flex;align-items:center;gap:11px;padding:12px 15px;cursor:pointer;color:#fff;font-size:.8rem;background:var(--chat-panel-light);border:1px solid var(--chat-border);border-left:3px solid var(--chat-success);border-radius:12px;box-shadow:0 14px 35px rgba(0,0,0,.6);opacity:0;transform:translateX(20px);transition:opacity var(--chat-transition),transform var(--chat-transition);pointer-events:auto}
-body.chat-page .toast.erro{border-left-color:var(--chat-primary)}
-body.chat-page .toast.on{opacity:1;transform:translateX(0)}
-body.chat-page .toast b{display:block;font-size:.8rem}
-body.chat-page .toast span{display:block;max-width:240px;overflow:hidden;color:var(--chat-text-secondary);text-overflow:ellipsis;white-space:nowrap}
-@media(max-width:820px){body.chat-page main.chat-main-container{max-width:none;margin:0;padding:0}body.chat-page #chatWrapper.chat-wrapper{height:calc(100dvh - 70px);min-height:0;grid-template-columns:minmax(0,1fr)!important;border:0;border-radius:0;box-shadow:none}body.chat-page #chatWrapper>.chat-sidebar{grid-column:1!important;grid-row:1!important;border-right:0}body.chat-page #chatWrapper>.chat-content-area{display:none!important;grid-column:1!important;grid-row:1!important}body.chat-page #chatWrapper.em-conversa>.chat-sidebar{display:none!important}body.chat-page #chatWrapper.em-conversa>.chat-content-area{display:flex!important}body.chat-page .btn-lista{display:grid}body.chat-page .chat-messages-scroll{padding:15px 13px 11px}body.chat-page .msg-bubble{max-width:84%}body.chat-page .toast-area{top:78px;right:12px;left:12px}body.chat-page .toast{width:100%;max-width:none}}
-@media(max-width:480px){body.chat-page .navbar{padding:0 15px}body.chat-page .logo a{font-size:1.3rem}body.chat-page .nav-back-btn{height:38px;padding:0 14px;font-size:.78rem}body.chat-page .chat-sidebar>.chat-sidebar-header{padding-right:15px!important;padding-left:15px!important}body.chat-page .chat-input-form{gap:5px;padding-right:9px;padding-left:9px}body.chat-page .btn-icone,body.chat-page .btn-enviar{width:40px!important;min-width:40px!important;max-width:40px!important;height:40px!important;min-height:40px!important;max-height:40px!important;flex-basis:40px!important}body.chat-page .chat-input-form textarea{min-height:40px;padding:9px 13px}body.chat-page .msg-bubble{max-width:88%}body.chat-page .modal-contas-overlay{align-items:flex-end;padding:0}body.chat-page .modal-contas-card{width:100%;max-height:88dvh;border-right:0;border-bottom:0;border-left:0;border-radius:20px 20px 0 0}body.chat-page .modal-contas-header,body.chat-page .busca-contas-box{padding-right:16px;padding-left:16px}body.chat-page .busca-contas-box i{left:31px}body.chat-page .busca-contas-ajuda{padding-right:16px;padding-left:16px}}
-@media(prefers-reduced-motion:reduce){body.chat-page *,body.chat-page *::before,body.chat-page *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
 /* ==========================================================
-   MODAL PARA REMOVER CONVERSA
+   MOTORFLEX — MENSAGENS
+   PARTE 1 DE 3
+
+   Os seletores iniciados por body.chat-page limitam os estilos
+   aos elementos que estão dentro da página de mensagens.
+
+   As declarações !important foram preservadas para manter
+   a prioridade definida no arquivo original.
    ========================================================== */
 
+
+/* ==========================================================
+   1. TEMA DA PÁGINA
+   ========================================================== */
+
+body.chat-page {
+    /* Fundos da página e dos painéis. */
+    --chat-bg: #08080b;
+    --chat-panel: #111116;
+    --chat-panel-light: #17171e;
+    --chat-panel-hover: #202029;
+
+    /* Bordas comuns e reforçadas. */
+    --chat-border: rgba(255,255,255,.09);
+    --chat-border-strong: rgba(255,255,255,.15);
+
+    /* Cores dos textos. */
+    --chat-text: #f5f5f7;
+    --chat-text-secondary: #a3a3b2;
+    --chat-text-muted: #707080;
+
+    /* Identidade visual e estados. */
+    --chat-primary: #e50914;
+    --chat-primary-hover: #ff2632;
+    --chat-primary-dark: #9d0710;
+    --chat-success: #3ddc84;
+
+    /* Cores dos balões recebidos e enviados. */
+    --chat-message-in: #202028;
+    --chat-message-out: #a30710;
+
+    /* Duração compartilhada pelas transições. */
+    --chat-transition: .2s ease;
+
+    min-height: 100vh;
+    color: var(--chat-text);
+
+    background:
+        radial-gradient(
+            circle at 100% 0%,
+            rgba(229,9,20,.07),
+            transparent 32%
+        ),
+        #08080a;
+}
+
+
+/* ==========================================================
+   2. CONFIGURAÇÕES BÁSICAS
+   ========================================================== */
+
+/* Inclui preenchimentos e bordas nas dimensões definidas. */
+body.chat-page *,
+body.chat-page *::before,
+body.chat-page *::after {
+    box-sizing: border-box;
+}
+
+/* Mantém ocultos os elementos com o atributo hidden. */
+body.chat-page [hidden] {
+    display: none !important;
+}
+
+/* Faz os controles utilizarem a tipografia do contexto. */
+body.chat-page button,
+body.chat-page input,
+body.chat-page textarea {
+    font: inherit;
+}
+
+/* Remove margens dos botões nesta página. */
+body.chat-page button {
+    margin: 0;
+}
+
+
+/* ==========================================================
+   3. CABEÇALHO DA PÁGINA
+   ========================================================== */
+
+body.chat-page .header {
+    height: 70px;
+    min-height: 70px;
+
+    background: rgba(8,8,10,.92);
+    border-bottom: 1px solid var(--chat-border);
+
+    backdrop-filter: blur(14px);
+}
+
+/* Centraliza e distribui a marca e o botão de retorno. */
+body.chat-page .navbar {
+    width: 100%;
+    max-width: 1300px;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Nome da plataforma. */
+body.chat-page .logo a {
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+body.chat-page .logo a span {
+    color: var(--chat-primary);
+}
+
+/* Botão de retorno ao painel ou à página anterior. */
+body.chat-page .nav-back-btn {
+    height: 42px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 0 20px;
+
+    color: #e4e4e8;
+    font-size: .86rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    background: rgba(255,255,255,.055);
+    border: 1px solid var(--chat-border-strong);
+    border-radius: 999px;
+
+    transition:
+        color var(--chat-transition),
+        background var(--chat-transition),
+        border-color var(--chat-transition),
+        transform var(--chat-transition);
+}
+
+body.chat-page .nav-back-btn:hover {
+    color: #fff;
+    background: var(--chat-primary);
+    border-color: var(--chat-primary);
+    transform: translateY(-1px);
+}
+
+/* Move a seta levemente durante o hover. */
+body.chat-page .nav-back-btn i {
+    transition: transform var(--chat-transition);
+}
+
+body.chat-page .nav-back-btn:hover i {
+    transform: translateX(-3px);
+}
+
+
+/* ==========================================================
+   4. ESTRUTURA PRINCIPAL DO CHAT
+   ========================================================== */
+
+body.chat-page main.chat-main-container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/*
+ * Divide o chat entre a lista lateral e a conversa.
+ * A altura considera o cabeçalho e os espaços externos.
+ */
+body.chat-page #chatWrapper.chat-wrapper {
+    width: 100%;
+    height: calc(100dvh - 110px);
+    min-height: 560px;
+
+    display: grid !important;
+    grid-template-columns: 350px minmax(0,1fr) !important;
+    grid-template-rows: minmax(0,1fr);
+
+    overflow: hidden;
+
+    background: var(--chat-panel);
+    border: 1px solid var(--chat-border);
+    border-radius: 20px;
+
+    box-shadow: 0 24px 65px rgba(0,0,0,.5);
+}
+
+/* Coluna lateral que reúne pesquisa, filtros e conversas. */
+body.chat-page #chatWrapper > .chat-sidebar {
+    position: relative !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+
+    overflow: hidden !important;
+
+    background: var(--chat-panel-light);
+    border-right: 1px solid var(--chat-border);
+}
+
+
+/* ==========================================================
+   5. TOPO DA LISTA DE CONVERSAS
+   ========================================================== */
+
+body.chat-page .chat-sidebar > .chat-sidebar-header {
+    position: relative !important;
+
+    width: 100% !important;
+    height: auto !important;
+    min-height: 70px;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    flex: 0 0 auto !important;
+    gap: 12px;
+
+    margin: 0 !important;
+    padding: 16px 18px 12px !important;
+}
+
+body.chat-page .chat-sidebar-header h2 {
+    margin: 0;
+    padding: 0;
+
+    color: #fff;
+    font-size: 1.22rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+/* Agrupa o contador e o botão de nova conversa. */
+body.chat-page .chat-sidebar-acoes {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+
+    flex: 0 0 auto;
+    gap: 9px;
+}
+
+/* Indicador numérico do cabeçalho lateral. */
+body.chat-page .chat-badge-count {
+    min-width: 28px;
+    height: 26px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 8px;
+
+    color: #ff6a72;
+    font-size: .72rem;
+    font-weight: 800;
+    line-height: 1;
+
+    background: rgba(229,9,20,.1);
+    border: 1px solid rgba(229,9,20,.45);
+    border-radius: 999px;
+}
+
+/* Botão circular que abre a procura por outras contas. */
+body.chat-page .btn-nova-conversa {
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+
+    display: grid !important;
+    place-items: center !important;
+
+    flex: 0 0 38px !important;
+    padding: 0 !important;
+
+    cursor: pointer;
+    color: #fff;
+    font-size: .9rem;
+    line-height: 1;
+
+    background: var(--chat-primary);
+    border: 1px solid var(--chat-primary);
+    border-radius: 50% !important;
+
+    box-shadow: 0 7px 18px rgba(229,9,20,.28);
+
+    transition:
+        background var(--chat-transition),
+        transform var(--chat-transition),
+        box-shadow var(--chat-transition);
+}
+
+body.chat-page .btn-nova-conversa:hover {
+    background: var(--chat-primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 9px 24px rgba(229,9,20,.4);
+}
+
+/* Mantém o foco visível na navegação por teclado. */
+body.chat-page .btn-nova-conversa:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   6. PESQUISA NA LISTA LATERAL
+   ========================================================== */
+
+body.chat-page .chat-sidebar > .chat-search-box {
+    position: relative !important;
+    inset: auto !important;
+
+    width: 100% !important;
+    height: auto !important;
+
+    display: block !important;
+    flex: 0 0 auto !important;
+
+    margin: 0 !important;
+    padding: 0 16px 12px !important;
+}
+
+/* Posiciona o ícone dentro da área do campo. */
+body.chat-page .chat-search-box i {
+    position: absolute !important;
+    top: 20px !important;
+    left: 31px !important;
+    z-index: 2;
+
+    color: var(--chat-text-muted);
+    font-size: .82rem;
+    line-height: 1;
+
+    transform: translateY(-50%) !important;
+    pointer-events: none;
+}
+
+/* Campo de pesquisa da barra lateral. */
+body.chat-page .chat-search-box input {
+    position: static !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+
+    height: 42px !important;
+    min-height: 42px !important;
+
+    margin: 0 !important;
+    padding: 0 14px 0 40px !important;
+
+    color: #fff;
+    font-size: .84rem;
+    line-height: normal;
+    outline: 0;
+
+    background: #101015;
+    border: 1px solid var(--chat-border);
+    border-radius: 12px;
+    box-shadow: none;
+
+    transition:
+        border-color var(--chat-transition),
+        box-shadow var(--chat-transition),
+        background var(--chat-transition);
+}
+
+body.chat-page .chat-search-box input::placeholder {
+    color: #747484;
+    opacity: 1;
+}
+
+body.chat-page .chat-search-box input:hover {
+    border-color: var(--chat-border-strong);
+}
+
+body.chat-page .chat-search-box input:focus {
+    background: #0e0e13;
+    border-color: var(--chat-primary);
+    box-shadow: 0 0 0 3px rgba(229,9,20,.13);
+}
+
+
+/* ==========================================================
+   7. FILTROS DE CONVERSAS
+   ========================================================== */
+
+/* Mantém os filtros em uma faixa horizontal de altura controlada. */
+body.chat-page .chat-sidebar > .chat-filtros {
+    position: relative !important;
+
+    width: 100% !important;
+    height: auto !important;
+    min-height: 50px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex: 0 0 auto !important;
+
+    gap: 8px;
+    margin: 0 !important;
+    padding: 0 16px 12px !important;
+
+    overflow: visible !important;
+    border-bottom: 1px solid var(--chat-border);
+}
+
+/* Botões dos filtros, como Todas e Não lidas. */
+body.chat-page .chat-filtros > button.filtro {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+
+    gap: 6px;
+    margin: 0 !important;
+    padding: 0 14px !important;
+
+    cursor: pointer;
+    color: var(--chat-text-secondary);
+    font-size: .76rem;
+    font-weight: 700;
+    line-height: 1 !important;
+    white-space: nowrap;
+
+    background: transparent;
+    border: 1px solid var(--chat-border);
+    border-radius: 999px !important;
+
+    box-shadow: none !important;
+    transform: none;
+
+    transition:
+        color var(--chat-transition),
+        background var(--chat-transition),
+        border-color var(--chat-transition);
+}
+
+body.chat-page .chat-filtros > button.filtro:hover {
+    color: #fff;
+    background: var(--chat-panel-hover);
+    border-color: var(--chat-border-strong);
+}
+
+/* Identifica o filtro selecionado. */
+body.chat-page .chat-filtros > button.filtro.ativo {
+    color: #fff;
+    background: var(--chat-primary);
+    border-color: var(--chat-primary);
+}
+
+/* Contador dentro de um filtro. */
+body.chat-page .filtro span {
+    min-width: 18px;
+    height: 18px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 5px;
+
+    color: #fff;
+    font-size: .65rem;
+    font-weight: 800;
+    line-height: 18px;
+
+    background: rgba(255,255,255,.2);
+    border-radius: 999px;
+}
+
+
+/* ==========================================================
+   8. LISTA E BARRAS DE ROLAGEM
+   ========================================================== */
+
+/* Ocupa o espaço restante da lateral e permite rolagem vertical. */
+body.chat-page .chat-sidebar > .conversas-list {
+    position: relative !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+
+    display: block !important;
+    flex: 1 1 auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+
+    background: transparent;
+    overscroll-behavior: contain;
+}
+
+/* Largura das barras de rolagem nos navegadores compatíveis. */
+body.chat-page .conversas-list::-webkit-scrollbar,
+body.chat-page .chat-messages-scroll::-webkit-scrollbar,
+body.chat-page .lista-contas-busca::-webkit-scrollbar {
+    width: 6px;
+}
+
+/* Aparência do indicador móvel da barra de rolagem. */
+body.chat-page .conversas-list::-webkit-scrollbar-thumb,
+body.chat-page .chat-messages-scroll::-webkit-scrollbar-thumb,
+body.chat-page .lista-contas-busca::-webkit-scrollbar-thumb {
+    background: #353540;
+    border-radius: 999px;
+}
+
+body.chat-page .conversas-list::-webkit-scrollbar-track,
+body.chat-page .chat-messages-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Mensagens de carregamento ou lista vazia. */
+body.chat-page .chat-loading,
+body.chat-page .lista-vazia {
+    width: 100%;
+    padding: 38px 20px;
+
+    color: var(--chat-text-muted);
+    text-align: center;
+    font-size: .84rem;
+    line-height: 1.5;
+}
+
+body.chat-page .lista-vazia i {
+    display: block;
+    margin-bottom: 12px;
+    color: #41414e;
+    font-size: 1.75rem;
+}
+
+
+/* ==========================================================
+   9. ITEM DE CONVERSA
+   ========================================================== */
+
+body.chat-page .conversa-item {
+    position: relative;
+    width: 100%;
+    min-height: 72px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 0;
+    padding: 12px 15px;
+    cursor: pointer;
+
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--chat-border);
+    border-left: 3px solid transparent;
+
+    transition:
+        background var(--chat-transition),
+        border-color var(--chat-transition);
+}
+
+body.chat-page .conversa-item:hover {
+    background: var(--chat-panel-hover);
+}
+
+/* Marca a conversa que está aberta. */
+body.chat-page .conversa-item.ativo {
+    background: #22222b;
+    border-left-color: var(--chat-primary);
+}
+
+body.chat-page .conversa-item:focus-visible {
+    outline: 2px solid var(--chat-primary);
+    outline-offset: -2px;
+}
+
+/* Permite que os textos encolham ao lado do avatar. */
+body.chat-page .conversa-info {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+/* Distribui nome/horário e mensagem/contador. */
+body.chat-page .conversa-linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+body.chat-page .conversa-linha + .conversa-linha {
+    margin-top: 4px;
+}
+
+/* Nome do contato limitado a uma linha. */
+body.chat-page .conversa-info h4 {
+    min-width: 0;
+    overflow: hidden;
+    margin: 0;
+
+    color: #fff;
+    font-size: .89rem;
+    font-weight: 700;
+    line-height: 1.35;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Prévia da última mensagem. */
+body.chat-page .conversa-info p {
+    min-width: 0;
+    overflow: hidden;
+    margin: 0;
+
+    color: var(--chat-text-secondary);
+    font-size: .76rem;
+    line-height: 1.35;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.chat-page .conversa-hora {
+    flex: 0 0 auto;
+    color: var(--chat-text-muted);
+    font-size: .66rem;
+    white-space: nowrap;
+}
+
+/* Destaques para conversas com mensagens novas. */
+body.chat-page .conversa-item.tem-nova .conversa-hora {
+    color: var(--chat-success);
+    font-weight: 800;
+}
+
+body.chat-page .conversa-item.tem-nova .conversa-info p {
+    color: #e3e3e8;
+    font-weight: 700;
+}
+
+/* Contador de mensagens novas. */
+body.chat-page .badge-nova {
+    min-width: 20px;
+    height: 20px;
+
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+
+    padding: 0 6px;
+
+    color: #06120b;
+    font-size: .65rem;
+    font-weight: 900;
+
+    background: var(--chat-success);
+    border-radius: 999px;
+}
+
+/* Referência ao veículo ou ao tipo da conversa. */
+body.chat-page .conversa-veic {
+    max-width: 100%;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    margin-top: 4px;
+    overflow: hidden;
+
+    color: #ff5962;
+    font-size: .66rem;
+    font-weight: 700;
+    line-height: 1.25;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* ==========================================================
+   10. AVATARES
+   ========================================================== */
+
+/* Estrutura compartilhada por fotos e avatares com iniciais. */
+body.chat-page .av {
+    position: relative;
+
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+
+    overflow: hidden;
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: .02em;
+
+    background: linear-gradient(135deg,#e50914,#78050b);
+    border: 1px solid var(--chat-border);
+    border-radius: 50%;
+
+    user-select: none;
+}
+
+body.chat-page .av-md {
+    width: 44px;
+    height: 44px;
+    font-size: .86rem;
+}
+
+body.chat-page .av-lg {
+    width: 50px;
+    height: 50px;
+    font-size: .95rem;
+}
+
+/* Sobrepõe a foto ao fundo do avatar. */
+body.chat-page .av img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+
+    border-radius: 50%;
+}
+
+
+/* ==========================================================
+   11. ÁREA DA CONVERSA
+   ========================================================== */
+
+/* Segunda coluna do chat no layout de computador. */
+body.chat-page #chatWrapper > .chat-content-area {
+    position: relative !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+
+    overflow: hidden !important;
+
+    background:
+        radial-gradient(
+            circle at 75% 20%,
+            rgba(229,9,20,.035),
+            transparent 38%
+        ),
+        var(--chat-bg);
+}
+
+/*
+ * Apresentação exibida quando nenhuma conversa está aberta.
+ * A visibilidade também pode depender de outras regras do projeto.
+ */
+body.chat-page .chat-content-area > .chat-empty-state {
+    width: 100%;
+    max-width: 480px;
+
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    margin: auto !important;
+    padding: 40px 24px;
+
+    color: var(--chat-text-muted);
+    text-align: center;
+}
+
+body.chat-page .empty-icone {
+    width: 88px;
+    height: 88px;
+
+    display: grid;
+    place-items: center;
+
+    margin: 0 auto 20px;
+    color: var(--chat-primary);
+    font-size: 2.15rem;
+
+    background: rgba(229,9,20,.08);
+    border: 1px solid rgba(229,9,20,.32);
+    border-radius: 50%;
+
+    box-shadow: 0 0 35px rgba(229,9,20,.08);
+}
+
+body.chat-page .chat-empty-state h3 {
+    margin: 0 0 7px;
+    color: #fff;
+    font-size: 1.18rem;
+    font-weight: 800;
+}
+
+body.chat-page .chat-empty-state p {
+    max-width: 360px;
+    margin: 0;
+
+    color: var(--chat-text-secondary);
+    font-size: .84rem;
+    line-height: 1.55;
+}
+
+/* Organiza o cabeçalho, as mensagens e os controles de envio. */
+body.chat-page .chat-active-box {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+
+/* ==========================================================
+   12. CABEÇALHO DA CONVERSA ABERTA
+   ========================================================== */
+
+body.chat-page .chat-header-info {
+    width: 100%;
+    min-height: 70px;
+
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 12px;
+
+    padding: 10px 18px;
+
+    background: rgba(17,17,22,.96);
+    border-bottom: 1px solid var(--chat-border);
+}
+
+body.chat-page .chat-header-texto {
+    min-width: 0;
+    flex: 1;
+}
+
+/* Nome do contato da conversa aberta. */
+body.chat-page .chat-header-info h3 {
+    overflow: hidden;
+    margin: 0;
+
+    color: #fff;
+    font-size: .94rem;
+    font-weight: 800;
+    line-height: 1.35;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Identificação do veículo ou da conversa direta. */
+body.chat-page .chat-veiculo-ref {
+    max-width: 100%;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    overflow: hidden;
+    color: #ff5c65;
+    font-size: .7rem;
+    font-weight: 700;
+    line-height: 1.3;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Botão de retorno à lista, exibido no layout móvel. */
+body.chat-page .btn-lista {
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+
+    display: none;
+    place-items: center;
+
+    padding: 0;
+    cursor: pointer;
+    color: #fff;
+
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+}
+
+body.chat-page .btn-lista:hover {
+    background: var(--chat-panel-hover);
+}
+
+/* ==========================================================
+   FIM DA PARTE 1 DE 3
+
+   A parte 2 começa na área de mensagens e inclui:
+   balões, leitura, opções, respostas rápidas e envio.
+   ========================================================== */
+
+/* ==========================================================
+   MOTORFLEX — MENSAGENS
+   PARTE 2 DE 3
+   ========================================================== */
+
+
+/* ==========================================================
+   13. ÁREA DE ROLAGEM DAS MENSAGENS
+   ========================================================== */
+
+/* Ocupa o espaço disponível entre o cabeçalho e o formulário. */
+body.chat-page .chat-messages-wrap {
+    position: relative;
+    width: 100%;
+    min-height: 0;
+
+    display: flex;
+    flex: 1 1 auto;
+
+    overflow: hidden;
+}
+
+/* Empilha os balões e permite rolar o histórico verticalmente. */
+body.chat-page .chat-messages-scroll {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 4px;
+
+    padding: 20px 5% 14px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(229,9,20,.04),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 85% 90%,
+            rgba(255,255,255,.025),
+            transparent 42%
+        ),
+        var(--chat-bg);
+
+    /* Evita propagar a rolagem ao alcançar os limites do histórico. */
+    overscroll-behavior: contain;
+}
+
+/* Separadores de dia e avisos inseridos no histórico. */
+body.chat-page .dia-sep,
+body.chat-page .msg-sistema {
+    align-self: center;
+    margin: 8px 0;
+    padding: 5px 13px;
+
+    color: var(--chat-text-secondary);
+    text-align: center;
+    font-size: .67rem;
+    font-weight: 700;
+
+    background: rgba(30,30,38,.95);
+    border: 1px solid var(--chat-border);
+    border-radius: 999px;
+}
+
+
+/* ==========================================================
+   14. ESTRUTURA DOS BALÕES
+   ========================================================== */
+
+/*
+ * A largura acompanha o conteúdo até o limite definido.
+ * flex: 0 0 auto evita que os balões sejam comprimidos
+ * verticalmente dentro do histórico.
+ */
+body.chat-page .msg-bubble {
+    position: relative;
+
+    width: fit-content;
+    min-width: 0;
+    max-width: min(72%,570px);
+    min-height: 0;
+
+    display: inline-flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+
+    padding: 7px 9px 5px;
+
+    overflow-wrap: anywhere;
+    font-size: .91rem;
+    line-height: 1.32;
+    word-break: break-word;
+
+    box-shadow: 0 2px 5px rgba(0,0,0,.28);
+    animation: mensagemEntrada .16s ease-out both;
+}
+
+/* Alinha as mensagens recebidas à esquerda. */
+body.chat-page .msg-bubble.recebida {
+    align-self: flex-start;
+    margin-right: auto;
+
+    color: var(--chat-text);
+    background: var(--chat-message-in);
+    border-radius: 8px 8px 8px 2px;
+}
+
+/* Alinha as mensagens enviadas à direita. */
+body.chat-page .msg-bubble.enviada {
+    align-self: flex-end;
+    margin-left: auto;
+
+    color: #fff;
+    background: var(--chat-message-out);
+    border-radius: 8px 8px 2px 8px;
+}
+
+/* Identificação do autor, quando exibida no balão. */
+body.chat-page .autor-msg {
+    display: block;
+    margin-bottom: 3px;
+
+    color: #ff727a;
+    font-size: .68rem;
+    font-weight: 900;
+}
+
+/* Ajusta o contraste do autor nas mensagens enviadas. */
+body.chat-page .msg-bubble.enviada .autor-msg {
+    color: rgba(255,255,255,.8);
+}
+
+/*
+ * Preserva quebras de linha e espaços do texto.
+ * overflow-wrap permite quebrar conteúdos extensos.
+ */
+body.chat-page .conteudo-texto {
+    display: block;
+
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+
+/* ==========================================================
+   15. HORÁRIO E CONFIRMAÇÃO DE LEITURA
+   ========================================================== */
+
+/* Mantém horário e status no canto inferior direito do balão. */
+body.chat-page .rodape-msg {
+    width: fit-content;
+    min-width: 0;
+    height: 15px;
+
+    display: flex;
+    align-self: flex-end;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+
+    margin: 2px 0 0 10px;
+    padding: 0;
+
+    white-space: nowrap;
+}
+
+body.chat-page .rodape-msg .hora {
+    color: rgba(255,255,255,.55);
+    font-size: .62rem;
+    line-height: 1;
+}
+
+/* Área dos ícones de envio e leitura. */
+body.chat-page .status-leitura {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: rgba(255,255,255,.55);
+    font-size: .68rem;
+    line-height: 1;
+    margin-left: 2px;
+}
+
+body.chat-page .status-leitura i {
+    display: block;
+}
+
+/* A classe lida identifica a confirmação de leitura. */
+body.chat-page .status-leitura.lida {
+    color: #53bdeb;
+}
+
+/* Ajuste de cor nos balões recebidos. */
+body.chat-page .msg-bubble.recebida .status-leitura {
+    color: #8b8b98;
+}
+
+
+/* ==========================================================
+   16. OPÇÕES E ESTADOS DAS MENSAGENS
+   ========================================================== */
+
+/* Botão de opções posicionado no canto superior do balão. */
+body.chat-page .btn-opcoes-msg {
+    position: absolute;
+    top: 2px;
+    right: 3px;
+
+    width: 20px;
+    min-width: 0;
+    height: 20px;
+
+    display: grid;
+    place-items: center;
+
+    padding: 0;
+    cursor: pointer;
+    color: rgba(255,255,255,.48);
+    font-size: .62rem;
+
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+
+    opacity: 0;
+
+    transition:
+        opacity var(--chat-transition),
+        background var(--chat-transition);
+}
+
+/* Revela o botão durante o hover ou ao receber foco de teclado. */
+body.chat-page .msg-bubble:hover .btn-opcoes-msg,
+body.chat-page .btn-opcoes-msg:focus-visible {
+    opacity: 1;
+}
+
+/* Reserva espaço no texto para o botão de opções. */
+body.chat-page .msg-bubble:hover .conteudo-texto,
+body.chat-page .msg-bubble:focus-within .conteudo-texto {
+    padding-right: 17px;
+}
+
+body.chat-page .btn-opcoes-msg:hover {
+    color: #fff;
+    background: rgba(255,255,255,.15);
+}
+
+/* Indica visualmente que o envio ainda está em andamento. */
+body.chat-page .msg-bubble.enviando {
+    opacity: .62;
+}
+
+/* Diferencia mensagens que falharam no envio. */
+body.chat-page .msg-bubble.falhou {
+    cursor: pointer;
+    background: #3a1014;
+    border: 1px solid var(--chat-primary);
+}
+
+/* Entrada curta dos balões no histórico. */
+@keyframes mensagemEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ==========================================================
+   17. BOTÃO PARA IR ÀS MENSAGENS MAIS RECENTES
+   ========================================================== */
+
+body.chat-page .btn-baixo {
+    position: absolute;
+    right: 18px;
+    bottom: 14px;
+
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    padding: 0;
+    cursor: pointer;
+    color: #fff;
+
+    background: var(--chat-panel-light);
+    border: 1px solid var(--chat-border);
+    border-radius: 50%;
+
+    box-shadow: 0 7px 22px rgba(0,0,0,.48);
+
+    transition:
+        background var(--chat-transition),
+        border-color var(--chat-transition);
+}
+
+body.chat-page .btn-baixo:hover {
+    background: var(--chat-primary);
+    border-color: var(--chat-primary);
+}
+
+/* Contador de mensagens novas abaixo da posição atual de rolagem. */
+body.chat-page .btn-baixo span {
+    position: absolute;
+    top: -6px;
+    right: -5px;
+
+    min-width: 20px;
+    height: 20px;
+
+    display: grid;
+    place-items: center;
+
+    padding: 0 5px;
+    color: #06120b;
+    font-size: .62rem;
+    font-weight: 900;
+
+    background: var(--chat-success);
+    border-radius: 999px;
+}
+
+
+/* ==========================================================
+   18. RESPOSTAS RÁPIDAS
+   ========================================================== */
+
+/* Faixa horizontal de sugestões de resposta. */
+body.chat-page .respostas-rapidas {
+    width: 100%;
+
+    display: flex;
+    flex: 0 0 auto;
+    gap: 8px;
+
+    padding: 10px 15px;
+    overflow-x: auto;
+
+    background: var(--chat-panel);
+    border-top: 1px solid var(--chat-border);
+}
+
+/* Oculta a barra visual sem retirar a rolagem horizontal. */
+body.chat-page .respostas-rapidas::-webkit-scrollbar {
+    display: none;
+}
+
+/* Botão individual de resposta rápida. */
+body.chat-page .resposta-chip {
+    width: auto;
+    height: 34px;
+
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+
+    padding: 0 14px;
+    cursor: pointer;
+
+    color: #fff;
+    font-size: .74rem;
+    font-weight: 700;
+    white-space: nowrap;
+
+    background: var(--chat-panel-light);
+    border: 1px solid var(--chat-border);
+    border-radius: 999px;
+}
+
+body.chat-page .resposta-chip:hover {
+    background: var(--chat-primary);
+    border-color: var(--chat-primary);
+}
+
+
+/* ==========================================================
+   19. PAINEL DE EMOJIS
+   ========================================================== */
+
+/* Distribui os emojis conforme a largura disponível. */
+body.chat-page .emoji-panel {
+    width: 100%;
+    max-height: 160px;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(38px,1fr));
+    flex: 0 0 auto;
+    gap: 3px;
+
+    padding: 10px 14px;
+    overflow-y: auto;
+
+    background: var(--chat-panel);
+    border-top: 1px solid var(--chat-border);
+}
+
+/* Botão individual de emoji. */
+body.chat-page .emoji-panel button {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    padding: 0;
+    cursor: pointer;
+    font-size: 1.3rem;
+
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+}
+
+body.chat-page .emoji-panel button:hover {
+    background: var(--chat-panel-hover);
+}
+
+
+/* ==========================================================
+   20. FORMULÁRIO DE ENVIO
+   ========================================================== */
+
+/* Mantém os controles alinhados à base do campo de mensagem. */
+body.chat-page .chat-input-form {
+    width: 100%;
+
+    display: flex;
+    align-items: flex-end;
+    flex: 0 0 auto;
+    gap: 8px;
+
+    margin: 0;
+
+    /* Considera a área segura inferior do dispositivo. */
+    padding: 12px 15px calc(12px + env(safe-area-inset-bottom));
+
+    background: var(--chat-panel);
+    border-top: 1px solid var(--chat-border);
+}
+
+/* Campo de escrita com crescimento limitado em altura. */
+body.chat-page .chat-input-form textarea {
+    width: auto;
+    min-width: 0;
+    min-height: 44px;
+    max-height: 130px;
+
+    display: block;
+    flex: 1 1 auto;
+
+    margin: 0;
+    padding: 11px 16px;
+
+    resize: none;
+    overflow-y: auto;
+
+    color: #fff;
+    font-size: .86rem;
+    line-height: 1.4;
+    outline: 0;
+
+    background: var(--chat-panel-light);
+    border: 1px solid var(--chat-border);
+    border-radius: 22px;
+}
+
+body.chat-page .chat-input-form textarea::placeholder {
+    color: #777786;
+}
+
+body.chat-page .chat-input-form textarea:focus {
+    border-color: var(--chat-primary);
+    box-shadow: 0 0 0 3px rgba(229,9,20,.12);
+}
+
+/* Identifica que a escrita está indisponível. */
+body.chat-page .chat-input-form textarea:disabled {
+    cursor: not-allowed;
+    opacity: .5;
+}
+
+
+/* ==========================================================
+   21. BOTÕES DE FERRAMENTAS E ENVIO
+   ========================================================== */
+
+/* Mantém dimensões fixas para evitar deformação no flexbox. */
+body.chat-page .btn-icone,
+body.chat-page .btn-enviar {
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 44px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    cursor: pointer;
+    border: 0;
+    border-radius: 50% !important;
+}
+
+/* Botões auxiliares, como emojis e respostas rápidas. */
+body.chat-page .btn-icone {
+    color: var(--chat-text-secondary);
+    background: transparent;
+}
+
+body.chat-page .btn-icone:hover,
+body.chat-page .btn-icone.ativo {
+    color: #fff;
+    background: var(--chat-panel-hover);
+}
+
+/* Destaca a ferramenta que está aberta. */
+body.chat-page .btn-icone.ativo {
+    color: #ff5962;
+}
+
+/* Botão principal de envio da mensagem. */
+body.chat-page .btn-enviar {
+    color: #fff;
+    background: var(--chat-primary);
+
+    box-shadow: 0 5px 16px rgba(229,9,20,.3);
+
+    transition:
+        background var(--chat-transition),
+        transform var(--chat-transition);
+}
+
+/* Aplica hover somente quando o envio está habilitado. */
+body.chat-page .btn-enviar:hover:not(:disabled) {
+    background: var(--chat-primary-hover);
+    transform: scale(1.05);
+}
+
+body.chat-page .btn-enviar:disabled {
+    cursor: not-allowed;
+    opacity: .38;
+    box-shadow: none;
+}
+
+
+/* ==========================================================
+   22. MENSAGENS DE RETORNO DO CHAT
+   ========================================================== */
+
+/* Área de avisos junto ao formulário de envio. */
+body.chat-page .chat-feedback {
+    width: 100%;
+    min-height: 0;
+
+    flex: 0 0 auto;
+    overflow: hidden;
+
+    padding: 0 18px;
+
+    color: var(--chat-success);
+    font-size: .7rem;
+    background: var(--chat-panel);
+}
+
+/* Reserva altura e acrescenta separação quando há conteúdo. */
+body.chat-page .chat-feedback:not(:empty) {
+    min-height: 30px;
+    padding-top: 7px;
+    padding-bottom: 7px;
+
+    border-top: 1px solid var(--chat-border);
+}
+
+/* Identifica avisos de erro. */
+body.chat-page .chat-feedback.erro {
+    color: #ff747c;
+}
+
+/* ==========================================================
+   FIM DA PARTE 2 DE 3
+
+   A parte 3 começa no MODAL DE EXCLUSÃO DE MENSAGEM
+   e inclui busca de contas, notificações, responsividade
+   e o modal para remover uma conversa da lista.
+   ========================================================== */
+
+/* ==========================================================
+   MOTORFLEX — MENSAGENS
+   PARTE 3 DE 3
+   ========================================================== */
+
+
+/* ==========================================================
+   23. MODAL DE EXCLUSÃO DE MENSAGEM
+   ========================================================== */
+
+/* Cobre a janela e centraliza as opções de exclusão. */
+body.chat-page .modal-delete-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    width: 100vw;
+    height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 18px;
+    background: rgba(0,0,0,.78);
+    backdrop-filter: blur(4px);
+}
+
+/* Cartão com o título, a explicação e as opções disponíveis. */
+body.chat-page .modal-delete-card.wa-style {
+    width: min(100%,380px);
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    margin: 0;
+    padding: 22px;
+
+    color: var(--chat-text);
+    background: var(--chat-panel-light);
+    border: 1px solid var(--chat-border);
+    border-radius: 17px;
+
+    box-shadow: 0 22px 60px rgba(0,0,0,.7);
+    animation: modalEntrada .18s ease-out;
+}
+
+body.chat-page .modal-delete-card h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.06rem;
+    font-weight: 800;
+}
+
+body.chat-page .modal-delete-card p {
+    margin: 0;
+    color: var(--chat-text-secondary);
+    font-size: .82rem;
+    line-height: 1.5;
+}
+
+/* Empilha os botões de apagar e cancelar. */
+body.chat-page .modal-delete-acoes.wa-acoes {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+
+    margin-top: 8px;
+}
+
+body.chat-page .btn-wa {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 12px;
+
+    cursor: pointer;
+    color: #ff5a63;
+    text-align: right;
+
+    font-size: .76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+}
+
+body.chat-page .btn-wa:hover {
+    background: rgba(229,9,20,.1);
+}
+
+/* Diferencia a ação de cancelar das opções de exclusão. */
+body.chat-page .btn-wa.btn-cancelar {
+    color: var(--chat-text-secondary);
+}
+
+body.chat-page .btn-wa.btn-cancelar:hover {
+    color: #fff;
+    background: rgba(255,255,255,.06);
+}
+
+
+/* ==========================================================
+   24. MODAL DE BUSCA DE CONTAS
+   ========================================================== */
+
+/* Fundo da janela de nova conversa. */
+body.chat-page .modal-contas-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+
+    width: 100vw;
+    height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 18px;
+    background: rgba(0,0,0,.8);
+    backdrop-filter: blur(5px);
+}
+
+/* Limita a altura do modal para permitir rolagem nos resultados. */
+body.chat-page .modal-contas-card {
+    width: min(100%,520px);
+    max-height: min(680px,calc(100dvh - 36px));
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    color: var(--chat-text);
+    background: var(--chat-panel-light);
+    border: 1px solid var(--chat-border);
+    border-radius: 18px;
+
+    box-shadow: 0 25px 70px rgba(0,0,0,.72);
+    animation: modalEntrada .18s ease-out;
+}
+
+/* Alinha o título e o botão de fechamento. */
+body.chat-page .modal-contas-header {
+    min-height: 68px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--chat-border);
+}
+
+body.chat-page .modal-contas-header h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+body.chat-page .btn-fechar-contas {
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    padding: 0;
+    cursor: pointer;
+    color: var(--chat-text-secondary);
+
+    background: transparent;
+    border: 1px solid var(--chat-border);
+    border-radius: 50%;
+}
+
+body.chat-page .btn-fechar-contas:hover {
+    color: #fff;
+    background: var(--chat-primary);
+    border-color: var(--chat-primary);
+}
+
+
+/* ==========================================================
+   25. CAMPO DE PESQUISA DE CONTAS
+   ========================================================== */
+
+body.chat-page .busca-contas-box {
+    position: relative;
+    width: 100%;
+    padding: 16px 20px 10px;
+}
+
+/* Posiciona a lupa dentro da área de pesquisa. */
+body.chat-page .busca-contas-box i {
+    position: absolute;
+    top: 38px;
+    left: 35px;
+    z-index: 2;
+
+    color: var(--chat-text-muted);
+    font-size: .84rem;
+
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+body.chat-page .busca-contas-box input {
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    padding: 0 14px 0 42px;
+
+    color: #fff;
+    font-size: .84rem;
+    outline: 0;
+
+    background: #101015;
+    border: 1px solid var(--chat-border);
+    border-radius: 12px;
+}
+
+body.chat-page .busca-contas-box input:focus {
+    border-color: var(--chat-primary);
+    box-shadow: 0 0 0 3px rgba(229,9,20,.13);
+}
+
+/* Orientação sobre a pesquisa. */
+body.chat-page .busca-contas-ajuda {
+    margin: 0;
+    padding: 0 20px 12px;
+
+    color: var(--chat-text-secondary);
+    font-size: .73rem;
+    line-height: 1.45;
+}
+
+
+/* ==========================================================
+   26. RESULTADOS DA PESQUISA DE CONTAS
+   ========================================================== */
+
+/* Área rolável dos resultados encontrados. */
+body.chat-page .lista-contas-busca {
+    min-height: 190px;
+    max-height: 430px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: 4px 12px 16px;
+}
+
+/* Estrutura compartilhada pelos resultados e pelo estado vazio. */
+body.chat-page .resultado-conta,
+body.chat-page .resultado-contas-vazio {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px;
+    color: var(--chat-text);
+
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 13px;
+}
+
+/* Botão de selecionar uma conta para conversar. */
+body.chat-page button.resultado-conta {
+    min-height: 70px;
+    cursor: pointer;
+    text-align: left;
+}
+
+body.chat-page button.resultado-conta:hover,
+body.chat-page button.resultado-conta:focus-visible {
+    background: var(--chat-panel-hover);
+    border-color: rgba(229,9,20,.35);
+    outline: 0;
+}
+
+/* Avatar com foto ou iniciais da conta encontrada. */
+body.chat-page .resultado-conta-avatar {
+    width: 46px;
+    height: 46px;
+
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+
+    overflow: hidden;
+    color: #fff;
+    font-weight: 800;
+
+    background: linear-gradient(
+        135deg,
+        var(--chat-primary),
+        #6f050b
+    );
+
+    border: 1px solid var(--chat-border);
+    border-radius: 50%;
+}
+
+body.chat-page .resultado-conta-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+body.chat-page .resultado-conta-info {
+    min-width: 0;
+    flex: 1;
+}
+
+/* Mantém nome e identificação em linhas separadas com reticências. */
+body.chat-page .resultado-conta-info strong,
+body.chat-page .resultado-conta-info small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+body.chat-page .resultado-conta-info strong {
+    color: #fff;
+    font-size: .86rem;
+}
+
+body.chat-page .resultado-conta-info small {
+    margin-top: 4px;
+    color: var(--chat-text-secondary);
+    font-size: .7rem;
+    text-transform: capitalize;
+}
+
+body.chat-page .resultado-conta-seta {
+    flex: 0 0 auto;
+    color: var(--chat-text-muted);
+    font-size: .78rem;
+}
+
+/* Mensagem de ausência de resultados ou orientação inicial. */
+body.chat-page .resultado-contas-vazio {
+    min-height: 165px;
+    flex-direction: column;
+    justify-content: center;
+
+    color: var(--chat-text-secondary);
+    text-align: center;
+    font-size: .8rem;
+}
+
+body.chat-page .resultado-contas-vazio i {
+    color: var(--chat-primary-hover);
+    font-size: 1.6rem;
+}
+
+body.chat-page .resultado-contas-vazio.erro {
+    color: #ff747c;
+}
+
+/* Entrada dos cartões de modal utilizados acima. */
+@keyframes modalEntrada {
+    from {
+        opacity: 0;
+        transform: scale(.94) translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+
+/* ==========================================================
+   27. NOTIFICAÇÕES TEMPORÁRIAS
+   ========================================================== */
+
+body.chat-page .toast-area {
+    position: fixed;
+    top: 84px;
+    right: 20px;
+    z-index: 10000;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    /* Apenas as notificações internas recebem eventos do ponteiro. */
+    pointer-events: none;
+}
+
+body.chat-page .toast {
+    max-width: 350px;
+
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 12px 15px;
+    cursor: pointer;
+
+    color: #fff;
+    font-size: .8rem;
+    background: var(--chat-panel-light);
+
+    border: 1px solid var(--chat-border);
+    border-left: 3px solid var(--chat-success);
+    border-radius: 12px;
+
+    box-shadow: 0 14px 35px rgba(0,0,0,.6);
+
+    opacity: 0;
+    transform: translateX(20px);
+
+    transition:
+        opacity var(--chat-transition),
+        transform var(--chat-transition);
+
+    pointer-events: auto;
+}
+
+/* Identificação visual de erro. */
+body.chat-page .toast.erro {
+    border-left-color: var(--chat-primary);
+}
+
+/* Exibe a notificação quando recebe a classe on. */
+body.chat-page .toast.on {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+body.chat-page .toast b {
+    display: block;
+    font-size: .8rem;
+}
+
+/* Limita a prévia textual da notificação a uma linha. */
+body.chat-page .toast span {
+    display: block;
+    max-width: 240px;
+    overflow: hidden;
+
+    color: var(--chat-text-secondary);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* ==========================================================
+   28. RESPONSIVIDADE — ATÉ 820 PX
+   ========================================================== */
+
+@media (max-width:820px) {
+    /* Remove margens e preenchimento externos do chat móvel. */
+    body.chat-page main.chat-main-container {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* O chat passa a utilizar uma única coluna. */
+    body.chat-page #chatWrapper.chat-wrapper {
+        height: calc(100dvh - 70px);
+        min-height: 0;
+
+        grid-template-columns: minmax(0,1fr) !important;
+
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    body.chat-page #chatWrapper > .chat-sidebar {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        border-right: 0;
+    }
+
+    /* A conversa começa oculta no layout móvel. */
+    body.chat-page #chatWrapper > .chat-content-area {
+        display: none !important;
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+    }
+
+    /* A classe em-conversa alterna a lista para a conversa aberta. */
+    body.chat-page #chatWrapper.em-conversa > .chat-sidebar {
+        display: none !important;
+    }
+
+    body.chat-page #chatWrapper.em-conversa > .chat-content-area {
+        display: flex !important;
+    }
+
+    /* Exibe o botão de retorno à lista. */
+    body.chat-page .btn-lista {
+        display: grid;
+    }
+
+    body.chat-page .chat-messages-scroll {
+        padding: 15px 13px 11px;
+    }
+
+    /* Amplia a largura máxima dos balões em telas menores. */
+    body.chat-page .msg-bubble {
+        max-width: 84%;
+    }
+
+    body.chat-page .toast-area {
+        top: 78px;
+        right: 12px;
+        left: 12px;
+    }
+
+    body.chat-page .toast {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+
+/* ==========================================================
+   29. RESPONSIVIDADE — ATÉ 480 PX
+   ========================================================== */
+
+@media (max-width:480px) {
+    body.chat-page .navbar {
+        padding: 0 15px;
+    }
+
+    body.chat-page .logo a {
+        font-size: 1.3rem;
+    }
+
+    body.chat-page .nav-back-btn {
+        height: 38px;
+        padding: 0 14px;
+        font-size: .78rem;
+    }
+
+    body.chat-page .chat-sidebar > .chat-sidebar-header {
+        padding-right: 15px !important;
+        padding-left: 15px !important;
+    }
+
+    /* Compacta os controles de envio. */
+    body.chat-page .chat-input-form {
+        gap: 5px;
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+
+    body.chat-page .btn-icone,
+    body.chat-page .btn-enviar {
+        width: 40px !important;
+        min-width: 40px !important;
+        max-width: 40px !important;
+
+        height: 40px !important;
+        min-height: 40px !important;
+        max-height: 40px !important;
+
+        flex-basis: 40px !important;
+    }
+
+    body.chat-page .chat-input-form textarea {
+        min-height: 40px;
+        padding: 9px 13px;
+    }
+
+    body.chat-page .msg-bubble {
+        max-width: 88%;
+    }
+
+    /* Apresenta a busca de contas como um painel vindo da base. */
+    body.chat-page .modal-contas-overlay {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    body.chat-page .modal-contas-card {
+        width: 100%;
+        max-height: 88dvh;
+
+        border-right: 0;
+        border-bottom: 0;
+        border-left: 0;
+
+        border-radius: 20px 20px 0 0;
+    }
+
+    body.chat-page .modal-contas-header,
+    body.chat-page .busca-contas-box {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    body.chat-page .busca-contas-box i {
+        left: 31px;
+    }
+
+    body.chat-page .busca-contas-ajuda {
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+}
+
+
+/* ==========================================================
+   30. PREFERÊNCIA POR MOVIMENTO REDUZIDO
+   ========================================================== */
+
+@media (prefers-reduced-motion:reduce) {
+    body.chat-page *,
+    body.chat-page *::before,
+    body.chat-page *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* ==========================================================
+   31. MODAL PARA REMOVER CONVERSA DA LISTA
+   ========================================================== */
+
+/* Mantém o modal oculto enquanto possui o atributo hidden. */
 .modal-remover-conversa[hidden] {
     display: none !important;
 }
 
+/* Fundo que cobre a página durante a confirmação de remoção. */
 .modal-remover-conversa {
     position: fixed;
     inset: 0;
@@ -193,11 +2246,10 @@ body.chat-page .toast span{display:block;max-width:240px;overflow:hidden;color:v
     animation: aparecerFundoRemover 0.2s ease;
 }
 
+/* Cartão principal da confirmação. */
 .modal-remover-card {
     position: relative;
-
     width: min(100%, 470px);
-
     padding: 30px;
 
     color: #f7f7fa;
@@ -219,6 +2271,7 @@ body.chat-page .toast span{display:block;max-width:240px;overflow:hidden;color:v
     animation: aparecerCardRemover 0.25s ease;
 }
 
+/* Botão circular de fechamento no canto superior direito. */
 .btn-fechar-remover {
     position: absolute;
     top: 16px;
@@ -254,10 +2307,10 @@ body.chat-page .toast span{display:block;max-width:240px;overflow:hidden;color:v
     transform: rotate(5deg);
 }
 
+/* Ícone de identificação da ação de remover conversa. */
 .modal-remover-icone {
     width: 72px;
     height: 72px;
-
     margin-bottom: 22px;
 
     display: flex;
@@ -265,6 +2318,7 @@ body.chat-page .toast span{display:block;max-width:240px;overflow:hidden;color:v
     justify-content: center;
 
     color: #ff304c;
+
     background:
         linear-gradient(
             145deg,
@@ -282,16 +2336,21 @@ body.chat-page .toast span{display:block;max-width:240px;overflow:hidden;color:v
         0 10px 30px rgba(239, 35, 60, 0.12);
 }
 
+
+/* ==========================================================
+   32. TEXTOS DA CONFIRMAÇÃO DE REMOÇÃO
+   ========================================================== */
+
 .modal-remover-conteudo {
     padding-right: 10px;
 }
 
+/* Pequena identificação acima do título. */
 .modal-remover-etiqueta {
     display: inline-flex;
     align-items: center;
 
     margin-bottom: 9px;
-
     color: #ff304c;
 
     font-size: 12px;
@@ -302,7 +2361,6 @@ body.chat-page .toast span{display:block;max-width:240px;overflow:hidden;color:v
 
 .modal-remover-conteudo h2 {
     margin: 0 0 12px;
-
     color: #ffffff;
 
     font-size: clamp(24px, 5vw, 30px);
@@ -310,20 +2368,21 @@ body.chat-page .toast span{display:block;max-width:240px;overflow:hidden;color:v
     line-height: 1.12;
 }
 
+/* Explicação principal da ação. */
 .modal-remover-conteudo > p {
     margin: 0;
-
     color: #b4b8c6;
-
     font-size: 15px;
     line-height: 1.65;
 }
 
+/* Destaca o nome da pessoa ou outra informação importante. */
 .modal-remover-conteudo > p strong {
     color: #ffffff;
     font-weight: 750;
 }
 
+/* Aviso complementar sobre o resultado da remoção. */
 .modal-remover-aviso {
     margin-top: 22px;
     padding: 15px 16px;
@@ -344,13 +2403,17 @@ body.chat-page .toast span{display:block;max-width:240px;overflow:hidden;color:v
 
 .modal-remover-aviso i {
     margin-top: 3px;
-
     color: #ff304c;
-
     font-size: 15px;
     flex-shrink: 0;
 }
 
+
+/* ==========================================================
+   33. AÇÕES DE CANCELAR E CONFIRMAR REMOÇÃO
+   ========================================================== */
+
+/* Dá mais espaço ao botão principal de confirmação. */
 .modal-remover-acoes {
     margin-top: 27px;
 
@@ -373,7 +2436,6 @@ body.chat-page .toast span{display:block;max-width:240px;overflow:hidden;color:v
 
     font-size: 14px;
     font-weight: 750;
-
     cursor: pointer;
 
     transition:
@@ -383,6 +2445,7 @@ body.chat-page .toast span{display:block;max-width:240px;overflow:hidden;color:v
         box-shadow 0.2s ease;
 }
 
+/* Botão secundário de cancelamento. */
 .btn-remover-cancelar {
     color: #d4d6df;
     background: rgba(255, 255, 255, 0.045);
@@ -395,8 +2458,10 @@ body.chat-page .toast span{display:block;max-width:240px;overflow:hidden;color:v
     border-color: rgba(255, 255, 255, 0.17);
 }
 
+/* Botão principal que confirma a remoção da lista. */
 .btn-remover-confirmar {
     color: #ffffff;
+
     background:
         linear-gradient(
             135deg,
@@ -405,28 +2470,31 @@ body.chat-page .toast span{display:block;max-width:240px;overflow:hidden;color:v
         );
 
     border: 1px solid #ff304c;
-
-    box-shadow:
-        0 12px 30px rgba(239, 35, 60, 0.22);
+    box-shadow: 0 12px 30px rgba(239, 35, 60, 0.22);
 }
 
 .btn-remover-confirmar:hover {
     transform: translateY(-2px);
-
-    box-shadow:
-        0 16px 36px rgba(239, 35, 60, 0.32);
+    box-shadow: 0 16px 36px rgba(239, 35, 60, 0.32);
 }
 
+/* Retorno visual de pressão durante o clique. */
 .btn-remover-confirmar:active,
 .btn-remover-cancelar:active {
     transform: scale(0.97);
 }
 
+/* Estado de processamento da remoção. */
 .btn-remover-confirmar:disabled {
     cursor: wait;
     opacity: 0.65;
     transform: none;
 }
+
+
+/* ==========================================================
+   34. ANIMAÇÕES DO MODAL DE REMOÇÃO
+   ========================================================== */
 
 @keyframes aparecerFundoRemover {
     from {
@@ -441,6 +2509,7 @@ body.chat-page .toast span{display:block;max-width:240px;overflow:hidden;color:v
 @keyframes aparecerCardRemover {
     from {
         opacity: 0;
+
         transform:
             translateY(18px)
             scale(0.96);
@@ -448,13 +2517,20 @@ body.chat-page .toast span{display:block;max-width:240px;overflow:hidden;color:v
 
     to {
         opacity: 1;
+
         transform:
             translateY(0)
             scale(1);
     }
 }
 
+
+/* ==========================================================
+   35. MODAL DE REMOÇÃO EM TELAS PEQUENAS
+   ========================================================== */
+
 @media (max-width: 520px) {
+    /* Posiciona a confirmação junto à parte inferior da janela. */
     .modal-remover-conversa {
         padding: 14px;
         align-items: flex-end;
@@ -462,7 +2538,6 @@ body.chat-page .toast span{display:block;max-width:240px;overflow:hidden;color:v
 
     .modal-remover-card {
         padding: 25px 20px 20px;
-
         border-radius: 22px 22px 16px 16px;
     }
 
@@ -474,6 +2549,7 @@ body.chat-page .toast span{display:block;max-width:240px;overflow:hidden;color:v
         font-size: 23px;
     }
 
+    /* Empilha os botões e apresenta a confirmação primeiro. */
     .modal-remover-acoes {
         grid-template-columns: 1fr;
     }
@@ -486,3 +2562,8 @@ body.chat-page .toast span{display:block;max-width:240px;overflow:hidden;color:v
         grid-row: 2;
     }
 }
+
+/* ==========================================================
+   FIM DA PARTE 3 DE 3 — ARQUIVO ENCERRADO
+   ========================================================== */
+   

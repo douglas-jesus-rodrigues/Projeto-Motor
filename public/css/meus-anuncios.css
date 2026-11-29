@@ -1,281 +1,1238 @@
 /* ==========================================================
-   MotorFlex — Meus Anúncios
-   0 Tokens        1 Base           2 Header
-   3 Layout        4 Resumo         5 Ferramentas
-   6 Tabela        7 Menu de ações  8 Lightbox + Toast
-   9 Responsivo   10 Acessibilidade
+   MOTORFLEX — MEUS ANÚNCIOS
+   PARTE 1 DE 2
+
+   Comentários explicativos adicionados.
+   Seletores e valores originais preservados.
    ========================================================== */
 
-/* 0. TOKENS */
-:root{
-    color-scheme:dark;
 
-    --red:#e50914; --red-d:#b80710; --red-soft:rgba(229,9,20,.12);
-    --bg:#0b0b0b; --panel:#141414; --panel2:#1a1a1a;
-    --line:#242424; --line-2:#333;
-    --txt:#e8e8e8; --mut:#8f8f8f;
-    --ok:#4ade80; --warn:#facc15; --info:#38bdf8; --off:#94a3b8;
+/* ==========================================================
+   1. VARIÁVEIS DO TEMA
+   ========================================================== */
 
-    --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:20px;
-    --shadow:0 10px 25px rgba(0,0,0,.4);
-    --t:.25s ease;
+:root {
+    /* Adapta os controles nativos compatíveis ao tema escuro. */
+    color-scheme: dark;
+
+    /* Cores principais da plataforma. */
+    --red: #e50914;
+    --red-d: #b80710;
+    --red-soft: rgba(229,9,20,.12);
+
+    /* Fundo da página e dos painéis. */
+    --bg: #0b0b0b;
+    --panel: #141414;
+    --panel2: #1a1a1a;
+
+    /* Bordas com intensidades diferentes. */
+    --line: #242424;
+    --line-2: #333;
+
+    /* Texto principal e complementar. */
+    --txt: #e8e8e8;
+    --mut: #8f8f8f;
+
+    /* Cores de status e informações. */
+    --ok: #4ade80;
+    --warn: #facc15;
+    --info: #38bdf8;
+    --off: #94a3b8;
+
+    /* Arredondamentos reutilizados na página. */
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --r-xl: 20px;
+
+    /* Sombra e transição compartilhadas. */
+    --shadow: 0 10px 25px rgba(0,0,0,.4);
+    --t: .25s ease;
 }
 
-/* 1. BASE */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scrollbar-color:var(--line-2) var(--bg)}
-body{
-    min-height:100vh;color:#fff;-webkit-font-smoothing:antialiased;
-    font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
-    background:radial-gradient(1200px 500px at 50% -10%,#1a0508,transparent 60%),var(--bg);
-}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit}
-img{max-width:100%}
 
-/* 2. HEADER */
-.header{
-    position:sticky;top:0;z-index:100;
-    display:flex;justify-content:space-between;align-items:center;gap:16px;
-    padding:16px max(40px,env(safe-area-inset-right)) 16px max(40px,env(safe-area-inset-left));
-    background:rgba(14,14,14,.92);
-    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--line);
-}
-.logo{color:#fff;border-radius:var(--r-sm)}
-.header h1{font-size:1.6rem;font-weight:800;letter-spacing:.3px}
-.header h1 span{color:var(--red)}
+/* ==========================================================
+   2. CONFIGURAÇÕES BÁSICAS
+   ========================================================== */
 
-.nav-menu{display:flex;gap:12px;align-items:center}
-.nav-menu a{
-    display:flex;align-items:center;gap:8px;
-    padding:10px 16px;border-radius:10px;
-    font-size:.92rem;font-weight:600;white-space:nowrap;
-    transition:background var(--t),color var(--t),border-color var(--t);
-}
-.nav-link{color:#ccc}
-.nav-link:hover{color:#fff;background:rgba(255,255,255,.06)}
-.btn-novo{background:var(--red-soft);border:1px solid var(--red);color:#ff5c5c}
-.btn-novo:hover{background:var(--red);color:#fff}
-
-/* 3. LAYOUT */
-.container{max-width:1180px;margin:0 auto;padding:36px 20px 60px}
-
-.titulo-secao{
-    position:relative;overflow:hidden;
-    margin-bottom:22px;padding:28px 32px;
-    background:linear-gradient(135deg,#171717,#0e0e0e);
-    border:1px solid var(--line);border-radius:var(--r-xl);
-    box-shadow:0 10px 30px rgba(0,0,0,.5);
-}
-.titulo-secao::before{content:'';position:absolute;inset:0 auto 0 0;width:4px;background:var(--red)}
-.titulo-secao h2{display:flex;align-items:center;gap:12px;margin-bottom:6px;font-size:1.7rem}
-.titulo-secao h2 i{color:var(--red)}
-.titulo-secao p{color:var(--mut)}
-
-/* 4. RESUMO (KPIs) */
-.resumo{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
-.card-resumo{
-    display:flex;align-items:center;gap:16px;
-    padding:20px 22px;
-    background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);
-    transition:border-color var(--t),transform var(--t);
-}
-.card-resumo i{
-    flex:none;width:46px;height:46px;display:grid;place-items:center;
-    border-radius:var(--r-md);font-size:1.1rem;background:var(--red-soft);color:var(--red);
-}
-.card-resumo span{display:block;font-size:1.5rem;font-weight:800;line-height:1.2}
-.card-resumo small{color:var(--mut);font-size:.82rem}
-
-/* 5. FERRAMENTAS (busca + ordenação) */
-.ferramentas{display:flex;gap:12px;margin-bottom:16px}
-.busca{
-    flex:1;display:flex;align-items:center;gap:10px;padding:0 16px;
-    color:var(--mut);background:var(--panel);
-    border:1px solid var(--line);border-radius:var(--r-md);
-    transition:border-color .2s,box-shadow .2s;
-}
-.busca:focus-within{border-color:var(--red);box-shadow:0 0 0 3px rgba(229,9,20,.15)}
-.busca input{flex:1;min-width:0;padding:13px 0;color:#fff;font:inherit;background:none;border:0;outline:0;-webkit-appearance:none;appearance:none}
-.busca input::-webkit-search-cancel-button{display:none}
-.busca input::placeholder{color:#6f6f6f}
-
-select{
-    min-height:46px;padding:0 38px 0 14px;color:#fff;font:inherit;cursor:pointer;
-    background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238f8f8f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center;
-    border:1px solid var(--line);border-radius:var(--r-md);
-    -webkit-appearance:none;appearance:none;
-    transition:border-color .2s;
-}
-select:hover,select:focus{border-color:var(--red);outline:0}
-select option{background:var(--panel);color:#fff}
-
-/* 6. TABELA */
-.tabela-container{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
-table{width:100%;border-collapse:collapse;text-align:left}
-th,td{padding:14px 20px;vertical-align:middle}
-th{
-    background:var(--panel2);color:#aaa;
-    font-size:.76rem;text-transform:uppercase;letter-spacing:.8px;
-    border-bottom:1px solid var(--line);
-}
-th:first-child{border-top-left-radius:18px}
-th:last-child{border-top-right-radius:18px}
-td{color:#ddd;font-size:.95rem;border-bottom:1px solid #1d1d1d}
-tr:last-child td{border-bottom:0}
-tbody tr{transition:background .2s}
-.col-acoes,td.acoes{text-align:right}
-
-.veiculo strong{display:block;font-size:1rem;overflow-wrap:anywhere}
-.veiculo small{color:var(--mut)}
-.preco{color:var(--ok);font-weight:700;white-space:nowrap}
-.views{display:inline-flex;align-items:center;gap:6px;color:var(--info);font-weight:600}
-
-.badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap;background:rgba(74,222,128,.1);color:var(--ok)}
-.badge.pausado{background:rgba(250,204,21,.1);color:var(--warn)}
-.badge.vendido{background:rgba(148,163,184,.12);color:var(--off)}
-
-.tabela-foto{display:block;width:76px;height:52px;object-fit:cover;border-radius:var(--r-sm);border:1px solid var(--line-2);cursor:zoom-in;transition:transform .2s,border-color .2s}
-.tabela-foto:hover{transform:scale(1.06);border-color:var(--red)}
-.sem-foto{display:grid;place-items:center;width:76px;height:52px;border-radius:var(--r-sm);background:#222;color:#666}
-
-/* estados vazio / erro / carregando */
-.estado{padding:44px 20px!important;text-align:center;color:var(--mut)}
-.estado i{display:block;margin-bottom:12px;font-size:2.2rem;color:#333}
-.estado a{display:inline-block;margin-top:14px;padding:10px 20px;border-radius:10px;font-weight:700;color:#fff;background:var(--red);transition:background .2s}
-.estado a:hover{background:var(--red-d)}
-.estado a i{display:inline;margin:0;font-size:inherit;color:inherit}
-.estado.erro{color:#ff6b6b}
-.estado.erro i{color:#ff6b6b}
-.sk td div{height:16px;border-radius:6px;background:linear-gradient(90deg,#1c1c1c,#262626,#1c1c1c);background-size:200% 100%;animation:sk 1.2s infinite}
-@keyframes sk{to{background-position:-200% 0}}
-
-/* 7. MENU DE AÇÕES */
-.acoes-container{position:relative;display:inline-block}
-.btn-acoes-toggle{
-    display:grid;place-items:center;width:38px;height:38px;cursor:pointer;
-    color:#ccc;background:rgba(255,255,255,.05);
-    border:1px solid rgba(255,255,255,.1);border-radius:10px;
-    transition:background .2s,border-color .2s,color .2s;
-}
-.btn-acoes-toggle:hover,
-.btn-acoes-toggle[aria-expanded="true"]{background:var(--red);border-color:var(--red);color:#fff}
-
-.menu-dropdown{
-    position:absolute;right:0;top:46px;z-index:999;display:none;width:200px;overflow:hidden;text-align:left;
-    background:#1a1a1e;border:1px solid rgba(255,255,255,.1);border-radius:var(--r-md);
-    box-shadow:0 14px 34px rgba(0,0,0,.8);animation:menu .18s ease;
-}
-.menu-dropdown.ativo{display:block}
-.menu-dropdown.acima{top:auto;bottom:46px}
-@keyframes menu{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.menu-dropdown button{
-    display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;
-    font:inherit;font-size:.9rem;color:#ddd;background:none;border:0;cursor:pointer;
-    transition:background .2s,color .2s;
-}
-.menu-dropdown button:hover{background:rgba(255,255,255,.06);color:#fff}
-.menu-dropdown .btn-excluir-opt:hover{background:rgba(229,9,20,.15);color:#ff5c5c}
-.menu-dropdown hr{margin:4px 0;border:0;border-top:1px solid rgba(255,255,255,.08)}
-
-/* 8. LIGHTBOX + TOAST */
-.modal-imagem-overlay{
-    position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
-    background:rgba(0,0,0,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
-    opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;
-}
-.modal-imagem-overlay.ativo{opacity:1;visibility:visible}
-.modal-imagem-conteudo{position:relative;max-width:90%;max-height:85%;transform:scale(.92);transition:transform .3s cubic-bezier(.16,1,.3,1)}
-.modal-imagem-overlay.ativo .modal-imagem-conteudo{transform:none}
-.modal-imagem-conteudo img{
-    display:block;max-width:100%;max-height:80vh;object-fit:contain;
-    border:1px solid rgba(255,255,255,.1);border-radius:14px;box-shadow:0 25px 50px rgba(0,0,0,.9);
-}
-.modal-fechar{position:absolute;top:-46px;right:0;padding:0 4px;font-size:2.2rem;line-height:1;color:#fff;background:none;border:0;cursor:pointer;transition:color .2s}
-.modal-fechar:hover{color:var(--red)}
-
-.toast{
-    position:fixed;left:50%;bottom:max(28px,calc(env(safe-area-inset-bottom) + 16px));z-index:10000;
-    max-width:calc(100vw - 32px);padding:12px 22px;text-align:center;font-weight:600;
-    background:#1f1f1f;border:1px solid var(--line-2);border-radius:var(--r-md);
-    opacity:0;pointer-events:none;transform:translate(-50%,20px);transition:opacity .3s,transform .3s;
-}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.toast.erro{border-color:var(--red);color:#ff6b6b}
-.toast.ok{border-color:var(--ok);color:var(--ok)}
-
-/* 9. RESPONSIVO */
-/* efeitos de hover só onde existe mouse */
-@media (hover:hover){
-    .card-resumo:hover{border-color:#3a3a3a;transform:translateY(-2px)}
-    tbody tr:hover td{background:#191919}
+/* Remove espaços padrão e padroniza o cálculo das dimensões. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-/* tablet */
-@media (max-width:1000px){
-    .header{padding-left:max(24px,env(safe-area-inset-left));padding-right:max(24px,env(safe-area-inset-right))}
-    th,td{padding:12px 14px}
-    .titulo-secao{padding:24px 26px}
+/* Personaliza a barra de rolagem nos navegadores compatíveis. */
+html {
+    scrollbar-color: var(--line-2) var(--bg);
 }
 
-/* celular — a tabela vira lista de cards */
-@media (max-width:820px){
-    .header{padding:12px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left))}
-    .header h1{font-size:1.35rem}
-    .nav-menu{gap:8px}
-    .nav-menu a{padding:10px 12px}
-    .nav-menu a span{display:none}
+/* Define a aparência geral e a tipografia da página. */
+body {
+    min-height: 100vh;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
 
-    .container{padding:24px 16px 48px}
-    .titulo-secao{padding:22px}
-    .titulo-secao h2{font-size:1.3rem}
-    .resumo{grid-template-columns:1fr}
-    .ferramentas{flex-direction:column}
-    select{padding-top:12px;padding-bottom:12px}
+    font-family:
+        'Inter',
+        system-ui,
+        -apple-system,
+        'Segoe UI',
+        Arial,
+        sans-serif;
 
-    .tabela-container{background:none;border:0;box-shadow:none}
-    table,tbody,tr,td{display:block;width:100%}
-    thead{display:none}
-    tbody tr{
-        position:relative;display:grid;grid-template-columns:96px 1fr auto;gap:6px 14px;
-        margin-bottom:12px;padding:14px;
-        background:var(--panel);border:1px solid var(--line);border-radius:var(--r-lg);
+    /* Brilho vermelho discreto na região superior. */
+    background:
+        radial-gradient(
+            1200px 500px at 50% -10%,
+            #1a0508,
+            transparent 60%
+        ),
+        var(--bg);
+}
+
+/* Faz os links herdarem a cor e retira o sublinhado padrão. */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Mantém a fonte e a cor dos botões consistentes com o contexto. */
+button {
+    font: inherit;
+    color: inherit;
+}
+
+/* Impede que imagens ultrapassem a largura disponível. */
+img {
+    max-width: 100%;
+}
+
+
+/* ==========================================================
+   3. CABEÇALHO
+   ========================================================== */
+
+/* Mantém a navegação junto ao topo durante a rolagem. */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+
+    /* Respeita as áreas seguras nas laterais do dispositivo. */
+    padding:
+        16px
+        max(40px,env(safe-area-inset-right))
+        16px
+        max(40px,env(safe-area-inset-left));
+
+    background: rgba(14,14,14,.92);
+
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid var(--line);
+}
+
+/* Área do link da marca. */
+.logo {
+    color: #fff;
+    border-radius: var(--r-sm);
+}
+
+.header h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: .3px;
+}
+
+.header h1 span {
+    color: var(--red);
+}
+
+/* Agrupa os atalhos do cabeçalho. */
+.nav-menu {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.nav-menu a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 16px;
+    border-radius: 10px;
+
+    font-size: .92rem;
+    font-weight: 600;
+    white-space: nowrap;
+
+    transition:
+        background var(--t),
+        color var(--t),
+        border-color var(--t);
+}
+
+/* Link comum da navegação. */
+.nav-link {
+    color: #ccc;
+}
+
+.nav-link:hover {
+    color: #fff;
+    background: rgba(255,255,255,.06);
+}
+
+/* Atalho para publicar um novo anúncio. */
+.btn-novo {
+    background: var(--red-soft);
+    border: 1px solid var(--red);
+    color: #ff5c5c;
+}
+
+.btn-novo:hover {
+    background: var(--red);
+    color: #fff;
+}
+
+
+/* ==========================================================
+   4. ESTRUTURA E APRESENTAÇÃO
+   ========================================================== */
+
+/* Centraliza o conteúdo e limita sua largura. */
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 36px 20px 60px;
+}
+
+/* Bloco de apresentação da página. */
+.titulo-secao {
+    position: relative;
+    overflow: hidden;
+
+    margin-bottom: 22px;
+    padding: 28px 32px;
+
+    background: linear-gradient(135deg,#171717,#0e0e0e);
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+
+    box-shadow: 0 10px 30px rgba(0,0,0,.5);
+}
+
+/* Faixa vermelha decorativa na lateral esquerda. */
+.titulo-secao::before {
+    content: '';
+
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+
+    background: var(--red);
+}
+
+/* Alinha o título com seu ícone. */
+.titulo-secao h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 6px;
+    font-size: 1.7rem;
+}
+
+.titulo-secao h2 i {
+    color: var(--red);
+}
+
+.titulo-secao p {
+    color: var(--mut);
+}
+
+
+/* ==========================================================
+   5. INDICADORES DOS ANÚNCIOS
+   ========================================================== */
+
+/* Apresenta três indicadores lado a lado. */
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+/* Card de um indicador, como quantidade de anúncios. */
+.card-resumo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 20px 22px;
+
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+
+    transition:
+        border-color var(--t),
+        transform var(--t);
+}
+
+/* Área do ícone do indicador. */
+.card-resumo i {
+    flex: none;
+    width: 46px;
+    height: 46px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: var(--r-md);
+    font-size: 1.1rem;
+
+    background: var(--red-soft);
+    color: var(--red);
+}
+
+/* Valor numérico do indicador. */
+.card-resumo span {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+/* Identificação do valor apresentado. */
+.card-resumo small {
+    color: var(--mut);
+    font-size: .82rem;
+}
+
+
+/* ==========================================================
+   6. PESQUISA E ORDENAÇÃO
+   ========================================================== */
+
+/* Distribui o campo de pesquisa e o seletor de ordenação. */
+.ferramentas {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+/* Contêiner do ícone e do campo de pesquisa. */
+.busca {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 0 16px;
+
+    color: var(--mut);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+
+    transition:
+        border-color .2s,
+        box-shadow .2s;
+}
+
+/* Destaca toda a área quando o input recebe foco. */
+.busca:focus-within {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(229,9,20,.15);
+}
+
+/* Campo de busca que ocupa o espaço disponível. */
+.busca input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 0;
+
+    color: #fff;
+    font: inherit;
+
+    background: none;
+    border: 0;
+    outline: 0;
+
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Oculta o botão nativo de limpar o campo em navegadores WebKit. */
+.busca input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.busca input::placeholder {
+    color: #6f6f6f;
+}
+
+/* Seletor com uma seta SVG incorporada ao CSS. */
+select {
+    min-height: 46px;
+    padding: 0 38px 0 14px;
+
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+
+    background:
+        var(--panel)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238f8f8f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        no-repeat right 14px center;
+
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+
+    -webkit-appearance: none;
+    appearance: none;
+
+    transition: border-color .2s;
+}
+
+select:hover,
+select:focus {
+    border-color: var(--red);
+    outline: 0;
+}
+
+/* Cores das opções nos navegadores que permitem personalização. */
+select option {
+    background: var(--panel);
+    color: #fff;
+}
+
+
+/* ==========================================================
+   7. TABELA DE ANÚNCIOS
+   ========================================================== */
+
+/* Moldura externa da tabela. */
+.tabela-container {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+/* Espaçamento e alinhamento das células. */
+th,
+td {
+    padding: 14px 20px;
+    vertical-align: middle;
+}
+
+/* Cabeçalhos das colunas. */
+th {
+    background: var(--panel2);
+    color: #aaa;
+
+    font-size: .76rem;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+
+    border-bottom: 1px solid var(--line);
+}
+
+/* Arredonda os cantos externos do cabeçalho da tabela. */
+th:first-child {
+    border-top-left-radius: 18px;
+}
+
+th:last-child {
+    border-top-right-radius: 18px;
+}
+
+/* Células dos anúncios. */
+td {
+    color: #ddd;
+    font-size: .95rem;
+    border-bottom: 1px solid #1d1d1d;
+}
+
+/* Remove a linha inferior do último registro. */
+tr:last-child td {
+    border-bottom: 0;
+}
+
+tbody tr {
+    transition: background .2s;
+}
+
+/* Alinha os controles da coluna de ações à direita. */
+.col-acoes,
+td.acoes {
+    text-align: right;
+}
+
+
+/* ==========================================================
+   8. DADOS DO VEÍCULO NA TABELA
+   ========================================================== */
+
+/* Nome do veículo, permitindo quebra de conteúdo longo. */
+.veiculo strong {
+    display: block;
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.veiculo small {
+    color: var(--mut);
+}
+
+/* Valor do anúncio mantido em uma única linha. */
+.preco {
+    color: var(--ok);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Quantidade de visualizações acompanhada de ícone. */
+.views {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: var(--info);
+    font-weight: 600;
+}
+
+
+/* ==========================================================
+   9. STATUS DO ANÚNCIO
+   ========================================================== */
+
+/* Aparência padrão do marcador de status. */
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+
+    font-size: .78rem;
+    font-weight: 700;
+    white-space: nowrap;
+
+    background: rgba(74,222,128,.1);
+    color: var(--ok);
+}
+
+/* Variação para anúncios pausados. */
+.badge.pausado {
+    background: rgba(250,204,21,.1);
+    color: var(--warn);
+}
+
+/* Variação para veículos vendidos. */
+.badge.vendido {
+    background: rgba(148,163,184,.12);
+    color: var(--off);
+}
+
+
+/* ==========================================================
+   10. MINIATURA DO ANÚNCIO
+   ========================================================== */
+
+/* Foto clicável que pode abrir a visualização ampliada. */
+.tabela-foto {
+    display: block;
+
+    width: 76px;
+    height: 52px;
+    object-fit: cover;
+
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line-2);
+
+    cursor: zoom-in;
+
+    transition:
+        transform .2s,
+        border-color .2s;
+}
+
+.tabela-foto:hover {
+    transform: scale(1.06);
+    border-color: var(--red);
+}
+
+/* Área alternativa para veículos sem foto. */
+.sem-foto {
+    display: grid;
+    place-items: center;
+
+    width: 76px;
+    height: 52px;
+    border-radius: var(--r-sm);
+
+    background: #222;
+    color: #666;
+}
+
+
+/* ==========================================================
+   11. ESTADOS VAZIO, ERRO E CARREGAMENTO
+   ========================================================== */
+
+/* Mensagem que ocupa a área da tabela quando não há registros. */
+.estado {
+    padding: 44px 20px !important;
+    text-align: center;
+    color: var(--mut);
+}
+
+.estado i {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 2.2rem;
+    color: #333;
+}
+
+/* Ação complementar, como criar um anúncio ou tentar novamente. */
+.estado a {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 10px 20px;
+
+    border-radius: 10px;
+    font-weight: 700;
+    color: #fff;
+
+    background: var(--red);
+    transition: background .2s;
+}
+
+.estado a:hover {
+    background: var(--red-d);
+}
+
+/* Ajusta o ícone que aparece dentro do link de ação. */
+.estado a i {
+    display: inline;
+    margin: 0;
+    font-size: inherit;
+    color: inherit;
+}
+
+/* Identificação visual do estado de erro. */
+.estado.erro {
+    color: #ff6b6b;
+}
+
+.estado.erro i {
+    color: #ff6b6b;
+}
+
+/* Barras que simulam dados sendo carregados. */
+.sk td div {
+    height: 16px;
+    border-radius: 6px;
+
+    background: linear-gradient(
+        90deg,
+        #1c1c1c,
+        #262626,
+        #1c1c1c
+    );
+
+    background-size: 200% 100%;
+    animation: sk 1.2s infinite;
+}
+
+/* Desloca o gradiente das barras de carregamento. */
+@keyframes sk {
+    to {
+        background-position: -200% 0;
     }
-    tbody tr:hover td{background:none}
-    td{width:auto;padding:0;border:0}
-
-    td.c-foto{grid-row:1/4}
-    td.c-veic{grid-column:2}
-    td.acoes{grid-column:3;grid-row:1}
-    td.c-ano{display:none}
-    td.c-preco{grid-column:2}
-    td.c-status{grid-column:3;grid-row:2;align-self:center;justify-self:end}
-    td.c-views{grid-column:2/4}
-
-    .tabela-foto,.sem-foto{width:96px;height:72px}
-    .btn-acoes-toggle{width:44px;height:44px}
-
-    /* estados vazio/erro ocupam o card inteiro */
-    tbody tr:has(.estado){display:block}
-    .estado{grid-column:1/-1}
-    /* skeleton: 3 barras empilhadas */
-    tbody tr.sk{display:block}
-    tbody tr.sk td:nth-child(n+4){display:none}
-    tbody tr.sk td+td{margin-top:10px}
 }
 
-@media (max-width:420px){
-    tbody tr{grid-template-columns:84px 1fr auto;gap:6px 12px;padding:12px}
-    .tabela-foto,.sem-foto{width:84px;height:64px}
-    .card-resumo{padding:16px 18px}
+/* ==========================================================
+   FIM DA PARTE 1 DE 2
+
+   A parte 2 começa no MENU DE AÇÕES e inclui:
+   lightbox, notificações, responsividade e acessibilidade.
+   ========================================================== */
+
+/* ==========================================================
+   MOTORFLEX — MEUS ANÚNCIOS
+   PARTE 2 DE 2
+   ========================================================== */
+
+
+/* ==========================================================
+   12. MENU DE AÇÕES DO ANÚNCIO
+   ========================================================== */
+
+/* Define a referência de posição do menu suspenso. */
+.acoes-container {
+    position: relative;
+    display: inline-block;
 }
 
-/* 10. ACESSIBILIDADE */
-:where(a,button,select):focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.busca input:focus-visible{outline:0}          /* o anel de foco do campo é o .busca:focus-within */
-.tabela-foto:focus-visible{outline-offset:3px}
+/* Botão que abre e fecha as opções do anúncio. */
+.btn-acoes-toggle {
+    display: grid;
+    place-items: center;
 
-@media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
+    width: 38px;
+    height: 38px;
+    cursor: pointer;
+
+    color: #ccc;
+    background: rgba(255,255,255,.05);
+
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 10px;
+
+    transition:
+        background .2s,
+        border-color .2s,
+        color .2s;
 }
+
+/*
+ * Destaca o botão durante o hover ou enquanto o menu
+ * está identificado como aberto por aria-expanded.
+ */
+.btn-acoes-toggle:hover,
+.btn-acoes-toggle[aria-expanded="true"] {
+    background: var(--red);
+    border-color: var(--red);
+    color: #fff;
+}
+
+/* Menu inicialmente oculto, alinhado à direita do botão. */
+.menu-dropdown {
+    position: absolute;
+    right: 0;
+    top: 46px;
+    z-index: 999;
+
+    display: none;
+    width: 200px;
+    overflow: hidden;
+    text-align: left;
+
+    background: #1a1a1e;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: var(--r-md);
+
+    box-shadow: 0 14px 34px rgba(0,0,0,.8);
+    animation: menu .18s ease;
+}
+
+/* Exibe o menu quando recebe a classe ativo. */
+.menu-dropdown.ativo {
+    display: block;
+}
+
+/*
+ * Abre o menu acima do botão.
+ * A aplicação pode usar essa classe quando faltar espaço abaixo.
+ */
+.menu-dropdown.acima {
+    top: auto;
+    bottom: 46px;
+}
+
+/* Entrada suave do menu suspenso. */
+@keyframes menu {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Opções que ocupam toda a largura do menu. */
+.menu-dropdown button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 12px 16px;
+
+    font: inherit;
+    font-size: .9rem;
+    color: #ddd;
+
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    transition:
+        background .2s,
+        color .2s;
+}
+
+.menu-dropdown button:hover {
+    background: rgba(255,255,255,.06);
+    color: #fff;
+}
+
+/* Realce específico da opção de excluir. */
+.menu-dropdown .btn-excluir-opt:hover {
+    background: rgba(229,9,20,.15);
+    color: #ff5c5c;
+}
+
+/* Separador entre grupos de opções. */
+.menu-dropdown hr {
+    margin: 4px 0;
+    border: 0;
+    border-top: 1px solid rgba(255,255,255,.08);
+}
+
+
+/* ==========================================================
+   13. LIGHTBOX — VISUALIZAÇÃO AMPLIADA DA FOTO
+   ========================================================== */
+
+/* Camada que cobre a janela e centraliza a imagem ampliada. */
+.modal-imagem-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0,0,0,.88);
+
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+
+    /* Começa invisível até receber a classe ativo. */
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity .3s,
+        visibility .3s;
+}
+
+.modal-imagem-overlay.ativo {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Contêiner da imagem e do botão de fechamento. */
+.modal-imagem-conteudo {
+    position: relative;
+    max-width: 90%;
+    max-height: 85%;
+
+    transform: scale(.92);
+
+    transition:
+        transform .3s
+        cubic-bezier(.16,1,.3,1);
+}
+
+/* Retorna o conteúdo ao tamanho normal ao abrir o modal. */
+.modal-imagem-overlay.ativo .modal-imagem-conteudo {
+    transform: none;
+}
+
+/* Exibe a foto inteira dentro dos limites da janela. */
+.modal-imagem-conteudo img {
+    display: block;
+    max-width: 100%;
+    max-height: 80vh;
+    object-fit: contain;
+
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 14px;
+
+    box-shadow: 0 25px 50px rgba(0,0,0,.9);
+}
+
+/* Botão de fechamento posicionado acima da foto. */
+.modal-fechar {
+    position: absolute;
+    top: -46px;
+    right: 0;
+
+    padding: 0 4px;
+    font-size: 2.2rem;
+    line-height: 1;
+    color: #fff;
+
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    transition: color .2s;
+}
+
+.modal-fechar:hover {
+    color: var(--red);
+}
+
+
+/* ==========================================================
+   14. NOTIFICAÇÕES TEMPORÁRIAS
+   ========================================================== */
+
+/* Mensagem centralizada na parte inferior da janela. */
+.toast {
+    position: fixed;
+    left: 50%;
+
+    /* Respeita a área segura inferior do dispositivo. */
+    bottom: max(
+        28px,
+        calc(env(safe-area-inset-bottom) + 16px)
+    );
+
+    z-index: 10000;
+
+    max-width: calc(100vw - 32px);
+    padding: 12px 22px;
+
+    text-align: center;
+    font-weight: 600;
+
+    background: #1f1f1f;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r-md);
+
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%,20px);
+
+    transition:
+        opacity .3s,
+        transform .3s;
+}
+
+/* Revela a notificação quando recebe a classe on. */
+.toast.on {
+    opacity: 1;
+    transform: translate(-50%,0);
+}
+
+/* Identifica mensagens de erro. */
+.toast.erro {
+    border-color: var(--red);
+    color: #ff6b6b;
+}
+
+/* Identifica mensagens de sucesso. */
+.toast.ok {
+    border-color: var(--ok);
+    color: var(--ok);
+}
+
+
+/* ==========================================================
+   15. EFEITOS EM DISPOSITIVOS COM HOVER
+   ========================================================== */
+
+@media (hover:hover) {
+    /* Realça os indicadores quando o ponteiro passa sobre eles. */
+    .card-resumo:hover {
+        border-color: #3a3a3a;
+        transform: translateY(-2px);
+    }
+
+    /* Destaca a linha da tabela sob o ponteiro. */
+    tbody tr:hover td {
+        background: #191919;
+    }
+}
+
+
+/* ==========================================================
+   16. RESPONSIVIDADE — ATÉ 1000 PX
+   ========================================================== */
+
+@media (max-width:1000px) {
+    /* Reduz as margens laterais respeitando as áreas seguras. */
+    .header {
+        padding-left: max(24px,env(safe-area-inset-left));
+        padding-right: max(24px,env(safe-area-inset-right));
+    }
+
+    /* Compacta as células para aproveitar melhor a largura. */
+    th,
+    td {
+        padding: 12px 14px;
+    }
+
+    .titulo-secao {
+        padding: 24px 26px;
+    }
+}
+
+
+/* ==========================================================
+   17. RESPONSIVIDADE — ATÉ 820 PX
+   A tabela passa a ser apresentada como uma lista de cards.
+   ========================================================== */
+
+@media (max-width:820px) {
+    .header {
+        padding:
+            12px
+            max(16px,env(safe-area-inset-right))
+            12px
+            max(16px,env(safe-area-inset-left));
+    }
+
+    .header h1 {
+        font-size: 1.35rem;
+    }
+
+    .nav-menu {
+        gap: 8px;
+    }
+
+    .nav-menu a {
+        padding: 10px 12px;
+    }
+
+    /* Oculta os textos envolvidos por span nos atalhos. */
+    .nav-menu a span {
+        display: none;
+    }
+
+    .container {
+        padding: 24px 16px 48px;
+    }
+
+    .titulo-secao {
+        padding: 22px;
+    }
+
+    .titulo-secao h2 {
+        font-size: 1.3rem;
+    }
+
+    /* Empilha os indicadores. */
+    .resumo {
+        grid-template-columns: 1fr;
+    }
+
+    /* Coloca busca e ordenação em linhas separadas. */
+    .ferramentas {
+        flex-direction: column;
+    }
+
+    select {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    /* Retira a moldura única da tabela. */
+    .tabela-container {
+        background: none;
+        border: 0;
+        box-shadow: none;
+    }
+
+    /* Altera a apresentação visual dos elementos da tabela. */
+    table,
+    tbody,
+    tr,
+    td {
+        display: block;
+        width: 100%;
+    }
+
+    /* Oculta o cabeçalho tradicional das colunas. */
+    thead {
+        display: none;
+    }
+
+    /* Cada linha passa a formar um card com três colunas. */
+    tbody tr {
+        position: relative;
+
+        display: grid;
+        grid-template-columns: 96px 1fr auto;
+        gap: 6px 14px;
+
+        margin-bottom: 12px;
+        padding: 14px;
+
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--r-lg);
+    }
+
+    /* Evita aplicar o fundo de hover às células separadamente. */
+    tbody tr:hover td {
+        background: none;
+    }
+
+    td {
+        width: auto;
+        padding: 0;
+        border: 0;
+    }
+
+    /* A foto ocupa as três primeiras linhas do card. */
+    td.c-foto {
+        grid-row: 1/4;
+    }
+
+    /* Nome e informações do veículo ficam na coluna central. */
+    td.c-veic {
+        grid-column: 2;
+    }
+
+    /* O botão de ações fica no canto superior direito. */
+    td.acoes {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    /* Oculta a célula específica do ano nessa apresentação. */
+    td.c-ano {
+        display: none;
+    }
+
+    td.c-preco {
+        grid-column: 2;
+    }
+
+    /* Posiciona o status abaixo do botão de ações. */
+    td.c-status {
+        grid-column: 3;
+        grid-row: 2;
+
+        align-self: center;
+        justify-self: end;
+    }
+
+    /* Faz as visualizações ocuparem as duas últimas colunas. */
+    td.c-views {
+        grid-column: 2/4;
+    }
+
+    /* Amplia a miniatura no formato de card. */
+    .tabela-foto,
+    .sem-foto {
+        width: 96px;
+        height: 72px;
+    }
+
+    /* Aumenta a área de toque do botão de ações. */
+    .btn-acoes-toggle {
+        width: 44px;
+        height: 44px;
+    }
+
+    /* Estados de vazio e erro ocupam o card inteiro. */
+    tbody tr:has(.estado) {
+        display: block;
+    }
+
+    .estado {
+        grid-column: 1/-1;
+    }
+
+    /* Empilha as barras de carregamento. */
+    tbody tr.sk {
+        display: block;
+    }
+
+    /* Mantém somente as três primeiras células do skeleton. */
+    tbody tr.sk td:nth-child(n+4) {
+        display: none;
+    }
+
+    tbody tr.sk td + td {
+        margin-top: 10px;
+    }
+}
+
+
+/* ==========================================================
+   18. RESPONSIVIDADE — ATÉ 420 PX
+   ========================================================== */
+
+@media (max-width:420px) {
+    /* Compacta as colunas e o preenchimento dos cards. */
+    tbody tr {
+        grid-template-columns: 84px 1fr auto;
+        gap: 6px 12px;
+        padding: 12px;
+    }
+
+    .tabela-foto,
+    .sem-foto {
+        width: 84px;
+        height: 64px;
+    }
+
+    .card-resumo {
+        padding: 16px 18px;
+    }
+}
+
+
+/* ==========================================================
+   19. ACESSIBILIDADE
+   ========================================================== */
+
+/* Mantém o foco visível em links, botões e seletores. */
+:where(a,button,select):focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+}
+
+/* A busca utiliza o anel aplicado por .busca:focus-within. */
+.busca input:focus-visible {
+    outline: 0;
+}
+
+/* Afasta o contorno de foco da borda da miniatura. */
+.tabela-foto:focus-visible {
+    outline-offset: 3px;
+}
+
+/* Respeita a preferência do dispositivo por menos movimento. */
+@media (prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ==========================================================
+   FIM DA PARTE 2 DE 2 — ARQUIVO ENCERRADO
+   ========================================================== */

@@ -68,6 +68,7 @@
         { delay: 210, vol: 0.30, rate: 0.88, skip: 0.57 }
     ];
 
+    // O JavaScript avança as etapas e o CSS reage aos estados e classes do elemento da abertura.
     const setState = s => { intro.dataset.state = s; };
     const cls = c => intro.classList.add(c);
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -75,6 +76,7 @@
     const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     const easeOut = t => 1 - Math.pow(1 - t, 3);
 
+    // t0 marca o início da abertura, last guarda o quadro anterior e clock acompanha o quadro atual.
     let raf = 0, t0 = null, last = 0, clock = 0, fadeRaf = 0;
     let phase = 'INITIAL';
     let leaving = false, cleaned = false, redirTimer = 0, resizeQueued = false;
@@ -890,7 +892,9 @@
     }
 
     function runVideo(now, t) {
+        // Se o vídeo demorar a iniciar, usa uma imagem estática para manter a sequência em andamento.
         if (!fb && !vPlaying) { if (t > VID.startTimeout) useFallback(now); return; }
+        // currentTime vem em segundos. Com a imagem estática, o relógio da animação assume a contagem.
         const vt = fb ? now - fbStart : video.currentTime * 1000;
         if (!midDone && vt >= dur * MID_AT) strikeMid();
         if (!geoDone && !fb && now - geoAt > 250) {
@@ -909,6 +913,7 @@
     }
 
     function runStorm(now) {
+        // Os índices avançam após cada evento para que o mesmo efeito não seja disparado em vários quadros.
         const st = now - stormT0;
         while (nextStorm < STORM_EV.length) {
             const e = STORM_EV[nextStorm];
@@ -931,6 +936,7 @@
         raf = requestAnimationFrame(frame);
         if (t0 === null) { t0 = now; last = now; }
         clock = now;
+        // Limita o avanço dos efeitos a 50 ms por quadro para evitar saltos após uma pausa na renderização.
         const t = now - t0, dt = Math.min(.05, (now - last) / 1000);
         last = now;
 
@@ -971,6 +977,7 @@
     }
 
     function cleanup() {
+        // Encerra os quadros e temporizadores pendentes e libera os recursos usados pela abertura.
         if (cleaned) return;
         cleaned = true;
         cancelAnimationFrame(raf);
@@ -1003,6 +1010,7 @@
         initAudio();
         raf = requestAnimationFrame(frame);
 
+        // Estas funções locais atendem ao clique do botão. O término natural usa as funções externas.
         function skipIntro() { 
     leave(true); // O parâmetro 'true' acelera o processo e o fade para pular instantaneamente
 }
@@ -1027,6 +1035,7 @@ function finishIntro() {
 }
     }
 
+    // Aguarda as fontes para medir a marca, com limite de 700 ms para iniciar a abertura.
     const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
     Promise.race([fontsReady, new Promise(r => setTimeout(r, 700))]).then(initIntro);
 

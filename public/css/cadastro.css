@@ -1,121 +1,207 @@
-/* ==========================================
-   VARIÁVEIS GERAIS (Fácil Manutenção)
-========================================== */
+/* ==========================================================
+   MOTORFLEX — PÁGINA DE CADASTRO
+
+   Organização:
+   1. Variáveis gerais
+   2. Configurações básicas
+   3. Contêiner e cartão
+   4. Cabeçalho
+   5. Formulário
+   6. Campo de senha
+   7. Campos da empresa
+   8. Botão de cadastro
+   9. Link de login
+   10. Responsividade
+   11. Botão voltar
+   12. Erros de validação
+   ========================================================== */
+
+
+/* ==========================================================
+   1. VARIÁVEIS GERAIS
+   ========================================================== */
+
+/*
+ * Centraliza valores reutilizados na página.
+ * Uma alteração aqui atualiza todos os elementos
+ * que utilizam a variável correspondente.
+ */
 :root {
+    /* Cor principal e sua variação para interação. */
     --primary: #e50914;
     --primary-hover: #b80710;
-    
+
+    /* Tons utilizados no fundo em gradiente. */
     --bg-grad-1: #080808;
     --bg-grad-2: #161616;
     --bg-grad-3: #242424;
+
+    /* Fundos do cartão e dos campos. */
     --card-bg: #141414;
     --input-bg: #0d0d0d;
-    
+
+    /* Borda padrão e destaque dos campos em foco. */
     --border-color: #333333;
     --border-focus-ring: rgba(229, 9, 20, 0.2);
-    
+
+    /* Cores dos textos e das mensagens de erro. */
     --text-main: #ffffff;
     --text-muted: #c7c7c7;
     --error-color: #ff4d4d;
-    
+
+    /* Arredondamento dos campos e do cartão. */
     --radius-sm: 10px;
     --radius-lg: 22px;
-    
+
+    /* Duração e aceleração das transições. */
     --transition-fast: 0.2s ease;
     --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* ==========================================
-   RESET & CONFIGURAÇÕES GERAIS
-========================================== */
+
+/* ==========================================================
+   2. CONFIGURAÇÕES BÁSICAS
+   ========================================================== */
+
+/*
+ * Remove os espaços padrão do navegador.
+ * border-box inclui borda e preenchimento na largura definida.
+ */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/*
+ * Informa ao navegador que a página utiliza um tema escuro.
+ * Elementos nativos compatíveis podem acompanhar esse tema.
+ */
 html {
-    /* Força barras de rolagem e elementos nativos (como o <select>) a ficarem escuros */
-    color-scheme: dark; 
+    color-scheme: dark;
 }
 
+/* Define a aparência geral da página. */
 body {
-    /* Fontes nativas para maior performance */
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    /* Utiliza fontes disponíveis no dispositivo. */
+    font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        Roboto,
+        sans-serif;
+
+    /* Ocupa pelo menos toda a altura da janela. */
     min-height: 100vh;
-    background: linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2), var(--bg-grad-3));
+
+    /* Cria o fundo com três tons escuros. */
+    background: linear-gradient(
+        135deg,
+        var(--bg-grad-1),
+        var(--bg-grad-2),
+        var(--bg-grad-3)
+    );
+
     color: var(--text-main);
+
+    /* Espaçamento vertical entre as linhas de texto. */
     line-height: 1.5;
 }
 
-/* ==========================================
-   CONTAINER
-========================================== */
+
+/* ==========================================================
+   3. CONTÊINER E CARTÃO DE CADASTRO
+   ========================================================== */
+
+/*
+ * Centraliza o cartão na horizontal e na vertical.
+ * O preenchimento mantém distância das bordas da tela.
+ */
 .container {
     width: 100%;
     min-height: 100vh;
     padding: 40px 20px;
+
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-/* ==========================================
-   CARD CADASTRO
-========================================== */
+/* Área principal que contém o formulário. */
 .card-cadastro {
     width: 100%;
     max-width: 850px;
+
     background: var(--card-bg);
     border-radius: var(--radius-lg);
     padding: 40px;
-    border: 1px solid rgba(255, 255, 255, 0.05); /* Borda mais sutil */
-    /* Sombra mais elegante e difusa */
+
+    /* Borda clara com baixa opacidade. */
+    border: 1px solid rgba(255, 255, 255, 0.05);
+
+    /* Sombra vermelha suave ao redor do cartão. */
     box-shadow: 0 15px 50px rgba(229, 9, 20, 0.12);
 }
 
-/* ==========================================
-   TOPO
-========================================== */
+
+/* ==========================================================
+   4. CABEÇALHO DO FORMULÁRIO
+   ========================================================== */
+
+/* Centraliza o título e o texto introdutório. */
 .topo {
     text-align: center;
     margin-bottom: 35px;
 }
 
+/* Título principal do cartão. */
 .topo h1 {
-    /* Tipografia fluida: ajusta o tamanho dependendo da tela */
+    /*
+     * Ajusta o tamanho conforme a largura da tela,
+     * respeitando os limites mínimo e máximo.
+     */
     font-size: clamp(1.8rem, 4vw, 2.4rem);
+
     margin-bottom: 8px;
     font-weight: 700;
     letter-spacing: -0.5px;
 }
 
+/* Destaca em vermelho os spans dentro do cabeçalho. */
 .topo span {
     color: var(--primary);
 }
 
+/* Texto complementar abaixo do título. */
 .topo p {
     color: var(--text-muted);
     font-size: 0.95rem;
 }
 
-/* ==========================================
-   GRID DO FORMULÁRIO
-========================================== */
+
+/* ==========================================================
+   5. ORGANIZAÇÃO E CAMPOS DO FORMULÁRIO
+   ========================================================== */
+
+/*
+ * Distribui os campos em duas colunas de mesma largura.
+ * O primeiro valor de gap controla as linhas;
+ * o segundo controla as colunas.
+ */
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 20px 24px;
 }
 
-/* ==========================================
-   GRUPOS DE INPUT
-========================================== */
+/* Organiza rótulo, campo e mensagem de erro verticalmente. */
 .grupo {
     display: flex;
     flex-direction: column;
 }
 
+/* Rótulos que identificam os campos. */
 .grupo label {
     margin-bottom: 8px;
     font-size: 0.9rem;
@@ -123,149 +209,211 @@ body {
     color: #e0e0e0;
 }
 
-/* INPUTS & SELECTS */
+/* Aparência compartilhada pelos inputs e seletores. */
 .grupo input,
 .grupo select {
-    height: 48px; /* Ligeiramente mais alto para melhor toque no celular */
+    height: 48px;
     padding: 0 14px;
+
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-color);
+
     background: var(--input-bg);
     color: var(--text-main);
+
     font-size: 1rem;
-    outline: none;
-    transition: all var(--transition-fast);
     font-family: inherit;
+
+    /*
+     * Remove o contorno padrão.
+     * O destaque de foco é definido na regra seguinte.
+     */
+    outline: none;
+
+    transition: all var(--transition-fast);
 }
 
-/* Foco Acessível e Moderno */
+/* Destaca o campo que está recebendo interação. */
 .grupo input:focus,
 .grupo select:focus {
     border-color: var(--primary);
     background: #1a1a1a;
+
+    /* Anel externo para indicar o foco. */
     box-shadow: 0 0 0 3px var(--border-focus-ring);
 }
 
-/* ERROS */
+/*
+ * Mensagens de validação abaixo dos campos.
+ * A altura mínima reserva espaço mesmo quando não há texto.
+ */
 .grupo small {
     margin-top: 6px;
+
     color: var(--error-color);
     font-size: 0.8rem;
-    min-height: 16px;
     font-weight: 500;
+
+    min-height: 16px;
 }
 
-/* ==========================================
-   ÁREA DA SENHA
-========================================== */
+
+/* ==========================================================
+   6. CAMPO DE SENHA E BOTÃO DE VISIBILIDADE
+   ========================================================== */
+
+/* Mantém o campo e o botão de senha na mesma linha. */
 .senha-area {
     display: flex;
     gap: 10px;
     width: 100%;
 }
 
+/* O input ocupa o espaço disponível ao lado do botão. */
 .senha-area input {
     flex: 1;
-    min-width: 0; /* Evita quebra de layout no flexbox */
+
+    /* Permite que o campo encolha sem ultrapassar o contêiner. */
+    min-width: 0;
 }
 
+/*
+ * Estiliza o botão de mostrar ou ocultar senha.
+ * A troca de visibilidade é realizada pelo JavaScript.
+ */
 .senha-area button {
     width: 85px;
     min-width: 85px;
     height: 48px;
+
     border: none;
     border-radius: var(--radius-sm);
+
     background: var(--primary);
     color: var(--text-main);
+
     font-weight: 600;
     cursor: pointer;
+
     transition: all var(--transition-fast);
 }
 
+/* Escurece o botão quando o ponteiro passa sobre ele. */
 .senha-area button:hover {
     background: var(--primary-hover);
 }
 
+/* Produz um efeito de pressão durante o clique. */
 .senha-area button:active {
-    transform: scale(0.95); /* Efeito de clique */
+    transform: scale(0.95);
 }
 
-/* ==========================================
-   EMPRESA
-========================================== */
+
+/* ==========================================================
+   7. CAMPOS EXCLUSIVOS DA EMPRESA
+   ========================================================== */
+
+/*
+ * Começam ocultos.
+ * O JavaScript deve controlar a exibição conforme o tipo de conta.
+ *
+ * Quando exibido dentro do grid, o bloco ocupa todas as colunas.
+ */
 .empresa-campos {
     display: none;
-    grid-column: 1 / -1; /* Ocupa toda a linha no grid */
+    grid-column: 1 / -1;
 }
 
-/* ==========================================
-   BOTÃO CADASTRAR
-========================================== */
+
+/* ==========================================================
+   8. BOTÃO CADASTRAR
+   ========================================================== */
+
+/* Botão principal de envio do formulário. */
 .btn-cadastrar {
     width: 100%;
     height: 52px;
     margin-top: 30px;
+
     border: none;
     border-radius: 12px;
+
     background: var(--primary);
     color: var(--text-main);
+
     font-size: 1.05rem;
     font-weight: 700;
+
     cursor: pointer;
     transition: all var(--transition-normal);
 }
 
+/* Destaca o botão com mudança de cor, elevação e sombra. */
 .btn-cadastrar:hover {
     background: var(--primary-hover);
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(229, 9, 20, 0.3);
 }
 
+/* Retorna o botão à posição original e reduz sua escala no clique. */
 .btn-cadastrar:active {
     transform: translateY(0) scale(0.98);
 }
 
-/* ==========================================
-   LINK LOGIN
-========================================== */
+
+/* ==========================================================
+   9. LINK PARA A PÁGINA DE LOGIN
+   ========================================================== */
+
+/* Texto exibido abaixo do botão de cadastro. */
 .login-link {
     margin-top: 25px;
+
     text-align: center;
     color: var(--text-muted);
     font-size: 0.95rem;
 }
 
+/* Destaca o link de acesso à conta existente. */
 .login-link a {
     color: var(--primary);
     text-decoration: none;
     font-weight: 600;
+
     transition: color var(--transition-fast);
 }
 
+/* Adiciona sublinhado durante a interação com o ponteiro. */
 .login-link a:hover {
     color: var(--primary-hover);
     text-decoration: underline;
 }
 
-/* ==========================================
-   RESPONSIVO
-========================================== */
+
+/* ==========================================================
+   10. RESPONSIVIDADE DO FORMULÁRIO
+   ========================================================== */
+
+/* Ajustes para tablets e telas com até 768 pixels de largura. */
 @media (max-width: 768px) {
     .card-cadastro {
         max-width: 550px;
         padding: 35px 25px;
     }
 
+    /* Distribui os campos em uma única coluna. */
     .form-grid {
-        grid-template-columns: 1fr; /* Colapsa para 1 coluna */
+        grid-template-columns: 1fr;
         gap: 16px;
     }
 
+    /* Posiciona os campos empresariais na única coluna disponível. */
     .empresa-campos {
-        grid-column: 1; /* Ajuste seguro para 1 coluna */
+        grid-column: 1;
     }
 }
 
+/* Reduz os espaços laterais em celulares menores. */
 @media (max-width: 480px) {
     .container {
         padding: 20px 15px;
@@ -276,62 +424,94 @@ body {
     }
 }
 
-/* ==========================================
-   BOTÃO VOLTAR
-========================================== */
+
+/* ==========================================================
+   11. BOTÃO VOLTAR
+   ========================================================== */
+
+/*
+ * Mantém o botão no canto superior esquerdo da janela.
+ * O z-index alto o coloca acima dos elementos com menor prioridade
+ * dentro dos contextos de empilhamento correspondentes.
+ */
 .btn-voltar-topo {
-    position: fixed; /* Fixa no canto da tela */
+    position: fixed;
     top: 20px;
     left: 20px;
-    
+
+    /* Alinha ícone e texto horizontalmente. */
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    
+
     background: #1a1a1a;
+
+    /* Utiliza branco caso a variável não esteja disponível. */
     color: var(--text-main, #ffffff);
-    
+
     padding: 10px 16px;
+
     border-radius: 8px;
     border: 1px solid #333;
-    
+
     text-decoration: none;
     font-weight: 500;
     font-size: 0.95rem;
-    
+
     transition: all 0.3s ease;
-    z-index: 1000; /* Garante que fique por cima de tudo */
+    z-index: 1000;
 }
 
+/* Destaca o botão e desloca-o levemente para a esquerda. */
 .btn-voltar-topo:hover {
     background: var(--primary, #e50914);
     border-color: var(--primary, #e50914);
-    transform: translateX(-4px); /* Animação sutil de voltar */
+
+    transform: translateX(-4px);
     box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3);
 }
 
+/* Aplica o efeito de pressão durante o clique. */
 .btn-voltar-topo:active {
     transform: translateX(0) scale(0.95);
 }
 
-/* Esconder o botão em telas muito pequenas (opcional) */
+/*
+ * Ajusta posição e tamanho em telas pequenas.
+ * Esta regra mantém o botão visível.
+ */
 @media (max-width: 480px) {
     .btn-voltar-topo {
         top: 15px;
         left: 15px;
+
         padding: 8px 12px;
         font-size: 0.85rem;
     }
 }
 
+
+/* ==========================================================
+   12. ERROS DE VALIDAÇÃO
+   ========================================================== */
+
+/*
+ * Aparência específica da mensagem de erro do e-mail.
+ * Por utilizar um ID, esta regra pode prevalecer sobre
+ * propriedades equivalentes definidas em .grupo small.
+ */
 #erroEmail {
-    color: #e50914; /* Cor vermelha do seu tema */
+    color: #e50914;
     font-size: 12px;
     margin-top: 4px;
     display: block;
 }
 
-/* Opcional para destacar a borda do input */
+/*
+ * Classe aplicada pelo JavaScript aos campos inválidos.
+ * !important prioriza a borda vermelha sobre as regras comuns,
+ * incluindo a cor de borda definida no foco.
+ */
 .input-erro {
     border-color: #e50914 !important;
 }

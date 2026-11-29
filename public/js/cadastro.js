@@ -1,3 +1,4 @@
+// Aguarda o HTML estar disponível antes de buscar os campos e registrar os eventos.
 document.addEventListener("DOMContentLoaded", () => {
     // --- TRAVA DE SEGURANÇA: Se já estiver logado, impede visualizar a tela de cadastro ---
     const usuarioLogado = localStorage.getItem("usuario");
@@ -15,10 +16,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
         } catch (e) {
+            // Descarta o valor salvo quando ele não pode ser interpretado como JSON.
             localStorage.removeItem("usuario");
         }
     }
 
+    // Referências ao formulário e aos campos preenchidos por todos os tipos de conta.
     const formCadastro = document.getElementById("formCadastro");
     const nome = document.getElementById("nome");
     const sobrenome = document.getElementById("sobrenome");
@@ -27,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const tipo = document.getElementById("tipo"); 
     const cpf = document.getElementById("cpf");
 
+    // Dados adicionais usados no cadastro de uma empresa.
     const nomeEmpresa = document.getElementById("nomeEmpresa");
     const cnpj = document.getElementById("cnpj");
     const razaoSocial = document.getElementById("razaoSocial");
@@ -39,6 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnSenha = document.getElementById("btnSenha"); 
     const btnCadastrar = document.getElementById("btnCadastrar"); 
 
+    // Elementos que exibem as mensagens de validação junto aos campos.
     const erroNome = document.getElementById("erroNome");
     const erroSobrenome = document.getElementById("erroSobrenome");
     const erroEmail = document.getElementById("erroEmail");
@@ -53,6 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const camposEmpresa = document.querySelectorAll(".empresa-campos");
 
     // --- MÁSCARAS E HIGIENIZAÇÃO ---
+    // Remove caracteres que não são dígitos e limita o tamanho durante a digitação.
     if (cpf) {
         cpf.addEventListener("input", () => {
             cpf.value = cpf.value.replace(/\D/g, "").slice(0, 11);
@@ -71,6 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Mostra os campos empresariais ou limpa seus valores ao trocar para outro tipo de conta.
     if (tipo) {
         tipo.addEventListener("change", () => {
             if (tipo.value === "empresa") {
@@ -86,6 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Alterna a visibilidade da senha e atualiza o texto do botão.
     if (btnSenha && senha) {
         btnSenha.addEventListener("click", () => {
             if (senha.type === "password") {
@@ -100,9 +108,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (formCadastro) {
         formCadastro.addEventListener("submit", async (event) => {
+            // Trata o envio pelo JavaScript e apaga as mensagens da tentativa anterior.
             event.preventDefault();
             limparErros();
 
+            // Acumula os erros para mostrar todos os campos que precisam de correção.
             let valido = true;
 
             if (nome.value.trim() === "") {
@@ -136,6 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 valido = false;
             }
 
+            // Confere o preenchimento e o tamanho do CPF informado.
             if (cpf.value.trim() === "") {
                 erroCpf.textContent = "Digite seu CPF.";
                 valido = false;
@@ -144,6 +155,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 valido = false;
             }
 
+            // Nome da empresa e CNPJ são exigidos quando a conta selecionada é empresarial.
             if (tipo.value === "empresa") {
                 if (nomeEmpresa.value.trim() === "") {
                     erroEmpresa.textContent = "Digite o nome da empresa.";
@@ -174,11 +186,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 valido = false;
             }
 
+            // Interrompe o envio caso alguma validação tenha falhado.
             if (!valido) return;
             
+            // Desabilita o botão enquanto a requisição aguarda uma resposta.
             btnCadastrar.textContent = "Cadastrando...";
             btnCadastrar.disabled = true;
 
+            // Monta o JSON da API, normaliza o e-mail e envia null nos dados empresariais de outras contas.
             const dados = {
                 nome: nome.value.trim(),
                 sobrenome: sobrenome.value.trim(),
@@ -195,6 +210,7 @@ document.addEventListener("DOMContentLoaded", () => {
             };
 
             try {
+                // Envia os dados ao servidor para processar o cadastro.
                 const resposta = await fetch("/api/usuarios/cadastro", {
                     method: "POST", 
                     headers: { "Content-Type": "application/json" },
@@ -203,6 +219,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const data = await resposta.json();
 
+                // A propriedade sucesso da resposta define qual mensagem será exibida.
                 if (!data.sucesso) {
                     Swal.fire({
                         icon: 'error',
@@ -223,11 +240,13 @@ document.addEventListener("DOMContentLoaded", () => {
                         confirmButtonColor: '#ff0000',
                         confirmButtonText: 'Entrar'
                     }).then(() => {
+                        // Abre o login depois que o usuário confirma a mensagem de sucesso.
                         window.location.replace("/pages/login.html");
                     });
                 }
 
             } catch (erro) {
+                // Trata falhas na requisição ou na leitura da resposta.
                 console.error("Erro:", erro);
                 Swal.fire({
                     icon: 'error',
@@ -238,12 +257,14 @@ document.addEventListener("DOMContentLoaded", () => {
                     confirmButtonColor: '#ff0000'
                 });
             } finally {
+                // Restaura o botão após o término da tentativa de cadastro.
                 btnCadastrar.textContent = "Cadastrar";
                 btnCadastrar.disabled = false;
             }
         });
     }
 
+    // Limpa as mensagens dos elementos de erro disponíveis na página.
     function limparErros() {
         if (erroNome) erroNome.textContent = "";
         if (erroSobrenome) erroSobrenome.textContent = "";
@@ -257,6 +278,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (erroConfirmar) erroConfirmar.textContent = "";
     }
 
+    // Aceita o formato de e-mail com os domínios finais listados na expressão regular.
     function validarEmail(email) {
         const regex = /^[^\s@]+@[^\s@]+\.(com|com\.br|net|org|edu|gov|br)$/i;
         return regex.test(email);

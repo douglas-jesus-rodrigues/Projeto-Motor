@@ -1,218 +1,740 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!-- Permite exibir acentos e caracteres especiais. -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MotorFlex - Detalhes do Veículo</title>
-    <link rel="icon" href="/imagens/favicon.ico">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="/css/detalhes-veiculo.css">
-</head>
-<body>
 
-    <!-- HEADER DO SITE -->
+    <!-- Adapta a página à largura do dispositivo. -->
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>MotorFlex - Detalhes do Veículo</title>
+
+    <!-- Ícone da aba do navegador. -->
+    <link
+        rel="icon"
+        href="/imagens/favicon.ico"
+        type="image/x-icon"
+    >
+
+    <!-- Biblioteca dos ícones utilizados na página. -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    >
+
+    <!-- Estilos da galeria, informações, botões e modais. -->
+    <link
+        rel="stylesheet"
+        href="/css/detalhes-veiculo.css"
+    >
+</head>
+
+<body>
+    <!-- ==========================================================
+         1. CABEÇALHO
+         ========================================================== -->
+
     <header class="header">
-        <a href="/pages/index.html" class="logo" aria-label="MotorFlex - início">
+        <!-- Mantida a estrutura da marca para preservar o CSS. -->
+        <a
+            href="/pages/index.html"
+            class="logo"
+            aria-label="MotorFlex - início"
+        >
             <h1>Motor<span>Flex</span></h1>
         </a>
-        <nav class="nav-menu">
-            <a href="javascript:history.back()"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
-            <a href="/pages/catalogo.html"><i class="fa-solid fa-car"></i> Catálogo</a>
+
+        <nav
+            class="nav-menu"
+            aria-label="Navegação principal"
+        >
+            <!-- Mantém o retorno à página anterior do histórico. -->
+            <a href="javascript:history.back()">
+                <i
+                    class="fa-solid fa-arrow-left"
+                    aria-hidden="true"
+                ></i>
+                Voltar
+            </a>
+
+            <a href="/pages/catalogo.html">
+                <i
+                    class="fa-solid fa-car"
+                    aria-hidden="true"
+                ></i>
+                Catálogo
+            </a>
         </nav>
     </header>
 
+
+    <!-- ==========================================================
+         2. CONTEÚDO PRINCIPAL
+         ========================================================== -->
+
     <main class="detalhes-container">
 
-        <!-- ESTADO DE CARREGAMENTO -->
-        <div id="loading" class="loading-state">
-            <i class="fa-solid fa-circle-notch fa-spin"></i>
+        <!-- Indicador inicial apresentado enquanto os dados chegam.
+             O JavaScript deve encerrá-lo tanto no sucesso quanto no erro. -->
+        <div
+            id="loading"
+            class="loading-state"
+            role="status"
+            aria-live="polite"
+        >
+            <i
+                class="fa-solid fa-circle-notch fa-spin"
+                aria-hidden="true"
+            ></i>
+
             <p>Carregando informações do veículo...</p>
         </div>
 
-        <!-- CONTEÚDO (oculto até carregar) -->
-        <div id="conteudoVeiculo" style="display: none;">
+        <!-- Mantido display: none para preservar o mecanismo
+             de exibição utilizado pelo JavaScript existente. -->
+        <div
+            id="conteudoVeiculo"
+            style="display: none;"
+        >
 
-            <!-- MIGALHAS DE PÃO -->
-            <nav class="breadcrumb" aria-label="Você está em">
-                <a href="/pages/catalogo.html">Catálogo</a>
-                <i class="fa-solid fa-chevron-right"></i>
-                <span id="breadcrumbAtual">Veículo</span>
+            <!-- Caminho de navegação até o anúncio atual. -->
+            <nav
+                class="breadcrumb"
+                aria-label="Você está em"
+            >
+                <a href="/pages/catalogo.html">
+                    Catálogo
+                </a>
+
+                <i
+                    class="fa-solid fa-chevron-right"
+                    aria-hidden="true"
+                ></i>
+
+                <!-- Atualizado com a identificação do veículo. -->
+                <span
+                    id="breadcrumbAtual"
+                    aria-current="page"
+                >
+                    Veículo
+                </span>
             </nav>
 
             <div class="conteudo-principal">
 
-                <!-- COLUNA ESQUERDA: FOTOS E DESCRIÇÃO -->
+                <!-- ==============================================
+                     3. COLUNA DE FOTOS E DESCRIÇÃO
+                     ============================================== -->
+
                 <div class="coluna-esquerda">
                     <div class="galeria-card">
-                        <div class="foto-principal-wrapper" id="fotoWrapper">
-                            <img id="fotoPrincipal" src="" alt="Foto do veículo">
 
-                            <button type="button" id="btnFavoritarDetalhe" class="btn-favoritar-detalhe" title="Favoritar veículo" aria-pressed="false">
-                                <i id="iconeFavorito" class="fa-regular fa-heart"></i>
+                        <!-- Referência utilizada pelo JavaScript
+                             para a interação de ampliação da foto. -->
+                        <div
+                            class="foto-principal-wrapper"
+                            id="fotoWrapper"
+                        >
+                            <!-- O JavaScript atribui o endereço da imagem.
+                                 O src vazio foi omitido para evitar
+                                 um endereço de imagem inválido. -->
+                            <img
+                                id="fotoPrincipal"
+                                alt="Foto do veículo"
+                            >
+
+                            <!-- aria-pressed deve acompanhar o estado
+                                 de favorito definido pelo JavaScript. -->
+                            <button
+                                type="button"
+                                id="btnFavoritarDetalhe"
+                                class="btn-favoritar-detalhe"
+                                title="Favoritar veículo"
+                                aria-label="Favoritar veículo"
+                                aria-pressed="false"
+                            >
+                                <i
+                                    id="iconeFavorito"
+                                    class="fa-regular fa-heart"
+                                    aria-hidden="true"
+                                ></i>
                             </button>
 
-                            <div class="zoom-badge"><i class="fa-solid fa-magnifying-glass-plus"></i> Clique para ampliar</div>
+                            <!-- Orientação visual da galeria. -->
+                            <div class="zoom-badge">
+                                <i
+                                    class="fa-solid fa-magnifying-glass-plus"
+                                    aria-hidden="true"
+                                ></i>
+                                Clique para ampliar
+                            </div>
                         </div>
 
-                        <!-- Miniaturas (só aparecem se o veículo tiver mais de uma foto) -->
-                        <div id="miniaturas" class="miniaturas" hidden></div>
+                        <!-- O JavaScript gera as miniaturas e remove
+                             hidden quando existirem outras fotos. -->
+                        <div
+                            id="miniaturas"
+                            class="miniaturas"
+                            hidden
+                        ></div>
                     </div>
 
+                    <!-- Descrição enviada pelo anunciante.
+                         O JavaScript deve inserir textos recebidos
+                         da API de forma segura, sem executar HTML. -->
                     <div class="info-card descricao-card">
-                        <h3><i class="fa-solid fa-align-left"></i> Descrição do Vendedor</h3>
-                        <p id="descricaoVeiculo">O proprietário não adicionou uma descrição detalhada para este veículo.</p>
+                        <h3>
+                            <i
+                                class="fa-solid fa-align-left"
+                                aria-hidden="true"
+                            ></i>
+                            Descrição do Vendedor
+                        </h3>
+
+                        <p id="descricaoVeiculo">
+                            O proprietário não adicionou uma descrição
+                            detalhada para este veículo.
+                        </p>
                     </div>
                 </div>
 
-                <!-- COLUNA DIREITA: PREÇO, FICHA TÉCNICA E CONTATO -->
+
+                <!-- ==============================================
+                     4. COLUNA DE INFORMAÇÕES E CONTATO
+                     ============================================== -->
+
                 <div class="coluna-direita">
 
+                    <!-- Identificação e preço do anúncio. -->
                     <div class="info-card header-anuncio-card">
-                        <span id="marcaModeloBadge" class="badge-marca">Marca / Modelo</span>
-                        <h1 id="tituloVeiculo">Nome do Veículo</h1>
-                        <p id="versaoVeiculo" class="versao-texto">Versão detalhada</p>
+                        <span
+                            id="marcaModeloBadge"
+                            class="badge-marca"
+                        >
+                            Marca / Modelo
+                        </span>
 
+                        <h1 id="tituloVeiculo">
+                            Nome do Veículo
+                        </h1>
+
+                        <p
+                            id="versaoVeiculo"
+                            class="versao-texto"
+                        >
+                            Versão detalhada
+                        </p>
+
+                        <!-- Resumo das características principais. -->
                         <div class="resumo-chips">
-                            <span class="chip-resumo"><i class="fa-solid fa-calendar-days"></i> <span id="chipAno">-</span></span>
-                            <span class="chip-resumo"><i class="fa-solid fa-road"></i> <span id="chipKm">-</span></span>
-                            <span class="chip-resumo" id="chipCombustivel"><span class="icones-comb" id="chipCombIcones"><i class="fa-solid fa-gas-pump"></i></span> <span id="chipComb">-</span></span>
+                            <span class="chip-resumo">
+                                <i
+                                    class="fa-solid fa-calendar-days"
+                                    aria-hidden="true"
+                                ></i>
+
+                                <span id="chipAno">-</span>
+                            </span>
+
+                            <span class="chip-resumo">
+                                <i
+                                    class="fa-solid fa-road"
+                                    aria-hidden="true"
+                                ></i>
+
+                                <span id="chipKm">-</span>
+                            </span>
+
+                            <span
+                                class="chip-resumo"
+                                id="chipCombustivel"
+                            >
+                                <!-- Permite variar os ícones conforme
+                                     o combustível informado pela API. -->
+                                <span
+                                    class="icones-comb"
+                                    id="chipCombIcones"
+                                    aria-hidden="true"
+                                >
+                                    <i class="fa-solid fa-gas-pump"></i>
+                                </span>
+
+                                <span id="chipComb">-</span>
+                            </span>
                         </div>
 
-                        <div class="preco-label">Preço</div>
-                        <div id="precoVeiculo" class="preco-destaque">R$ 0,00</div>
+                        <div class="preco-label">
+                            Preço
+                        </div>
+
+                        <div
+                            id="precoVeiculo"
+                            class="preco-destaque"
+                        >
+                            R$ 0,00
+                        </div>
                     </div>
 
-                    <!-- CARD DE CONTATO / PROPOSTA / GESTÃO (preenchido pelo JS) -->
-                    <div class="info-card contato-card" id="contatoCard"></div>
+                    <!-- Preenchido pelo detalhes-veiculo.js.
+
+                         Pode receber ações de contato, proposta
+                         ou gestão conforme o contexto do usuário.
+
+                         A autorização para editar ou excluir anúncios
+                         deve ser verificada também no servidor. -->
+                    <div
+                        class="info-card contato-card"
+                        id="contatoCard"
+                    ></div>
+
+
+                    <!-- ==========================================
+                         5. ESPECIFICAÇÕES TÉCNICAS
+                         ========================================== -->
 
                     <div class="info-card specs-card">
-                        <h3><i class="fa-solid fa-gauge-high"></i> Especificações Técnicas</h3>
+                        <h3>
+                            <i
+                                class="fa-solid fa-gauge-high"
+                                aria-hidden="true"
+                            ></i>
+                            Especificações Técnicas
+                        </h3>
+
                         <div class="specs-grid">
+
+                            <!-- Ano de fabricação e ano do modelo. -->
                             <div class="spec-item">
-                                <i class="fa-solid fa-calendar-days"></i>
+                                <i
+                                    class="fa-solid fa-calendar-days"
+                                    aria-hidden="true"
+                                ></i>
+
                                 <div>
-                                    <span class="spec-label">Ano Fab/Mod</span>
-                                    <span id="specAno" class="spec-value">-</span>
+                                    <span class="spec-label">
+                                        Ano Fab/Mod
+                                    </span>
+
+                                    <span
+                                        id="specAno"
+                                        class="spec-value"
+                                    >
+                                        -
+                                    </span>
                                 </div>
                             </div>
+
+                            <!-- Quilometragem anunciada. -->
                             <div class="spec-item">
-                                <i class="fa-solid fa-road"></i>
+                                <i
+                                    class="fa-solid fa-road"
+                                    aria-hidden="true"
+                                ></i>
+
                                 <div>
-                                    <span class="spec-label">Quilometragem</span>
-                                    <span id="specQuilometragem" class="spec-value">-</span>
+                                    <span class="spec-label">
+                                        Quilometragem
+                                    </span>
+
+                                    <span
+                                        id="specQuilometragem"
+                                        class="spec-value"
+                                    >
+                                        -
+                                    </span>
                                 </div>
                             </div>
+
+                            <!-- Tipo de combustível. -->
                             <div class="spec-item">
-                                <span class="icones-comb" id="specCombIcones"><i class="fa-solid fa-gas-pump"></i></span>
+                                <span
+                                    class="icones-comb"
+                                    id="specCombIcones"
+                                    aria-hidden="true"
+                                >
+                                    <i class="fa-solid fa-gas-pump"></i>
+                                </span>
+
                                 <div>
-                                    <span class="spec-label">Combustível</span>
-                                    <span id="specCombustivel" class="spec-value">-</span>
+                                    <span class="spec-label">
+                                        Combustível
+                                    </span>
+
+                                    <span
+                                        id="specCombustivel"
+                                        class="spec-value"
+                                    >
+                                        -
+                                    </span>
                                 </div>
                             </div>
+
+                            <!-- Tipo de transmissão. -->
                             <div class="spec-item">
-                                <i class="fa-solid fa-gears"></i>
+                                <i
+                                    class="fa-solid fa-gears"
+                                    aria-hidden="true"
+                                ></i>
+
                                 <div>
-                                    <span class="spec-label">Câmbio</span>
-                                    <span id="specCambio" class="spec-value">-</span>
+                                    <span class="spec-label">
+                                        Câmbio
+                                    </span>
+
+                                    <span
+                                        id="specCambio"
+                                        class="spec-value"
+                                    >
+                                        -
+                                    </span>
                                 </div>
                             </div>
+
+                            <!-- Cor informada no anúncio. -->
                             <div class="spec-item">
-                                <i class="fa-solid fa-palette"></i>
+                                <i
+                                    class="fa-solid fa-palette"
+                                    aria-hidden="true"
+                                ></i>
+
                                 <div>
-                                    <span class="spec-label">Cor</span>
-                                    <span id="specCor" class="spec-value">-</span>
+                                    <span class="spec-label">
+                                        Cor
+                                    </span>
+
+                                    <span
+                                        id="specCor"
+                                        class="spec-value"
+                                    >
+                                        -
+                                    </span>
                                 </div>
                             </div>
+
+                            <!-- Quantidade de portas. -->
                             <div class="spec-item">
-                                <i class="fa-solid fa-door-open"></i>
+                                <i
+                                    class="fa-solid fa-door-open"
+                                    aria-hidden="true"
+                                ></i>
+
                                 <div>
-                                    <span class="spec-label">Portas</span>
-                                    <span id="specPortas" class="spec-value">-</span>
+                                    <span class="spec-label">
+                                        Portas
+                                    </span>
+
+                                    <span
+                                        id="specPortas"
+                                        class="spec-value"
+                                    >
+                                        -
+                                    </span>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Tipo de combustível (preenchido pelo JS conforme o que está no banco) -->
-                        <div class="combustivel-info" id="combustivelInfo" hidden>
-                            <span class="icones-comb combustivel-info-icones" id="combustivelInfoIcones"></span>
+                        <!-- Informações complementares do combustível.
+                             O JavaScript preenche os elementos e decide
+                             quando este bloco deve ser apresentado. -->
+                        <div
+                            class="combustivel-info"
+                            id="combustivelInfo"
+                            hidden
+                        >
+                            <span
+                                class="icones-comb combustivel-info-icones"
+                                id="combustivelInfoIcones"
+                                aria-hidden="true"
+                            ></span>
+
                             <div>
                                 <div class="combustivel-info-titulo">
-                                    <strong id="combustivelInfoNome"></strong>
-                                    <span class="combustivel-info-tag" id="combustivelInfoTipo"></span>
+                                    <strong
+                                        id="combustivelInfoNome"
+                                    ></strong>
+
+                                    <span
+                                        class="combustivel-info-tag"
+                                        id="combustivelInfoTipo"
+                                    ></span>
                                 </div>
+
                                 <p id="combustivelInfoTexto"></p>
                             </div>
                         </div>
                     </div>
 
+                    <!-- Orientação de segurança mantida do original. -->
                     <div class="dica-seguranca">
-                        <i class="fa-solid fa-shield-halved"></i>
-                        <p>Negocie sempre pela plataforma e nunca faça pagamentos antecipados sem ver o veículo pessoalmente.</p>
-                    </div>
+                        <i
+                            class="fa-solid fa-shield-halved"
+                            aria-hidden="true"
+                        ></i>
 
+                        <p>
+                            Negocie sempre pela plataforma e nunca faça
+                            pagamentos antecipados sem ver o veículo
+                            pessoalmente.
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
     </main>
 
-    <!-- LIGHTBOX DE IMAGEM -->
-    <div id="modalImagem" class="modal-imagem-overlay">
+
+    <!-- ==========================================================
+         6. VISUALIZAÇÃO AMPLIADA DA IMAGEM
+
+         Mantido o mecanismo original sem adicionar hidden:
+         a abertura depende das classes ou dos estilos usados
+         pelo CSS e pelo JavaScript existentes.
+
+         O JavaScript deve gerenciar foco, fechamento com Escape
+         e retorno do foco ao elemento que abriu a imagem.
+         ========================================================== -->
+
+    <div
+        id="modalImagem"
+        class="modal-imagem-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Foto ampliada do veículo"
+    >
         <div class="modal-imagem-conteudo">
-            <button type="button" class="modal-fechar" id="btnFecharImagem" aria-label="Fechar">&times;</button>
-            <img id="imagemAmpliada" src="" alt="Veículo ampliado">
+            <button
+                type="button"
+                class="modal-fechar"
+                id="btnFecharImagem"
+                aria-label="Fechar"
+            >
+                &times;
+            </button>
+
+            <!-- O endereço deve ser definido antes de abrir a janela. -->
+            <img
+                id="imagemAmpliada"
+                alt="Veículo ampliado"
+            >
         </div>
     </div>
 
-    <!-- MODAL: LOGIN NECESSÁRIO -->
-    <div id="modalLoginNecessario" class="modal-aviso-overlay" hidden>
+
+    <!-- ==========================================================
+         7. AVISO DE AUTENTICAÇÃO NECESSÁRIA
+         ========================================================== -->
+
+    <div
+        id="modalLoginNecessario"
+        class="modal-aviso-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloLoginNecessario"
+        aria-describedby="descricaoLoginNecessario"
+        hidden
+    >
         <div class="modal-aviso-conteudo">
-            <div class="modal-aviso-icone"><i class="fa-solid fa-lock"></i></div>
-            <h3>Autenticação Necessária</h3>
-            <p>Para enviar uma proposta e conversar com o vendedor, é necessário entrar na sua conta MotorFlex.</p>
+            <div
+                class="modal-aviso-icone"
+                aria-hidden="true"
+            >
+                <i class="fa-solid fa-lock"></i>
+            </div>
+
+            <h3 id="tituloLoginNecessario">
+                Autenticação Necessária
+            </h3>
+
+            <p id="descricaoLoginNecessario">
+                Para enviar uma proposta e conversar com o vendedor,
+                é necessário entrar na sua conta MotorFlex.
+            </p>
+
             <div class="modal-aviso-acoes">
-                <button type="button" class="btn-modal-cancelar" id="btnCancelarLogin">Cancelar</button>
-                <a href="/pages/login.html" class="btn-modal-entrar">Fazer Login Agora</a>
+                <button
+                    type="button"
+                    class="btn-modal-cancelar"
+                    id="btnCancelarLogin"
+                >
+                    Cancelar
+                </button>
+
+                <a
+                    href="/pages/login.html"
+                    class="btn-modal-entrar"
+                >
+                    Fazer Login Agora
+                </a>
             </div>
         </div>
     </div>
 
-    <!-- MODAL: PROPOSTA COM MENSAGEM AUTOMÁTICA -->
-    <div id="modalProposta" class="modal-aviso-overlay" hidden>
-        <div class="modal-proposta" role="dialog" aria-modal="true" aria-labelledby="tituloProposta">
-            <button type="button" class="modal-proposta-fechar" id="btnFecharProposta" aria-label="Fechar">&times;</button>
 
-            <h3 id="tituloProposta"><i class="fa-solid fa-paper-plane"></i> Enviar proposta</h3>
-            <p class="modal-proposta-sub">Já deixamos uma mensagem pronta para o vendedor. É só enviar (ou ajustar antes, se quiser).</p>
+    <!-- ==========================================================
+         8. PROPOSTA COM MENSAGEM PRÉ-PREENCHIDA
 
+         O JavaScript monta a mensagem conforme o veículo.
+         O envio só deve acontecer após a ação do usuário.
+
+         Destinatário, autenticação e permissão de envio
+         precisam ser conferidos pela API.
+         ========================================================== -->
+
+    <div
+        id="modalProposta"
+        class="modal-aviso-overlay"
+        hidden
+    >
+        <div
+            class="modal-proposta"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tituloProposta"
+            aria-describedby="descricaoProposta"
+        >
+            <button
+                type="button"
+                class="modal-proposta-fechar"
+                id="btnFecharProposta"
+                aria-label="Fechar"
+            >
+                &times;
+            </button>
+
+            <h3 id="tituloProposta">
+                <i
+                    class="fa-solid fa-paper-plane"
+                    aria-hidden="true"
+                ></i>
+                Enviar proposta
+            </h3>
+
+            <p
+                class="modal-proposta-sub"
+                id="descricaoProposta"
+            >
+                Já deixamos uma mensagem pronta para o vendedor.
+                É só enviar (ou ajustar antes, se quiser).
+            </p>
+
+            <!-- Resumo do anúncio associado à mensagem. -->
             <div class="proposta-veiculo">
-                <img id="propostaFoto" src="" alt="">
+                <img
+                    id="propostaFoto"
+                    alt=""
+                >
+
                 <div>
-                    <strong id="propostaTitulo">Veículo</strong>
-                    <span id="propostaPreco">R$ 0,00</span>
+                    <strong id="propostaTitulo">
+                        Veículo
+                    </strong>
+
+                    <span id="propostaPreco">
+                        R$ 0,00
+                    </span>
                 </div>
             </div>
 
-            <label for="propostaTexto" class="proposta-label">Sua mensagem</label>
-            <textarea id="propostaTexto" rows="5" maxlength="600"></textarea>
+            <!-- Campo editável da mensagem.
+                 O servidor também deve conferir tamanho e conteúdo. -->
+            <label
+                for="propostaTexto"
+                class="proposta-label"
+            >
+                Sua mensagem
+            </label>
 
-            <div class="proposta-chips" id="propostaChips">
-                <button type="button" data-frase="Ele ainda está disponível?">Ainda disponível?</button>
-                <button type="button" data-frase="Aceita troca?">Aceita troca?</button>
-                <button type="button" data-frase="Posso agendar uma visita para ver o carro?">Agendar visita</button>
-                <button type="button" data-frase="Qual o melhor valor à vista?">Melhor valor</button>
+            <textarea
+                id="propostaTexto"
+                rows="5"
+                maxlength="600"
+            ></textarea>
+
+            <!-- Frases disponíveis para inclusão pelo JavaScript.
+                 data-frase mantém os textos utilizados pelos eventos. -->
+            <div
+                class="proposta-chips"
+                id="propostaChips"
+            >
+                <button
+                    type="button"
+                    data-frase="Ele ainda está disponível?"
+                >
+                    Ainda disponível?
+                </button>
+
+                <button
+                    type="button"
+                    data-frase="Aceita troca?"
+                >
+                    Aceita troca?
+                </button>
+
+                <button
+                    type="button"
+                    data-frase="Posso agendar uma visita para ver o carro?"
+                >
+                    Agendar visita
+                </button>
+
+                <button
+                    type="button"
+                    data-frase="Qual o melhor valor à vista?"
+                >
+                    Melhor valor
+                </button>
             </div>
 
             <div class="modal-aviso-acoes">
-                <button type="button" class="btn-modal-cancelar" id="btnCancelarProposta">Cancelar</button>
-                <button type="button" class="btn-modal-entrar" id="btnEnviarProposta">
-                    <i class="fa-solid fa-paper-plane"></i>&nbsp; Enviar mensagem
+                <button
+                    type="button"
+                    class="btn-modal-cancelar"
+                    id="btnCancelarProposta"
+                >
+                    Cancelar
+                </button>
+
+                <!-- O JavaScript deve impedir cliques repetidos
+                     durante o envio e tratar a resposta da API. -->
+                <button
+                    type="button"
+                    class="btn-modal-entrar"
+                    id="btnEnviarProposta"
+                >
+                    <i
+                        class="fa-solid fa-paper-plane"
+                        aria-hidden="true"
+                    ></i>&nbsp;
+                    Enviar mensagem
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- AVISO RÁPIDO (TOAST) -->
-    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- ==========================================================
+         9. AVISOS TEMPORÁRIOS
+         O JavaScript define o texto e controla o atributo hidden.
+         ========================================================== -->
+
+    <div
+        id="toast"
+        class="toast"
+        role="status"
+        aria-live="polite"
+        hidden
+    ></div>
+
+
+    <!-- ==========================================================
+         10. JAVASCRIPT DA PÁGINA
+
+         Carregado após o HTML para encontrar os elementos existentes.
+         Controla a busca dos dados, galeria, favoritos e propostas.
+         ========================================================== -->
 
     <script src="/js/detalhes-veiculo.js"></script>
 </body>

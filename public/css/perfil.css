@@ -1,246 +1,1077 @@
 /* ==========================================================================
-   PERFIL — mesmo visual dos painéis (Inter, tema escuro, vermelho MotorFlex)
+   MOTORFLEX — PERFIL
+
+   PARTE 1 DE 2
+   Tema, estilos básicos, cabeçalho, apresentação e campos do perfil.
    ========================================================================== */
+
+
+/* ==========================================================================
+   1. VARIÁVEIS DO TEMA
+   Centralizam as cores e os efeitos utilizados na página.
+   ========================================================================== */
+
 :root {
+    /* Cores principais da identidade MotorFlex. */
     --primary: #e50914;
     --primary-hover: #b80710;
+
+    /* Fundos da página, dos cards e dos campos. */
     --bg: #08080a;
     --surface: #121216;
     --surface-2: #1a1a20;
     --input: #17171d;
+
+    /* Hierarquia de cores dos textos. */
     --text: #ffffff;
     --text-muted: #a0a0b0;
     --text-dim: #6d6d7c;
+
+    /* Borda, arredondamento e transição compartilhados. */
     --border: rgba(255, 255, 255, 0.1);
     --radius: 14px;
     --ease: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 
+    /* Cores das etiquetas de identificação das contas. */
     --badge-admin: #38a3ff;
     --badge-individual: #3ddc84;
     --badge-empresa: #a47bff;
+
+    /* Ajusta os controles nativos ao tema escuro. */
     color-scheme: dark;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-[hidden] { display: none !important; }
+
+/* ==========================================================================
+   2. ESTILOS BÁSICOS
+   ========================================================================== */
+
+/* Remove espaçamentos padrão e inclui bordas e preenchimentos
+   nas dimensões declaradas dos elementos. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Mantém ocultos os elementos marcados com o atributo hidden. */
+[hidden] {
+    display: none !important;
+}
+
+/* Organiza a página em coluna.
+   O container principal pode ocupar o espaço restante. */
 body {
-    min-height: 100vh; display: flex; flex-direction: column;
-    color: var(--text); font-family: 'Inter', system-ui, sans-serif; line-height: 1.5;
-    background: radial-gradient(ellipse 60% 40% at 50% -10%, rgba(229, 9, 20, 0.12), transparent 70%), var(--bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.5;
+    background:
+        radial-gradient(
+            ellipse 60% 40% at 50% -10%,
+            rgba(229, 9, 20, 0.12),
+            transparent 70%
+        ),
+        var(--bg);
     -webkit-font-smoothing: antialiased;
 }
-a { color: inherit; text-decoration: none; }
-button, input { font-family: inherit; }
 
-/* ---------- Header ---------- */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Mantém a fonte da página nos controles. */
+button,
+input {
+    font-family: inherit;
+}
+
+
+/* ==========================================================================
+   3. CABEÇALHO
+   ========================================================================== */
+
+/* Permanece no topo durante a rolagem.
+   O fundo translúcido permite perceber o desfoque. */
 .header {
-    position: sticky; top: 0; z-index: 100; height: 70px; padding: 0 24px;
-    display: flex; align-items: center; justify-content: space-between;
-    background: rgba(8, 8, 10, 0.9); backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 70px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(8, 8, 10, 0.9);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
 }
-.logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; }
-.logo span { color: var(--primary); }
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+/* Destaca o trecho da marca envolvido por span. */
+.logo span {
+    color: var(--primary);
+}
+
+
+/* --------------------------------------------------------------------------
+   BOTÃO DE RETORNO
+   -------------------------------------------------------------------------- */
 
 .btn-voltar {
-    display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 18px;
-    color: var(--text-muted); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
-    background: var(--surface); border: 1px solid var(--border); border-radius: 50px; transition: var(--ease);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 18px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    transition: var(--ease);
 }
-.btn-voltar svg { transition: transform 0.25s ease; }
-.btn-voltar:hover { color: #fff; background: var(--primary); border-color: var(--primary); box-shadow: 0 0 18px rgba(229, 9, 20, 0.4); }
-.btn-voltar:hover svg { transform: translateX(-4px); }
-.btn-voltar:active { transform: scale(0.98); }
-.btn-voltar:focus-visible, .btn-revelar:focus-visible, .btn-mostrar-senha-modal:focus-visible,
-.btn-cancelar:focus-visible, .btn-confirmar:focus-visible, .btn-tentar:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
-/* ---------- Layout ---------- */
-.container { width: 100%; max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; flex: 1; }
+.btn-voltar svg {
+    transition: transform 0.25s ease;
+}
 
-/* ---------- Hero ---------- */
+.btn-voltar:hover {
+    color: #fff;
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 0 18px rgba(229, 9, 20, 0.4);
+}
+
+/* Move o ícone para indicar a direção de retorno. */
+.btn-voltar:hover svg {
+    transform: translateX(-4px);
+}
+
+/* Feedback visual ao pressionar o botão. */
+.btn-voltar:active {
+    transform: scale(0.98);
+}
+
+/* Indica o foco dos controles durante a navegação pelo teclado. */
+.btn-voltar:focus-visible,
+.btn-revelar:focus-visible,
+.btn-mostrar-senha-modal:focus-visible,
+.btn-cancelar:focus-visible,
+.btn-confirmar:focus-visible,
+.btn-tentar:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   4. CONTEÚDO PRINCIPAL
+   ========================================================================== */
+
+/* Centraliza o conteúdo e limita a largura para facilitar a leitura. */
+.container {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+    flex: 1;
+}
+
+
+/* ==========================================================================
+   5. APRESENTAÇÃO DO PERFIL
+   ========================================================================== */
+
+/* Card com avatar, nome e identificação da conta. */
 .hero {
-    position: relative; overflow: hidden; display: flex; align-items: center; gap: 26px; margin-bottom: 20px; padding: 30px;
-    background: linear-gradient(135deg, var(--surface), var(--surface-2)); border: 1px solid var(--border); border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    margin-bottom: 20px;
+    padding: 30px;
+    background: linear-gradient(
+        135deg,
+        var(--surface),
+        var(--surface-2)
+    );
+    border: 1px solid var(--border);
+    border-radius: 20px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
-.hero::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--primary); }
+
+/* Faixa vermelha na lateral esquerda. */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--primary);
+}
+
+/* Iluminação decorativa que não interfere nos cliques. */
 .hero::after {
-    content: ''; position: absolute; right: -80px; top: -80px; width: 260px; height: 260px; pointer-events: none;
-    background: radial-gradient(circle, rgba(229, 9, 20, 0.16), transparent 70%);
+    content: '';
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 260px;
+    height: 260px;
+    pointer-events: none;
+    background: radial-gradient(
+        circle,
+        rgba(229, 9, 20, 0.16),
+        transparent 70%
+    );
 }
 
+
+/* --------------------------------------------------------------------------
+   AVATAR
+   -------------------------------------------------------------------------- */
+
+/* Pode apresentar iniciais quando não houver foto.
+   flex-shrink impede que o avatar seja comprimido pelo texto. */
 .hero-avatar {
-    position: relative; z-index: 1; width: 96px; height: 96px; flex-shrink: 0; border-radius: 50%; overflow: hidden;
-    display: grid; place-items: center; font-size: 2rem; font-weight: 800; color: #fff;
-    background: linear-gradient(135deg, #2a0a0d, #4a0d12); border: 3px solid var(--primary); box-shadow: 0 0 25px rgba(229, 9, 20, 0.3);
+    position: relative;
+    z-index: 1;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(
+        135deg,
+        #2a0a0d,
+        #4a0d12
+    );
+    border: 3px solid var(--primary);
+    box-shadow: 0 0 25px rgba(229, 9, 20, 0.3);
 }
-.hero-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-.hero-info { position: relative; z-index: 1; min-width: 0; }
-.eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; color: var(--primary); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-.hero h1 { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.5px; line-height: 1.2; word-break: break-word; }
-.hero-sub { margin: 4px 0 12px; color: var(--text-muted); font-size: 0.93rem; }
+/* Preenche o avatar sem distorcer a imagem. */
+.hero-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
 
+
+/* --------------------------------------------------------------------------
+   INFORMAÇÕES DO USUÁRIO
+   -------------------------------------------------------------------------- */
+
+.hero-info {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+/* Identificação pequena acima do nome. */
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* Permite quebrar nomes extensos para evitar transbordamento. */
+.hero h1 {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    word-break: break-word;
+}
+
+.hero-sub {
+    margin: 4px 0 12px;
+    color: var(--text-muted);
+    font-size: 0.93rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   ETIQUETAS DO TIPO DE CONTA
+   -------------------------------------------------------------------------- */
+
+/* A variável local --c define a cor da etiqueta.
+   color-mix deriva dela o fundo e a borda translúcidos. */
 .badge {
     --c: var(--text-muted);
-    display: inline-flex; align-items: center; padding: 5px 14px; border-radius: 50px;
-    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
-    color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
-}
-.badge--admin { --c: var(--badge-admin); }
-.badge--individual { --c: var(--badge-individual); }
-.badge--empresa { --c: var(--badge-empresa); }
 
-/* ---------- Aviso de erro ---------- */
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--c);
+    background: color-mix(
+        in srgb,
+        var(--c) 14%,
+        transparent
+    );
+    border: 1px solid color-mix(
+        in srgb,
+        var(--c) 40%,
+        transparent
+    );
+}
+
+.badge--admin {
+    --c: var(--badge-admin);
+}
+
+.badge--individual {
+    --c: var(--badge-individual);
+}
+
+.badge--empresa {
+    --c: var(--badge-empresa);
+}
+
+
+/* ==========================================================================
+   6. AVISO DE ERRO
+   ========================================================================== */
+
+/* Permite que o texto e o botão quebrem de linha em telas menores. */
 .aviso-erro {
-    display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; margin-bottom: 20px; padding: 14px 18px;
-    font-size: 0.9rem; color: #ffb4b8; background: rgba(229, 9, 20, 0.1); border: 1px solid rgba(229, 9, 20, 0.4); border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    margin-bottom: 20px;
+    padding: 14px 18px;
+    font-size: 0.9rem;
+    color: #ffb4b8;
+    background: rgba(229, 9, 20, 0.1);
+    border: 1px solid rgba(229, 9, 20, 0.4);
+    border-radius: var(--radius);
 }
-.aviso-erro i { color: var(--primary); }
-.aviso-erro span { flex: 1 1 200px; }
+
+.aviso-erro i {
+    color: var(--primary);
+}
+
+/* Reserva espaço flexível para a descrição da falha. */
+.aviso-erro span {
+    flex: 1 1 200px;
+}
+
+/* Botão para repetir a operação que falhou. */
 .btn-tentar {
-    display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; cursor: pointer;
-    font-size: 0.8rem; font-weight: 600; color: #fff; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border); border-radius: 50px; transition: var(--ease);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 34px;
+    padding: 0 14px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    transition: var(--ease);
 }
-.btn-tentar:hover { background: var(--primary); border-color: var(--primary); }
 
-/* ---------- Cards ---------- */
-.perfil-form { display: flex; flex-direction: column; gap: 18px; }
-.card { padding: 26px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); animation: subir 0.4s ease both; }
-.card:nth-child(2) { animation-delay: 0.05s; }
-.card:nth-child(3) { animation-delay: 0.1s; }
-.card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.btn-tentar:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+
+/* ==========================================================================
+   7. CARDS DO PERFIL
+   ========================================================================== */
+
+/* Empilha os grupos de informações. */
+.perfil-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.card {
+    padding: 26px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: subir 0.4s ease both;
+}
+
+/* Pequenos atrasos criam uma entrada em sequência. */
+.card:nth-child(2) {
+    animation-delay: 0.05s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.1s;
+}
+
+/* Cabeçalho do card com ícone e título. */
+.card-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
 .card-head i {
-    width: 36px; height: 36px; display: grid; place-items: center; font-size: 0.9rem; color: var(--primary);
-    background: rgba(229, 9, 20, 0.12); border: 1px solid rgba(229, 9, 20, 0.35); border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    font-size: 0.9rem;
+    color: var(--primary);
+    background: rgba(229, 9, 20, 0.12);
+    border: 1px solid rgba(229, 9, 20, 0.35);
+    border-radius: 10px;
 }
-.card-head h2 { font-size: 1.1rem; font-weight: 700; }
 
-.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-.form-group { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
-.form-group.la-inteira { grid-column: span 2; }
-.form-group label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.card-head h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
 
+
+/* ==========================================================================
+   8. CAMPOS DE INFORMAÇÕES
+   ========================================================================== */
+
+/* Duas colunas para distribuir os dados em telas maiores. */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+/* Campos que precisam ocupar toda a largura da grade. */
+.form-group.la-inteira {
+    grid-column: span 2;
+}
+
+.form-group label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* A edição ou somente leitura depende dos atributos do HTML.
+   O cursor abaixo altera apenas a aparência do ponteiro. */
 .form-group input {
-    width: 100%; height: 48px; padding: 0 16px; cursor: default; outline: none; font-size: 0.95rem; color: #fff;
-    background: var(--input); border: 1px solid var(--border); border-radius: var(--radius); transition: var(--ease);
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    cursor: default;
+    outline: none;
+    font-size: 0.95rem;
+    color: #fff;
+    background: var(--input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: var(--ease);
     text-overflow: ellipsis;
 }
-.form-group input::placeholder { color: var(--text-dim); }
-.form-group input:focus { border-color: rgba(255, 255, 255, 0.35); background: #1c1c23; }
 
-.input-com-botao { position: relative; display: flex; width: 100%; }
-.input-com-botao input { padding-right: 104px; }
+.form-group input::placeholder {
+    color: var(--text-dim);
+}
 
-.dica { display: flex; align-items: center; gap: 8px; margin-top: 2px; color: var(--text-dim); font-size: 0.8rem; }
+.form-group input:focus {
+    border-color: rgba(255, 255, 255, 0.35);
+    background: #1c1c23;
+}
 
-/* Botão Ver / Ocultar */
+/* Referência para posicionar o botão dentro do campo. */
+.input-com-botao {
+    position: relative;
+    display: flex;
+    width: 100%;
+}
+
+/* Reserva espaço para o botão não cobrir o conteúdo. */
+.input-com-botao input {
+    padding-right: 104px;
+}
+
+/* Informação auxiliar exibida abaixo do campo. */
+.dica {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+}
+
+
+/* ==========================================================================
+   9. BOTÃO VER / OCULTAR
+   A revelação do dado depende da implementação no JavaScript.
+   ========================================================================== */
+
 .btn-revelar {
-    position: absolute; right: 6px; top: 50%; transform: translateY(-50%); z-index: 2;
-    width: 84px; height: 36px; display: flex; align-items: center; justify-content: center; cursor: pointer;
-    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted);
-    background: rgba(34, 34, 40, 0.8); border: 1px solid #2f2f38; border-radius: 10px; transition: var(--ease);
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 84px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: rgba(34, 34, 40, 0.8);
+    border: 1px solid #2f2f38;
+    border-radius: 10px;
+    transition: var(--ease);
 }
-.btn-revelar:hover { color: #fff; border-color: var(--primary); background: rgba(229, 9, 20, 0.15); }
-.btn-revelar:active { transform: translateY(-50%) scale(0.96); }
-.btn-revelar.ativo { color: #fff; background: var(--primary); border-color: var(--primary-hover); }
 
-/* Carregando: campos com brilho animado */
+.btn-revelar:hover {
+    color: #fff;
+    border-color: var(--primary);
+    background: rgba(229, 9, 20, 0.15);
+}
+
+/* Preserva a centralização vertical durante o efeito de pressão. */
+.btn-revelar:active {
+    transform: translateY(-50%) scale(0.96);
+}
+
+/* Indica visualmente que a revelação está ativa. */
+.btn-revelar.ativo {
+    color: #fff;
+    background: var(--primary);
+    border-color: var(--primary-hover);
+}
+
+
+/* ==========================================================================
+   10. ESTADO DE CARREGAMENTO
+   ========================================================================== */
+
+/* Exibe um brilho animado nos campos enquanto os dados chegam.
+   A classe .carregando deve estar em um elemento ancestral. */
 .carregando .form-group input {
-    color: transparent; pointer-events: none;
-    background: linear-gradient(90deg, #17171d 25%, #22222a 50%, #17171d 75%); background-size: 200% 100%; animation: shimmer 1.3s infinite linear;
+    color: transparent;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        #17171d 25%,
+        #22222a 50%,
+        #17171d 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.3s infinite linear;
 }
-.carregando .btn-revelar { opacity: 0.4; pointer-events: none; }
 
-/* ---------- Modal ---------- */
-.modal-overlay {
-    position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; padding: 16px;
-    background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px); animation: fade 0.2s ease;
+/* Reduz o destaque e bloqueia cliques do ponteiro no botão. */
+.carregando .btn-revelar {
+    opacity: 0.4;
+    pointer-events: none;
 }
+
+/* ==========================================================================
+   FIM DA PARTE 1 DE 2
+
+   A parte 2 inclui modal de senha, notificações, animações,
+   responsividade e etiquetas de verificação da empresa.
+   ========================================================================== */
+
+/* ==========================================================================
+   11. MODAL DE CONFIRMAÇÃO
+   Janela utilizada para solicitar a senha antes de revelar informações.
+   A validação da senha deve acontecer no servidor.
+   ========================================================================== */
+
+/* Cobre a página e centraliza a janela.
+   A visibilidade pode ser controlada pelo atributo hidden,
+   cuja regra foi definida na parte 1. */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    animation: fade 0.2s ease;
+}
+
+/* Card principal do modal. */
 .modal-card {
-    width: 100%; max-width: 420px; padding: 32px 28px; text-align: center;
-    background: #141414; border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    width: 100%;
+    max-width: 420px;
+    padding: 32px 28px;
+    text-align: center;
+    background: #141414;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
     animation: pop 0.25s cubic-bezier(0.16, 0.7, 0.2, 1);
 }
-.modal-icone { width: 54px; height: 54px; margin: 0 auto 14px; display: grid; place-items: center; font-size: 1.2rem; color: var(--primary); background: rgba(229, 9, 20, 0.12); border: 1px solid rgba(229, 9, 20, 0.35); border-radius: 50%; }
-.modal-card h3 { margin-bottom: 8px; font-size: 1.3rem; }
-.modal-card > p { margin-bottom: 22px; color: var(--text-muted); font-size: 0.93rem; line-height: 1.5; }
 
-.campo-modal { text-align: left; }
-.campo-modal .input-wrapper { position: relative; display: flex; width: 100%; }
-.campo-modal input {
-    width: 100%; height: 48px; padding: 0 104px 0 16px; outline: none; font-size: 0.95rem; color: #fff;
-    background: var(--input); border: 1px solid var(--border); border-radius: var(--radius); transition: var(--ease);
+/* Ícone de destaque acima do título. */
+.modal-icone {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 14px;
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+    color: var(--primary);
+    background: rgba(229, 9, 20, 0.12);
+    border: 1px solid rgba(229, 9, 20, 0.35);
+    border-radius: 50%;
 }
-.campo-modal input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.18); }
-.campo-modal.invalido input { border-color: var(--primary); }
-.campo-erro { margin-top: 8px; color: #ff6b73; font-size: 0.82rem; font-weight: 500; }
+
+.modal-card h3 {
+    margin-bottom: 8px;
+    font-size: 1.3rem;
+}
+
+/* Texto explicativo diretamente dentro do modal. */
+.modal-card > p {
+    margin-bottom: 22px;
+    color: var(--text-muted);
+    font-size: 0.93rem;
+    line-height: 1.5;
+}
+
+
+/* --------------------------------------------------------------------------
+   CAMPO DE SENHA
+   -------------------------------------------------------------------------- */
+
+/* Mantém o conteúdo do campo alinhado à esquerda,
+   mesmo com o restante do modal centralizado. */
+.campo-modal {
+    text-align: left;
+}
+
+/* Referência para posicionar o botão de mostrar senha. */
+.campo-modal .input-wrapper {
+    position: relative;
+    display: flex;
+    width: 100%;
+}
+
+/* O preenchimento à direita reserva espaço para o botão interno. */
+.campo-modal input {
+    width: 100%;
+    height: 48px;
+    padding: 0 104px 0 16px;
+    outline: none;
+    font-size: 0.95rem;
+    color: #fff;
+    background: var(--input);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: var(--ease);
+}
+
+/* Indica visualmente o campo que está recebendo digitação. */
+.campo-modal input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.18);
+}
+
+/* A classe .invalido pode ser adicionada pelo JavaScript
+   quando a confirmação da senha falhar. */
+.campo-modal.invalido input {
+    border-color: var(--primary);
+}
+
+/* Mensagem de erro associada ao campo. */
+.campo-erro {
+    margin-top: 8px;
+    color: #ff6b73;
+    font-size: 0.82rem;
+    font-weight: 500;
+}
+
+
+/* --------------------------------------------------------------------------
+   BOTÃO MOSTRAR / OCULTAR SENHA
+   A alternância do tipo do input depende do JavaScript.
+   -------------------------------------------------------------------------- */
 
 .btn-mostrar-senha-modal {
-    position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 84px; height: 36px; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-    color: var(--text-muted); background: rgba(34, 34, 40, 0.8); border: 1px solid #2f2f38; border-radius: 10px; transition: var(--ease);
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 84px;
+    height: 36px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    background: rgba(34, 34, 40, 0.8);
+    border: 1px solid #2f2f38;
+    border-radius: 10px;
+    transition: var(--ease);
 }
-.btn-mostrar-senha-modal:hover { color: #fff; border-color: var(--primary); background: rgba(229, 9, 20, 0.15); }
 
-.esqueci-senha-container { margin-top: 10px; text-align: right; }
-.esqueci-senha-container a { font-size: 0.82rem; color: var(--text-muted); transition: var(--ease); }
-.esqueci-senha-container a:hover { color: var(--primary); text-decoration: underline; }
+.btn-mostrar-senha-modal:hover {
+    color: #fff;
+    border-color: var(--primary);
+    background: rgba(229, 9, 20, 0.15);
+}
 
-.modal-acoes { display: flex; gap: 12px; margin-top: 20px; }
-.btn-cancelar, .btn-confirmar { flex: 1; padding: 12px 20px; cursor: pointer; font-size: 0.9rem; font-weight: 700; color: #fff; border: 1px solid transparent; border-radius: 10px; transition: var(--ease); }
-.btn-cancelar { background: #222; border-color: #333; }
-.btn-cancelar:hover { background: #2c2c2c; }
-.btn-confirmar { background: var(--primary); box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3); }
-.btn-confirmar:hover { background: var(--primary-hover); }
-.btn-confirmar:disabled { opacity: 0.6; cursor: wait; }
 
-/* ---------- Toast ---------- */
-.toast-area { position: fixed; bottom: 24px; right: 24px; z-index: 3000; display: flex; flex-direction: column; gap: 10px; }
+/* --------------------------------------------------------------------------
+   LINK DE RECUPERAÇÃO DE SENHA
+   -------------------------------------------------------------------------- */
+
+.esqueci-senha-container {
+    margin-top: 10px;
+    text-align: right;
+}
+
+.esqueci-senha-container a {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    transition: var(--ease);
+}
+
+.esqueci-senha-container a:hover {
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+
+/* --------------------------------------------------------------------------
+   AÇÕES DO MODAL
+   -------------------------------------------------------------------------- */
+
+/* Distribui os botões lado a lado. */
+.modal-acoes {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* Base compartilhada pelos botões de cancelar e confirmar. */
+.btn-cancelar,
+.btn-confirmar {
+    flex: 1;
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    transition: var(--ease);
+}
+
+/* Ação secundária. */
+.btn-cancelar {
+    background: #222;
+    border-color: #333;
+}
+
+.btn-cancelar:hover {
+    background: #2c2c2c;
+}
+
+/* Ação principal de confirmação. */
+.btn-confirmar {
+    background: var(--primary);
+    box-shadow: 0 4px 12px rgba(229, 9, 20, 0.3);
+}
+
+.btn-confirmar:hover {
+    background: var(--primary-hover);
+}
+
+/* Estado utilizado durante o processamento da confirmação. */
+.btn-confirmar:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+
+/* ==========================================================================
+   12. NOTIFICAÇÕES TEMPORÁRIAS
+   ========================================================================== */
+
+/* Mantém os avisos acima do restante da página,
+   incluindo a camada dos modais. */
+.toast-area {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Estado inicial da notificação.
+   O fundo verde indica uma operação bem-sucedida. */
 .toast {
-    display: flex; align-items: center; gap: 10px; padding: 14px 20px; border-radius: 12px; color: #fff; font-size: 0.9rem; font-weight: 600;
-    background: #1b873f; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); opacity: 0; transform: translateY(16px); transition: var(--ease);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    background: #1b873f;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: var(--ease);
 }
-.toast--erro { background: var(--primary); }
-.toast.visivel { opacity: 1; transform: translateY(0); }
 
-/* ---------- Animações ---------- */
-@keyframes shimmer { to { background-position: -200% 0; } }
-@keyframes subir { from { opacity: 0; transform: translateY(14px); } }
-@keyframes fade { from { opacity: 0; } }
-@keyframes pop { from { opacity: 0; transform: translateY(12px) scale(0.97); } }
+/* Variação para avisos de erro. */
+.toast--erro {
+    background: var(--primary);
+}
 
-/* ---------- Responsivo ---------- */
+/* Classe adicionada pelo JavaScript para exibir a notificação. */
+.toast.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ==========================================================================
+   13. ANIMAÇÕES
+   ========================================================================== */
+
+/* Desloca o gradiente dos campos durante o carregamento. */
+@keyframes shimmer {
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* Entrada dos cards com deslocamento vertical.
+   O estado final utiliza os valores normais do elemento. */
+@keyframes subir {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+}
+
+/* Entrada gradual do fundo do modal. */
+@keyframes fade {
+    from {
+        opacity: 0;
+    }
+}
+
+/* Entrada do modal com leve deslocamento e ampliação. */
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+}
+
+
+/* ==========================================================================
+   14. RESPONSIVIDADE
+   Ajustes para telas de até 720px.
+   ========================================================================== */
+
 @media (max-width: 720px) {
-    .header { padding: 0 16px; }
-    .btn-voltar span { display: none; }
-    .btn-voltar { padding: 0 14px; }
-    .container { padding: 20px 14px 48px; }
-    .hero { flex-direction: column; text-align: center; padding: 26px 20px; }
-    .hero::before { inset: 0 0 auto 0; width: auto; height: 4px; }
-    .eyebrow { justify-content: center; }
-    .hero h1 { font-size: 1.4rem; }
-    .card { padding: 20px 16px; }
-    .form-grid { grid-template-columns: 1fr; }
-    .form-group.la-inteira { grid-column: span 1; }
-    .toast-area { left: 16px; right: 16px; bottom: 16px; }
+    /* Reduz o espaçamento lateral do cabeçalho. */
+    .header {
+        padding: 0 16px;
+    }
+
+    /* Mantém apenas o ícone no botão de retorno. */
+    .btn-voltar span {
+        display: none;
+    }
+
+    .btn-voltar {
+        padding: 0 14px;
+    }
+
+    /* Aproveita melhor o espaço disponível em telas menores. */
+    .container {
+        padding: 20px 14px 48px;
+    }
+
+    /* Posiciona o avatar acima das informações. */
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 26px 20px;
+    }
+
+    /* Transforma a faixa lateral em uma faixa superior. */
+    .hero::before {
+        inset: 0 0 auto 0;
+        width: auto;
+        height: 4px;
+    }
+
+    .eyebrow {
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 1.4rem;
+    }
+
+    .card {
+        padding: 20px 16px;
+    }
+
+    /* Exibe um campo por linha. */
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Remove a expansão para duas colunas no celular. */
+    .form-group.la-inteira {
+        grid-column: span 1;
+    }
+
+    /* Mantém as notificações dentro das margens da tela. */
+    .toast-area {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+    }
 }
+
+
+/* ==========================================================================
+   15. PREFERÊNCIA POR MOVIMENTO REDUZIDO
+   Reduz os efeitos conforme a configuração do dispositivo.
+   ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
-/* ---------- COLE NO FINAL DO perfil.css ---------- */
 
-/* Status de verificação da empresa */
-.badge--pendente { --c: #f5b301; }
-.badge--aprovada { --c: var(--badge-individual); }
-.badge--recusada { --c: var(--primary); }
-.badge--neutro   { --c: var(--text-muted); }
+/* ==========================================================================
+   16. STATUS DE VERIFICAÇÃO DA EMPRESA
+   Utiliza a estrutura da classe .badge definida na parte 1.
+   ========================================================================== */
 
-.status-linha { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; min-height: 48px; }
-.status-nota { color: var(--text-muted); font-size: 0.88rem; }
+/* Aguardando análise. */
+.badge--pendente {
+    --c: #f5b301;
+}
 
-/* Os cards aparecem em sequência mesmo com seções ocultas */
-.card:nth-child(4) { animation-delay: 0.15s; }
-.card:nth-child(5) { animation-delay: 0.2s; }
+/* Empresa aprovada. */
+.badge--aprovada {
+    --c: var(--badge-individual);
+}
+
+/* Empresa recusada. */
+.badge--recusada {
+    --c: var(--primary);
+}
+
+/* Estado sem destaque específico. */
+.badge--neutro {
+    --c: var(--text-muted);
+}
+
+/* Alinha a etiqueta de status e sua explicação.
+   Permite quebra de linha quando não houver espaço. */
+.status-linha {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    min-height: 48px;
+}
+
+/* Informação complementar sobre a situação da empresa. */
+.status-nota {
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+
+/* ==========================================================================
+   17. CONTINUAÇÃO DA SEQUÊNCIA DE ENTRADA DOS CARDS
+   nth-child considera a posição do elemento entre seus irmãos,
+   incluindo os que estiverem ocultos.
+   ========================================================================== */
+
+.card:nth-child(4) {
+    animation-delay: 0.15s;
+}
+
+.card:nth-child(5) {
+    animation-delay: 0.2s;
+}
+
+/* ==========================================================================
+   FIM DA PARTE 2 DE 2 — CSS COMPLETO
+   ========================================================================== */
+
+   

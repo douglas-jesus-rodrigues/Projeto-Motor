@@ -1,186 +1,722 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!-- Permite exibir acentos, símbolos e caracteres especiais. -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Adapta a página à largura de computadores e celulares. -->
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <!-- Cor sugerida para a interface do navegador no celular. -->
     <meta name="theme-color" content="#060606">
+
     <title>MotorFlex - Editar Anúncio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/editar-anuncio.css">
-    <link rel="shortcut icon" href="/imagens/favicon.ico" type="image/x-icon">
+
+    <!-- Antecipa as conexões utilizadas pela fonte Inter. -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <!-- Carrega os pesos utilizados na identidade visual da página. -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Estilos específicos da edição de anúncios. -->
+    <link
+        rel="stylesheet"
+        href="/css/editar-anuncio.css"
+    >
+
+    <!-- Ícone da aba do navegador. -->
+    <link
+        rel="shortcut icon"
+        href="/imagens/favicon.ico"
+        type="image/x-icon"
+    >
 </head>
+
 <body>
+    <!-- ==========================================================
+         1. CABEÇALHO
+         Navegação de retorno, marca e estado das alterações.
+         ========================================================== -->
 
     <header class="topbar">
-        <a href="/pages/meus-anuncios.html" class="voltar" id="linkVoltar">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        <a
+            href="/pages/meus-anuncios.html"
+            class="voltar"
+            id="linkVoltar"
+        >
+            <!-- SVG decorativo: o texto já identifica o link. -->
+            <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <path d="M19 12H5M12 19l-7-7 7-7"></path>
+            </svg>
+
             <span>Meus anúncios</span>
         </a>
-        <a href="/pages/index.html" class="marca">Motor<span>Flex</span></a>
-        <span class="estado-salvo" id="estadoSalvo" aria-live="polite">Sem alterações</span>
+
+        <a
+            href="/pages/index.html"
+            class="marca"
+        >
+            Motor<span>Flex</span>
+        </a>
+
+        <!-- Atualizado pelo JavaScript conforme o usuário edita
+             os campos e conforme o resultado do salvamento. -->
+        <span
+            class="estado-salvo"
+            id="estadoSalvo"
+            aria-live="polite"
+        >
+            Sem alterações
+        </span>
     </header>
+
+
+    <!-- ==========================================================
+         2. CONTEÚDO PRINCIPAL
+         O CSS organiza a lateral e o formulário em colunas.
+         ========================================================== -->
 
     <main class="layout">
 
-        <!-- COLUNA ESQUERDA: FOTO + RESUMO -->
+        <!-- ======================================================
+             3. COLUNA LATERAL: FOTO E RESUMO
+             ====================================================== -->
+
         <aside class="lateral">
-            <section class="card foto-card" aria-label="Foto do anúncio">
-                <div class="foto-frame" id="dropzone" tabindex="0" role="button" aria-label="Trocar foto do veículo">
-                    <img id="fotoPreview" alt="Foto do veículo" hidden>
-                    <div class="foto-vazia" id="fotoVazia">
-                        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10.5" r="1.5"/><path d="m21 16-5-5-8 8"/></svg>
+
+            <!-- Área de seleção e pré-visualização da foto. -->
+            <section
+                class="card foto-card"
+                aria-label="Foto do anúncio"
+            >
+                <!-- Funciona como controle de seleção da imagem.
+
+                     tabindex permite receber foco pelo teclado.
+                     role informa que o elemento funciona como botão.
+
+                     O JavaScript precisa tratar clique, Enter,
+                     Espaço e os eventos de arrastar e soltar. -->
+                <div
+                    class="foto-frame"
+                    id="dropzone"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Trocar foto do veículo"
+                >
+                    <!-- O JavaScript define src e remove hidden
+                         quando existir uma foto disponível. -->
+                    <img
+                        id="fotoPreview"
+                        alt="Foto do veículo"
+                        hidden
+                    >
+
+                    <!-- Estado exibido quando não existe uma foto. -->
+                    <div
+                        class="foto-vazia"
+                        id="fotoVazia"
+                    >
+                        <svg
+                            width="38"
+                            height="38"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <rect
+                                x="3"
+                                y="5"
+                                width="18"
+                                height="14"
+                                rx="2"
+                            ></rect>
+
+                            <circle
+                                cx="8.5"
+                                cy="10.5"
+                                r="1.5"
+                            ></circle>
+
+                            <path d="m21 16-5-5-8 8"></path>
+                        </svg>
+
                         <span>Sem foto</span>
                     </div>
-                    <span class="foto-badge" id="fotoBadge" hidden>Nova foto</span>
-                    <div class="foto-overlay"><span>Clique ou arraste para trocar</span></div>
+
+                    <!-- Indica uma nova seleção ainda não salva. -->
+                    <span
+                        class="foto-badge"
+                        id="fotoBadge"
+                        hidden
+                    >
+                        Nova foto
+                    </span>
+
+                    <div class="foto-overlay">
+                        <span>Clique ou arraste para trocar</span>
+                    </div>
                 </div>
 
-                <input type="file" id="inputFoto" accept="image/jpeg,image/png,image/webp" hidden>
+                <!-- accept orienta o seletor de arquivos.
+                     O tipo real e o tamanho também precisam
+                     ser validados no servidor.
+
+                     Como este input está fora do formulário,
+                     o JavaScript deve incluir o arquivo no envio. -->
+                <input
+                    type="file"
+                    id="inputFoto"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden
+                >
 
                 <div class="foto-acoes">
-                    <button type="button" class="btn-outline" id="btnTrocarFoto">Trocar foto</button>
-                    <button type="button" class="btn-ghost" id="btnDesfazerFoto" hidden>Desfazer</button>
+                    <button
+                        type="button"
+                        class="btn-outline"
+                        id="btnTrocarFoto"
+                    >
+                        Trocar foto
+                    </button>
+
+                    <!-- Desfaz a seleção conforme a lógica do JS. -->
+                    <button
+                        type="button"
+                        class="btn-ghost"
+                        id="btnDesfazerFoto"
+                        hidden
+                    >
+                        Desfazer
+                    </button>
                 </div>
-                <p class="dica">JPG, PNG ou WebP · até 5&nbsp;MB · fotos grandes são reduzidas automaticamente.</p>
+
+                <!-- O limite e a redução anunciados neste texto
+                     precisam estar implementados no projeto. -->
+                <p class="dica">
+                    JPG, PNG ou WebP · até 5&nbsp;MB ·
+                    fotos grandes são reduzidas automaticamente.
+                </p>
             </section>
 
-            <section class="card resumo" aria-label="Resumo do anúncio">
-                <p class="resumo-rotulo">Como aparece no catálogo</p>
+
+            <!-- Resumo visual atualizado durante a edição.
+                 A prévia não substitui a confirmação da API. -->
+            <section
+                class="card resumo"
+                aria-label="Resumo do anúncio"
+            >
+                <p class="resumo-rotulo">
+                    Como aparece no catálogo
+                </p>
+
                 <h2 id="resumoTitulo">—</h2>
-                <p class="resumo-versao" id="resumoVersao"></p>
-                <strong class="resumo-preco" id="resumoPreco">R$ 0</strong>
-                <div class="chips" id="resumoChips"></div>
+
+                <p
+                    class="resumo-versao"
+                    id="resumoVersao"
+                ></p>
+
+                <strong
+                    class="resumo-preco"
+                    id="resumoPreco"
+                >
+                    R$ 0
+                </strong>
+
+                <!-- Recebe as etiquetas geradas pelo JavaScript. -->
+                <div
+                    class="chips"
+                    id="resumoChips"
+                ></div>
             </section>
         </aside>
 
-        <!-- COLUNA DIREITA: FORMULÁRIO -->
-        <form id="form-editar-anuncio" novalidate class="carregando">
-            <input type="hidden" id="veiculo-id">
+
+        <!-- ======================================================
+             4. FORMULÁRIO DE EDIÇÃO
+
+             novalidate deixa a apresentação da validação a cargo
+             do JavaScript. Os atributos required continuam
+             disponíveis para consulta pela API de validação.
+
+             A classe carregando representa o estado inicial.
+             O JavaScript deve encerrá-lo após carregar os dados.
+
+             A API precisa conferir autenticação e propriedade
+             do anúncio antes de permitir qualquer alteração.
+             ====================================================== -->
+
+        <form
+            id="form-editar-anuncio"
+            novalidate
+            class="carregando"
+        >
+            <!-- Identificador preenchido pelo JavaScript.
+                 Campos ocultos podem ser alterados pelo cliente:
+                 o servidor não deve confiar neles como autorização. -->
+            <input
+                type="hidden"
+                id="veiculo-id"
+            >
 
             <header class="form-header">
-                <span class="header-badge">Painel de Gestão</span>
+                <span class="header-badge">
+                    Painel de Gestão
+                </span>
+
                 <h1>Editar Anúncio</h1>
-                <p>Atualize as informações e a foto do seu veículo no marketplace.</p>
+
+                <p>
+                    Atualize as informações e a foto do seu
+                    veículo no marketplace.
+                </p>
             </header>
 
+
+            <!-- ==================================================
+                 5. IDENTIFICAÇÃO DO VEÍCULO
+                 ================================================== -->
+
             <section class="card secao">
-                <h3 class="secao-titulo"><i>🏷️</i> Identificação</h3>
+                <h3 class="secao-titulo">
+                    <i aria-hidden="true">🏷️</i>
+                    Identificação
+                </h3>
+
                 <div class="input-grid">
                     <div class="input-group">
-                        <label for="marca">Marca</label>
-                        <input type="text" id="marca" placeholder="Ex: Chevrolet" autocomplete="off" required>
+                        <label for="marca">
+                            Marca
+                        </label>
+
+                        <input
+                            type="text"
+                            id="marca"
+                            placeholder="Ex: Chevrolet"
+                            autocomplete="off"
+                            required
+                        >
                     </div>
+
                     <div class="input-group">
-                        <label for="modelo">Modelo</label>
-                        <input type="text" id="modelo" placeholder="Ex: Camaro SS" autocomplete="off" required>
+                        <label for="modelo">
+                            Modelo
+                        </label>
+
+                        <input
+                            type="text"
+                            id="modelo"
+                            placeholder="Ex: Camaro SS"
+                            autocomplete="off"
+                            required
+                        >
                     </div>
+
+                    <!-- full-width permite ocupar toda a grade. -->
                     <div class="input-group full-width">
-                        <label for="versao">Versão</label>
-                        <input type="text" id="versao" placeholder="Ex: 6.2 V8 16V Coupé" autocomplete="off" maxlength="100">
+                        <label for="versao">
+                            Versão
+                        </label>
+
+                        <input
+                            type="text"
+                            id="versao"
+                            placeholder="Ex: 6.2 V8 16V Coupé"
+                            autocomplete="off"
+                            maxlength="100"
+                        >
                     </div>
                 </div>
             </section>
 
+
+            <!-- ==================================================
+                 6. CARACTERÍSTICAS TÉCNICAS
+                 ================================================== -->
+
             <section class="card secao">
-                <h3 class="secao-titulo"><i>⚙️</i> Características técnicas</h3>
+                <h3 class="secao-titulo">
+                    <i aria-hidden="true">⚙️</i>
+                    Características técnicas
+                </h3>
+
                 <div class="input-grid">
+
+                    <!-- Ano mantido como texto para permitir
+                         o controle personalizado do JavaScript. -->
                     <div class="input-group">
-                        <label for="ano_fabricacao">Ano de fabricação</label>
+                        <label for="ano_fabricacao">
+                            Ano de fabricação
+                        </label>
+
                         <div class="stepper">
-                            <input type="text" id="ano_fabricacao" inputmode="numeric" maxlength="4" placeholder="Ex: 2017" required>
+                            <input
+                                type="text"
+                                id="ano_fabricacao"
+                                inputmode="numeric"
+                                maxlength="4"
+                                placeholder="Ex: 2017"
+                                required
+                            >
+
+                            <!-- data-alvo identifica o campo.
+                                 data-passo define a alteração.
+                                 data-min informa o limite ao JS. -->
                             <div class="stepper-btns">
-                                <button type="button" class="btn-step" data-alvo="ano_fabricacao" data-passo="1" data-min="1900" aria-label="Aumentar">▲</button>
-                                <button type="button" class="btn-step" data-alvo="ano_fabricacao" data-passo="-1" data-min="1900" aria-label="Diminuir">▼</button>
+                                <button
+                                    type="button"
+                                    class="btn-step"
+                                    data-alvo="ano_fabricacao"
+                                    data-passo="1"
+                                    data-min="1900"
+                                    aria-label="Aumentar ano de fabricação"
+                                >
+                                    ▲
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="btn-step"
+                                    data-alvo="ano_fabricacao"
+                                    data-passo="-1"
+                                    data-min="1900"
+                                    aria-label="Diminuir ano de fabricação"
+                                >
+                                    ▼
+                                </button>
                             </div>
                         </div>
                     </div>
 
                     <div class="input-group">
-                        <label for="ano_modelo">Ano do modelo</label>
+                        <label for="ano_modelo">
+                            Ano do modelo
+                        </label>
+
                         <div class="stepper">
-                            <input type="text" id="ano_modelo" inputmode="numeric" maxlength="4" placeholder="Ex: 2018" required>
+                            <input
+                                type="text"
+                                id="ano_modelo"
+                                inputmode="numeric"
+                                maxlength="4"
+                                placeholder="Ex: 2018"
+                                required
+                            >
+
                             <div class="stepper-btns">
-                                <button type="button" class="btn-step" data-alvo="ano_modelo" data-passo="1" data-min="1900" aria-label="Aumentar">▲</button>
-                                <button type="button" class="btn-step" data-alvo="ano_modelo" data-passo="-1" data-min="1900" aria-label="Diminuir">▼</button>
+                                <button
+                                    type="button"
+                                    class="btn-step"
+                                    data-alvo="ano_modelo"
+                                    data-passo="1"
+                                    data-min="1900"
+                                    aria-label="Aumentar ano do modelo"
+                                >
+                                    ▲
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="btn-step"
+                                    data-alvo="ano_modelo"
+                                    data-passo="-1"
+                                    data-min="1900"
+                                    aria-label="Diminuir ano do modelo"
+                                >
+                                    ▼
+                                </button>
                             </div>
                         </div>
                     </div>
 
+                    <!-- As opções são carregadas pelo JavaScript,
+                         conforme os dados utilizados pela API. -->
                     <div class="input-group">
-                        <label for="combustivel">Combustível</label>
-                        <select id="combustivel" required><option value="">Carregando...</option></select>
+                        <label for="combustivel">
+                            Combustível
+                        </label>
+
+                        <select
+                            id="combustivel"
+                            required
+                        >
+                            <option value="">
+                                Carregando...
+                            </option>
+                        </select>
                     </div>
 
                     <div class="input-group">
-                        <label for="cambio">Câmbio</label>
-                        <select id="cambio" required><option value="">Carregando...</option></select>
+                        <label for="cambio">
+                            Câmbio
+                        </label>
+
+                        <select
+                            id="cambio"
+                            required
+                        >
+                            <option value="">
+                                Carregando...
+                            </option>
+                        </select>
                     </div>
 
+                    <!-- Sem value explícito, cada opção utiliza
+                         seu texto como valor selecionado. -->
                     <div class="input-group">
-                        <label for="carroceria">Carroceria</label>
+                        <label for="carroceria">
+                            Carroceria
+                        </label>
+
                         <select id="carroceria">
                             <option value="">Selecione...</option>
-                            <option>Hatch</option><option>Sedan</option><option>SUV</option><option>Picape</option>
-                            <option>Coupé</option><option>Conversível</option><option>Perua</option><option>Minivan</option>
+                            <option>Hatch</option>
+                            <option>Sedan</option>
+                            <option>SUV</option>
+                            <option>Picape</option>
+                            <option>Coupé</option>
+                            <option>Conversível</option>
+                            <option>Perua</option>
+                            <option>Minivan</option>
                         </select>
                     </div>
 
                     <div class="input-group">
-                        <label for="portas">Portas</label>
+                        <label for="portas">
+                            Portas
+                        </label>
+
                         <select id="portas">
                             <option value="">Selecione...</option>
-                            <option value="2">2 portas</option><option value="3">3 portas</option>
-                            <option value="4">4 portas</option><option value="5">5 portas</option>
+                            <option value="2">2 portas</option>
+                            <option value="3">3 portas</option>
+                            <option value="4">4 portas</option>
+                            <option value="5">5 portas</option>
                         </select>
                     </div>
 
                     <div class="input-group full-width">
-                        <label for="cor">Cor</label>
-                        <input type="text" id="cor" placeholder="Ex: Preto metálico" autocomplete="off" maxlength="50">
+                        <label for="cor">
+                            Cor
+                        </label>
+
+                        <input
+                            type="text"
+                            id="cor"
+                            placeholder="Ex: Preto metálico"
+                            autocomplete="off"
+                            maxlength="50"
+                        >
                     </div>
                 </div>
             </section>
 
+
+            <!-- ==================================================
+                 7. QUILOMETRAGEM E PREÇO
+                 ================================================== -->
+
             <section class="card secao">
-                <h3 class="secao-titulo"><i>💰</i> Valores e estado</h3>
+                <h3 class="secao-titulo">
+                    <i aria-hidden="true">💰</i>
+                    Valores e estado
+                </h3>
+
                 <div class="input-grid">
                     <div class="input-group">
-                        <label for="quilometragem">Quilometragem (km)</label>
+                        <label for="quilometragem">
+                            Quilometragem (km)
+                        </label>
+
                         <div class="stepper">
-                            <input type="text" id="quilometragem" inputmode="numeric" placeholder="Ex: 45.000">
+                            <!-- A formatação com separadores deve
+                                 ser tratada pelo JavaScript. -->
+                            <input
+                                type="text"
+                                id="quilometragem"
+                                inputmode="numeric"
+                                placeholder="Ex: 45.000"
+                            >
+
                             <div class="stepper-btns">
-                                <button type="button" class="btn-step" data-alvo="quilometragem" data-passo="1000" data-min="0" aria-label="Aumentar 1.000 km">▲</button>
-                                <button type="button" class="btn-step" data-alvo="quilometragem" data-passo="-1000" data-min="0" aria-label="Diminuir 1.000 km">▼</button>
+                                <button
+                                    type="button"
+                                    class="btn-step"
+                                    data-alvo="quilometragem"
+                                    data-passo="1000"
+                                    data-min="0"
+                                    aria-label="Aumentar 1.000 km"
+                                >
+                                    ▲
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="btn-step"
+                                    data-alvo="quilometragem"
+                                    data-passo="-1000"
+                                    data-min="0"
+                                    aria-label="Diminuir 1.000 km"
+                                >
+                                    ▼
+                                </button>
                             </div>
                         </div>
                     </div>
 
                     <div class="input-group destaque-preco">
-                        <label for="preco">Valor do veículo (R$)</label>
-                        <div class="prefixo"><span>R$</span><input type="text" id="preco" inputmode="numeric" placeholder="150.000" required></div>
+                        <label for="preco">
+                            Valor do veículo (R$)
+                        </label>
+
+                        <!-- O prefixo é visual.
+                             O valor numérico deve ser normalizado
+                             pelo JavaScript antes do envio. -->
+                        <div class="prefixo">
+                            <span>R$</span>
+
+                            <input
+                                type="text"
+                                id="preco"
+                                inputmode="numeric"
+                                placeholder="150.000"
+                                required
+                            >
+                        </div>
                     </div>
                 </div>
             </section>
 
+
+            <!-- ==================================================
+                 8. DESCRIÇÃO DO ANÚNCIO
+                 ================================================== -->
+
             <section class="card secao">
-                <h3 class="secao-titulo"><i>📝</i> Descrição</h3>
+                <h3 class="secao-titulo">
+                    <i aria-hidden="true">📝</i>
+                    Descrição
+                </h3>
+
                 <div class="input-group">
-                    <label for="descricao">Conte mais sobre o veículo</label>
-                    <textarea id="descricao" rows="5" maxlength="1000" placeholder="Estado de conservação, revisões, opcionais, motivo da venda..."></textarea>
-                    <span class="contador" id="contadorDescricao">0 / 1000</span>
+                    <label for="descricao">
+                        Conte mais sobre o veículo
+                    </label>
+
+                    <textarea
+                        id="descricao"
+                        rows="5"
+                        maxlength="1000"
+                        placeholder="Estado de conservação, revisões, opcionais, motivo da venda..."
+                        aria-describedby="contadorDescricao"
+                    ></textarea>
+
+                    <!-- Atualizado pelo JavaScript durante a digitação. -->
+                    <span
+                        class="contador"
+                        id="contadorDescricao"
+                    >
+                        0 / 1000
+                    </span>
                 </div>
             </section>
 
+
+            <!-- ==================================================
+                 9. AÇÕES DO FORMULÁRIO
+                 ================================================== -->
+
             <div class="form-actions">
-                <a href="/pages/meus-anuncios.html" class="btn-secundario" id="btnCancelar">Cancelar</a>
-                <button type="submit" class="btn-primario" id="btnSalvar"><span class="spinner" hidden></span><span class="txt">Salvar alterações</span></button>
+                <!-- O ID permite que o JavaScript intercepte a saída,
+                     caso implemente aviso de alterações não salvas. -->
+                <a
+                    href="/pages/meus-anuncios.html"
+                    class="btn-secundario"
+                    id="btnCancelar"
+                >
+                    Cancelar
+                </a>
+
+                <!-- O JavaScript deve validar os campos, enviar a
+                     atualização e impedir solicitações repetidas.
+
+                     A confirmação de sucesso só deve aparecer
+                     depois da resposta positiva da API. -->
+                <button
+                    type="submit"
+                    class="btn-primario"
+                    id="btnSalvar"
+                >
+                    <span
+                        class="spinner"
+                        aria-hidden="true"
+                        hidden
+                    ></span>
+
+                    <span class="txt">
+                        Salvar alterações
+                    </span>
+                </button>
             </div>
         </form>
     </main>
 
-    <div class="toast-area" id="toastArea" aria-live="polite"></div>
+
+    <!-- ==========================================================
+         10. NOTIFICAÇÕES
+         Recebe os avisos gerados pelo JavaScript.
+         aria-live anuncia as atualizações sem interromper a leitura.
+         ========================================================== -->
+
+    <div
+        class="toast-area"
+        id="toastArea"
+        aria-live="polite"
+    ></div>
+
+
+    <!-- ==========================================================
+         11. JAVASCRIPT DA PÁGINA
+
+         Carregado após os elementos para controlar:
+         - carregamento dos dados;
+         - seleção e prévia da foto;
+         - botões de incremento;
+         - resumo do anúncio;
+         - validação e salvamento das alterações.
+
+         Mantidos os campos sem name conforme o arquivo original.
+         O JavaScript deve montar explicitamente os dados enviados.
+         ========================================================== -->
 
     <script src="/js/editar-anuncio.js"></script>
 </body>
