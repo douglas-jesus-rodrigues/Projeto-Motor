@@ -119,6 +119,15 @@ function emitirParaUsuarios(
 // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
 }
 
+// Serializa a escolha da conversa usando a mesma conta, qualquer que seja a direção do contato.
+// A transação mantém o bloqueio até concluir a busca e a eventual criação.
+async function bloquearInicioEntreContas(conexao, usuario1Id, usuario2Id) {
+    await conexao.query(
+        "SELECT id FROM usuarios WHERE id = ? FOR UPDATE",
+        [Math.min(usuario1Id, usuario2Id)]
+    );
+}
+
 // Procura uma conversa entre as duas contas, priorizando a conversa direta e aplicando o bloqueio solicitado.
 async function buscarConversaEntre(
     // Usa o valor de executor na expressão em andamento.
@@ -1160,6 +1169,8 @@ router.post(
 
             // Inicia a transação que agrupa as alterações desta operação.
             await conexao.beginTransaction();
+
+            await bloquearInicioEntreContas(conexao, meuId, destinatarioId);
 
             // Compõe a operação com a expressão const [destinatarios] =.
             const [destinatarios] =
@@ -2352,6 +2363,8 @@ router.post(
                 });
             // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
             }
+
+            await bloquearInicioEntreContas(conexao, meuId, anuncianteId);
 
             // Inicializa conversa com o valor ou expressão indicada.
             let conversa =
