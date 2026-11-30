@@ -41,6 +41,7 @@ let versaoConversas = 0;
 let versaoResumo = 0;
 let versaoMensagens = 0;
 let versaoConversaAberta = 0;
+let versaoModalNovaConversa = 0;
 const enviosPendentes = new Set();
 const exclusoesPendentes = new Set();
 const focosAnteriores = new WeakMap();
@@ -607,17 +608,6 @@ function inicializarSocketPrivado() {
             // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
             }
 
-            // Verifica a condição antes de executar a ação ou o bloco seguinte.
-            if (
-                // Compõe a operação com a expressão conversaId === Number(conversaAtivaId).
-                (mapaConversaCanonica.get(conversaId) || conversaId) === conversaAtivaId
-            // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-            ) {
-                // Compõe a operação com a expressão assinaturaMensagens = "";.
-                assinaturaMensagens = "";
-            // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-            }
-
             // Aguarda a conclusão da operação assíncrona indicada.
             await carregarConversas(true);
         // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
@@ -630,7 +620,12 @@ function inicializarSocketPrivado() {
         // Fornece o texto literal usado nesta operação.
         "privado:conversa_atualizada",
         // Define a função executada nesta operação.
-        async () => {
+        async (dados) => {
+            // A remoção pode ter sido feita em outra aba da mesma conta.
+            const atual = listaConversas.find((conversa) => conversa.id === conversaAtivaId);
+            if (dados?.removida_da_lista && Number(atual?.outro_usuario_id) === Number(dados.usuario_id)) {
+                fecharConversaAtual();
+            }
             // Aguarda a conclusão da operação assíncrona indicada.
             await carregarConversas(true);
         // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
@@ -654,7 +649,7 @@ function inicializarSocketPrivado() {
             // Verifica a condição antes de executar a ação ou o bloco seguinte.
             if (
                 // Compõe a operação com a expressão conversaId === Number(conversaAtivaId).
-                conversaId === Number(conversaAtivaId)
+                (mapaConversaCanonica.get(conversaId) || conversaId) === conversaAtivaId
             // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
             ) {
                 // Aguarda a conclusão da operação assíncrona indicada.
@@ -964,7 +959,7 @@ async function carregarResumoNaoLidas(
         // Compõe a operação com a expressão totalNaoLidasGeral =.
         totalNaoLidasGeral =
             // Compõe a operação com a expressão [...mapaNaoLidas.values()].reduce((total, quantidade) => total + quantidade, 0);.
-            Number(dados.total_nao_lidas) || 0;
+            [...mapaNaoLidas.values()].reduce((total, quantidade) => total + quantidade, 0);
 
         // Transforma os itens usando a função indicada.
         listaConversas = listaConversas.map(
@@ -1158,8 +1153,6 @@ async function carregarConversas(silencioso = false) {
         // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
         }
 
-        // Executa aplicarFiltrosEBusca para atualizar esta etapa da interface.
-        aplicarFiltrosEBusca();
         await carregarResumoNaoLidas(true);
         if (versao !== versaoConversas) return;
         aplicarFiltrosEBusca();
@@ -1179,7 +1172,11 @@ async function carregarConversas(silencioso = false) {
     // Trata a falha da operação anterior.
     } catch (erro) {
         // Verifica a condição antes de executar a ação ou o bloco seguinte.
-        if (silencioso || versao !== versaoConversas) return;
+        if (versao !== versaoConversas) return;
+        if (silencioso) {
+            if (conversaAtivaId) await carregarMensagens(conversaAtivaId, true);
+            return;
+        }
 
         // Registra no console os detalhes da falha.
         console.error(
@@ -1215,7 +1212,10 @@ async function carregarConversas(silencioso = false) {
 // Filtra as conversas pelo texto digitado e pelo estado de leitura.
 function aplicarFiltrosEBusca() {
     // Define termo com o valor ou expressão indicada.
-    const termo = termoBusca.toLowerCase().trim();
+    // Normaliza a consulta e os campos para aceitar buscas sem acentos.
+    const normalizar = (valor) => String(valor ?? "").normalize("NFD")
+        .replace(/\p{Diacritic}/gu, "").toLowerCase().trim();
+    const termo = normalizar(termoBusca);
 
     // Define filtradas com o valor ou expressão indicada.
     const filtradas = listaConversas.filter(
@@ -1234,7 +1234,7 @@ function aplicarFiltrosEBusca() {
             // Transforma os itens usando a função indicada.
             ].map((valor) =>
                 // Compõe a operação com a expressão String(valor || "").toLowerCase().
-                String(valor || "").toLowerCase()
+                normalizar(valor)
             // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
             );
 
@@ -1663,60 +1663,18 @@ async function removerPessoaDaLista(usuarioId) {
 
     // Inicia a operação cujas falhas serão tratadas no catch.
     try {
-        // Define conversaRemovida com o valor ou expressão indicada.
-        const conversaRemovida = listaConversas.find(
-            // Define a função executada nesta operação.
-            (conversa) =>
-                // Compõe a operação com a expressão Number(conversa.outro_usuario_id) === id.
-                Number(conversa.outro_usuario_id) === id
-        // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-        );
-
-        // Aguarda a conclusão da operação assíncrona indicada.
-        await requisitarApi(`/usuario/${id}`, {
-            // Define a propriedade method com o valor indicado.
-            method: "DELETE"
-        // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-        });
-
-        // Verifica a condição antes de executar a ação ou o bloco seguinte.
-        if (
-            // Compõe a operação com a expressão conversaRemovida &&.
-            conversaRemovida &&
-            // Compõe a operação com a expressão Number(conversaRemovida.id) ===.
-            Number(conversaRemovida.id) ===
-                // Compõe a operação com a expressão Number(conversaAtivaId).
-                Number(conversaAtivaId)
-        // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-        ) {
-            // Executa fecharConversaAtual para atualizar esta etapa da interface.
+        // O servidor oculta o conjunto da lista desta conta e mantém as mensagens.
+        const aberta = listaConversas.find((conversa) => conversa.id === conversaAtivaId);
+        await requisitarApi("/usuario/" + id, { method: "DELETE" });
+        if (aberta?.id === conversaAtivaId && Number(aberta.outro_usuario_id) === id) {
             fecharConversaAtual();
-        // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
         }
-
-        // Mantém os itens que atendem à condição indicada.
-        listaConversas = listaConversas.filter(
-            // Define a função executada nesta operação.
-            (conversa) =>
-                // Compõe a operação com a expressão Number(conversa.outro_usuario_id) !== id.
-                Number(conversa.outro_usuario_id) !== id
-        // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-        );
-
-        // Define total com o valor ou expressão indicada.
-        const total = $("totalConversas");
-
-        // Verifica a condição antes de executar a ação ou o bloco seguinte.
-        if (total) {
-            // Consulta ou atualiza o texto exibido pelo elemento.
-            total.textContent = listaConversas.length;
-        // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-        }
-
-        // Executa aplicarFiltrosEBusca para atualizar esta etapa da interface.
+        // Retira a entrada confirmada mesmo se a atualização seguinte falhar.
+        ++versaoConversas;
+        listaConversas = listaConversas.filter((conversa) => Number(conversa.outro_usuario_id) !== id);
+        $("totalConversas").textContent = listaConversas.length;
         aplicarFiltrosEBusca();
-        // Aguarda a conclusão da operação assíncrona indicada.
-        await carregarResumoNaoLidas(true);
+        await carregarConversas(true);
 
         // Compõe a operação com a expressão exibirToast("Conversa removida da lista.");.
         exibirToast("Conversa removida da lista.");
@@ -1757,6 +1715,7 @@ async function confirmarRemocaoPessoa() {
     if (!pessoaSelecionadaParaRemover) return;
 
     // Define pessoa com o valor ou expressão indicada.
+    const selecao = pessoaSelecionadaParaRemover;
     const pessoa = {
         // Continua a expressão com o método ou propriedade indicado.
         ...pessoaSelecionadaParaRemover
@@ -1769,6 +1728,7 @@ async function confirmarRemocaoPessoa() {
         $("btnConfirmarRemoverConversa");
 
     // Verifica a condição antes de executar a ação ou o bloco seguinte.
+    if (botao?.disabled) return;
     if (botao) {
         // Define se o controle pode receber interação.
         botao.disabled = true;
@@ -1804,7 +1764,7 @@ async function confirmarRemocaoPessoa() {
     }
 
     // Verifica a condição antes de executar a ação ou o bloco seguinte.
-    if (removeu) {
+    if (removeu && selecao === pessoaSelecionadaParaRemover) {
         // Executa fecharModalRemoverPessoa para atualizar esta etapa da interface.
         fecharModalRemoverPessoa();
     // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
@@ -1869,7 +1829,7 @@ function obterIdsAgrupadosDaConversa(conversaId) {
 }
 
 // Seleciona a conversa e prepara o cabeçalho, as mensagens e o formulário.
-async function abrirConversa(conversaId) {
+async function abrirConversa(conversaId, destinatario) {
     // Define idSolicitado com o valor ou expressão indicada.
     const idSolicitado = Number(conversaId);
 
@@ -1962,23 +1922,28 @@ async function abrirConversa(conversaId) {
     $("chatDestinatarioNome").textContent = "Conversa";
     $("chatVeiculoRef").textContent = "";
     $("chatAvatar").textContent = "";
-    if (conversa) {
+    // O POST de abertura também fornece os dados do contato se a atualização da lista falhar.
+    const contato = conversa || (destinatario && {
+        outro_usuario_nome: destinatario.nome,
+        outro_usuario_foto: destinatario.foto_perfil
+    });
+    if (contato) {
         // Define nome com o valor ou expressão indicada.
         const nome =
-            // Compõe a operação com a expressão conversa.outro_usuario_nome ||.
-            conversa.outro_usuario_nome ||
+            // Compõe a operação com a expressão contato.outro_usuario_nome ||.
+            contato.outro_usuario_nome ||
             // Fornece o texto literal usado nesta operação.
             "Usuário";
 
         // Define temVeiculo com o valor ou expressão indicada.
         const temVeiculo =
-            // Compõe a operação com a expressão Boolean(conversa.veiculo_id);.
-            Boolean(conversa.veiculo_id);
+            // Compõe a operação com a expressão Boolean(contato.veiculo_id);.
+            Boolean(contato.veiculo_id);
 
         // Define referencia com o valor ou expressão indicada.
-        const referencia = conversa.veiculo_modelo
+        const referencia = contato.veiculo_modelo
             // Remove espaços no início e no final do texto.
-            ? `${conversa.veiculo_marca || ""} ${conversa.veiculo_modelo}`.trim()
+            ? `${contato.veiculo_marca || ""} ${contato.veiculo_modelo}`.trim()
             // Seleciona o resultado alternativo da condição.
             : temVeiculo
                 // Seleciona este resultado quando a condição é verdadeira.
@@ -1995,10 +1960,10 @@ async function abrirConversa(conversaId) {
 
         // Define foto com o valor ou expressão indicada.
         const foto =
-            // Compõe a operação com a expressão conversa.outro_usuario_foto ||.
-            conversa.outro_usuario_foto ||
-            // Compõe a operação com a expressão conversa.foto_perfil;.
-            conversa.foto_perfil;
+            // Compõe a operação com a expressão contato.outro_usuario_foto ||.
+            contato.outro_usuario_foto ||
+            // Compõe a operação com a expressão contato.foto_perfil;.
+            contato.foto_perfil;
 
         // Verifica a condição antes de executar a ação ou o bloco seguinte.
         if ($("chatDestinatarioNome")) {
@@ -2100,7 +2065,7 @@ async function carregarMensagens(
         // Compõe a operação com a expressão !Number.isInteger(idCanonico) ||.
         !Number.isInteger(idCanonico) ||
         // Compõe a operação com a expressão idCanonico <= 0 || idCanonico !== conversaAtivaId.
-        idCanonico <= 0
+        idCanonico <= 0 || idCanonico !== conversaAtivaId
     // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
     ) {
         // Encerra esta execução da função sem retornar um valor.
@@ -2245,6 +2210,7 @@ async function carregarMensagens(
         });
 
         // Compõe a operação com a expressão renderizarListaMensagens(.
+        if (!silencioso || socketPrivado?.connected) mostrarFeedback("");
         renderizarListaMensagens(
             // Usa o valor de mensagens na expressão em andamento.
             mensagens,
@@ -2297,6 +2263,7 @@ function renderizarListaMensagens(
 // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
 ) {
     // Define assinaturaAtual com o valor ou expressão indicada.
+    const versao = versaoConversaAberta;
     const assinaturaAtual = mensagens
         // Transforma os itens usando a função indicada.
         .map((mensagem) => {
@@ -2605,7 +2572,7 @@ function renderizarListaMensagens(
 
 
         // Verifica a condição antes de executar a ação ou o bloco seguinte.
-        if (estavaNoFim) {
+        if (versao === versaoConversaAberta && estavaNoFim) {
             // Compõe a operação com a expressão container.scrollTop =.
             container.scrollTop =
                 // Compõe a operação com a expressão container.scrollHeight;.
@@ -3076,7 +3043,7 @@ function inicializarPaineisAuxiliares() {
                 input.setRangeText(emoji, inicio, fim, "end");
                 painelEmoji.hidden = true;
                 // Aplica a mesma atualização de altura e botão que uma edição digitada.
-    
+
                 // Compõe a operação com a expressão input.dispatchEvent(.
                 input.dispatchEvent(
                     // Compõe a operação com a expressão new Event("input").
@@ -3336,7 +3303,7 @@ function abrirModalNovaConversa() {
     // Compõe a operação com a expressão input.value = "";.
     input.value = "";
     // Consulta ou atualiza a visibilidade do elemento.
-    ativarModal(modal, $("inputBuscaUsuarios"));
+    ativarModal(modal, input);
 
     // Executa estadoInicialBuscaContas para atualizar esta etapa da interface.
     estadoInicialBuscaContas();
@@ -3376,6 +3343,7 @@ function fecharModalNovaConversa() {
     controleBuscaUsuarios = null;
 
     // Verifica a condição antes de executar a ação ou o bloco seguinte.
+    ++versaoModalNovaConversa;
     desativarModal(modal);
 
     // Verifica a condição antes de executar a ação ou o bloco seguinte.
@@ -3592,173 +3560,28 @@ async function pesquisarUsuarios(
     // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
     }
 
-    // Cancela a pesquisa ainda em andamento.
+    // Invalida resultados e erros antigos, inclusive ao fechar e reabrir o modal.
     controleBuscaUsuarios?.abort();
+    const controle = new AbortController();
+    controleBuscaUsuarios = controle;
 
-    // Compõe a operação com a expressão controleBuscaUsuarios =.
-    controleBuscaUsuarios =
-        // Compõe a operação com a expressão new AbortController();.
-        new AbortController();
-
-    // Compõe a operação com a expressão mostrarEstadoBuscaContas(.
-    mostrarEstadoBuscaContas(
-        // Fornece o texto literal usado nesta operação.
-        "Procurando contas...",
-        // Fornece o texto literal usado nesta operação.
-        "fa-spinner fa-spin"
-    // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-    );
-
-    // Inicia a operação cujas falhas serão tratadas no catch.
+    mostrarEstadoBuscaContas("Procurando contas...", "fa-spinner fa-spin");
     try {
-        // Define token com o valor ou expressão indicada.
-        const token = obterToken();
-
-        // Define resposta com o valor ou expressão indicada.
-        const resposta = await fetch(
-            // Linha 1 do modelo. Compõe o conteúdo dinâmico com `${API_URL}/usuarios/buscar?termo=${encodeURIComponent(.
-            // Linha 2 do modelo. Compõe o conteúdo dinâmico com termo.
-            // Linha 3 do modelo. Compõe o conteúdo dinâmico com )}`,.
-            `${API_URL}/usuarios/buscar?termo=${encodeURIComponent(
-                termo
-            )}`,
-            // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-            {
-                // Define a propriedade headers com o valor indicado.
-                headers: {
-                    // Define a propriedade Authorization com o valor indicado.
-                    Authorization:
-                        // Compõe a operação com a expressão `Bearer ${token}`.
-                        `Bearer ${token}`
-                // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-                },
-                // Define a propriedade signal com o valor indicado.
-                signal:
-                    // Compõe a operação com a expressão controleBuscaUsuarios.signal.
-                    controleBuscaUsuarios.signal
-            // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-            }
-        // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
+        const dados = await requisitarApi(
+            "/usuarios/buscar?termo=" + encodeURIComponent(termo),
+            { signal: controle.signal }
         );
 
-        // Define dados com o valor ou expressão indicada.
-        const dados = await resposta
-            // Continua a expressão com o método ou propriedade indicado.
-            .json()
-            // Trata a falha da operação anterior.
-            .catch(() => ({}));
+        if (controle !== controleBuscaUsuarios || $("modalNovaConversa").hidden) return;
 
-        // Verifica a condição antes de executar a ação ou o bloco seguinte.
-        if (resposta.status === 401) {
-            // Executa limparSessaoEIrParaLogin para atualizar esta etapa da interface.
-            limparSessaoEIrParaLogin();
-            // Encerra esta execução da função sem retornar um valor.
-            return;
-        // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-        }
-
-        // Verifica a condição antes de executar a ação ou o bloco seguinte.
-        if (!resposta.ok) {
-            // Lança o erro indicado para o tratamento de falhas.
-            throw new Error(
-                // Compõe a operação com a expressão dados.erro ||.
-                dados.erro ||
-                // Compõe a operação com a expressão dados.mensagem ||.
-                dados.mensagem ||
-                // Fornece o texto literal usado nesta operação.
-                "Não foi possível pesquisar as contas."
-            // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-            );
-        // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-        }
-
-        // Define input com o valor ou expressão indicada.
-        const input =
-            // Compõe a operação com a expressão $("inputBuscaUsuarios");.
-            $("inputBuscaUsuarios");
-
-        // Define termoAtual com o valor ou expressão indicada.
-        const termoAtual = input
-            // Seleciona este resultado quando a condição é verdadeira.
-            ? input.value
-                // Continua a expressão com o método ou propriedade indicado.
-                .replace(/\s+/g, " ")
-                // Remove espaços no início e no final do texto.
-                .trim()
-            // Seleciona o resultado alternativo da condição.
-            : "";
-
-        // Verifica a condição antes de executar a ação ou o bloco seguinte.
-        if (termoAtual !== termo) {
-            // Encerra esta execução da função sem retornar um valor.
-            return;
-        // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-        }
-
-        // Define usuariosPermitidos com o valor ou expressão indicada.
-        const usuariosPermitidos =
-            // Compõe a operação com a expressão Array.isArray(dados.usuarios).
-            Array.isArray(dados.usuarios)
-                // Mantém os itens que atendem à condição indicada.
-                ? dados.usuarios.filter(
-                    // Define a função executada nesta operação.
-                    (usuario) => {
-                        // Define tipo com o valor ou expressão indicada.
-                        const tipo = String(
-                            // Compõe a operação com a expressão usuario.tipo || "".
-                            usuario.tipo || ""
-                        // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-                        )
-                            // Remove espaços no início e no final do texto.
-                            .trim()
-                            // Continua a expressão com o método ou propriedade indicado.
-                            .toLowerCase();
-
-                        // Retorna o resultado indicado e encerra esta execução da função.
-                        return (
-                            // Compõe a operação com a expressão Number(.
-                            Number(
-                                // Compõe a operação com a expressão usuario.id.
-                                usuario.id
-                            // Compõe a operação com a expressão ) !==.
-                            ) !==
-                                // Compõe a operação com a expressão Number(.
-                                Number(
-                                    // Usa o valor de meuUsuarioId na expressão em andamento.
-                                    meuUsuarioId
-                                // Compõe a operação com a expressão ) &&.
-                                ) &&
-                            // Compõe a operação com a expressão ![.
-                            ![
-                                // Fornece o texto literal usado nesta operação.
-                                "admin",
-                                // Fornece o texto literal usado nesta operação.
-                                "super_admin",
-                                // Fornece o texto literal usado nesta operação.
-                                "administrador"
-                            // Compõe a operação com a expressão ].includes(tipo).
-                            ].includes(tipo)
-                        // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-                        );
-                    // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-                    }
-                // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-                )
-                // Seleciona o resultado alternativo da condição.
-                : [];
-
-        // Compõe a operação com a expressão renderizarUsuariosEncontrados(.
-        renderizarUsuariosEncontrados(
-            // Usa o valor de usuariosPermitidos na expressão em andamento.
-            usuariosPermitidos
-        // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-        );
+        // A rota aplica as restrições de tipo, cargo, status e conta do solicitante.
+        renderizarUsuariosEncontrados(Array.isArray(dados.usuarios) ? dados.usuarios : []);
     // Trata a falha da operação anterior.
     } catch (erro) {
         // Verifica a condição antes de executar a ação ou o bloco seguinte.
         if (
             // Compõe a operação com a expressão erro.name === "AbortError".
-            erro.name === "AbortError"
+            erro.name === "AbortError" || controle !== controleBuscaUsuarios
         // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
         ) {
             // Encerra esta execução da função sem retornar um valor.
@@ -3826,6 +3649,8 @@ async function iniciarConversaDireta(
 
     // Compõe a operação com a expressão iniciandoConversaDireta = true;.
     iniciandoConversaDireta = true;
+    const abertura = versaoModalNovaConversa;
+    const versao = versaoConversaAberta;
 
     // Define conteudoOriginal com o valor ou expressão indicada.
     const conteudoOriginal =
@@ -3868,82 +3693,7 @@ async function iniciarConversaDireta(
 
     // Inicia a operação cujas falhas serão tratadas no catch.
     try {
-        // Define conversaExistente com o valor ou expressão indicada.
-        const conversaExistente =
-            // Procura o primeiro item que atende à condição indicada.
-            listaConversas.find(
-                // Define a função executada nesta operação.
-                (conversa) =>
-                    // Compõe a operação com a expressão Number(.
-                    Number(
-                        // Compõe a operação com a expressão conversa.outro_usuario_id.
-                        conversa.outro_usuario_id
-                    // Compõe a operação com a expressão ) === destinatarioId.
-                    ) === destinatarioId
-            // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-            );
-
-        // Verifica a condição antes de executar a ação ou o bloco seguinte.
-        if (conversaExistente) {
-            // Define conversaId com o valor ou expressão indicada.
-            const conversaId =
-                // Compõe a operação com a expressão Number(.
-                Number(
-                    // Compõe a operação com a expressão conversaExistente.id.
-                    conversaExistente.id
-                // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-                );
-
-            // Executa fecharModalNovaConversa para atualizar esta etapa da interface.
-            fecharModalNovaConversa();
-
-            // Aguarda a conclusão da operação assíncrona indicada.
-            await abrirConversa(
-                // Usa o valor de conversaId na expressão em andamento.
-                conversaId
-            // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-            );
-
-            // Compõe a operação com a expressão exibirToast(.
-            exibirToast(
-                // Fornece o texto literal usado nesta operação.
-                "Conversa existente aberta."
-            // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-            );
-
-            // Define url com o valor ou expressão indicada.
-            const url = new URL(
-                // Compõe a operação com a expressão window.location.href.
-                window.location.href
-            // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-            );
-
-            // Compõe a operação com a expressão url.searchParams.set(.
-            url.searchParams.set(
-                // Fornece o texto literal usado nesta operação.
-                "conversa",
-                // Compõe a operação com a expressão String(conversaId).
-                String(conversaId)
-            // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-            );
-
-            // Compõe a operação com a expressão window.history.replaceState(.
-            window.history.replaceState(
-                // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-                {},
-                // Fornece o texto literal usado nesta operação.
-                "",
-                // Usa o valor de url na expressão em andamento.
-                url
-            // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-            );
-
-            // Encerra esta execução da função sem retornar um valor.
-            return;
-        // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-        }
-
-        // Define dados com o valor ou expressão indicada.
+        // O servidor verifica a conta, reexibe o histórico e escolhe o ID a reutilizar.
         const dados =
             // Aguarda a conclusão da operação assíncrona indicada.
             await requisitarApi(
@@ -3994,15 +3744,12 @@ async function iniciarConversaDireta(
         // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
         }
 
-        // Executa fecharModalNovaConversa para atualizar esta etapa da interface.
-        fecharModalNovaConversa();
-
-        // Aguarda a conclusão da operação assíncrona indicada.
+        // Atualiza a lista mesmo se o usuário fechou a busca durante o POST.
         await carregarConversas(true);
-        // Aguarda a conclusão da operação assíncrona indicada.
-        await abrirConversa(conversaId);
+        if (abertura !== versaoModalNovaConversa || versao !== versaoConversaAberta) return;
+        fecharModalNovaConversa();
+        await abrirConversa(conversaId, dados.destinatario);
 
-        // Compõe a operação com a expressão exibirToast(.
         exibirToast(
             // Compõe a operação com a expressão dados.conversa_criada.
             dados.conversa_criada
@@ -4013,32 +3760,6 @@ async function iniciarConversaDireta(
         // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
         );
 
-        // Define url com o valor ou expressão indicada.
-        const url = new URL(
-            // Compõe a operação com a expressão window.location.href.
-            window.location.href
-        // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-        );
-
-        // Compõe a operação com a expressão url.searchParams.set(.
-        url.searchParams.set(
-            // Fornece o texto literal usado nesta operação.
-            "conversa",
-            // Compõe a operação com a expressão String(conversaId).
-            String(conversaId)
-        // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-        );
-
-        // Compõe a operação com a expressão window.history.replaceState(.
-        window.history.replaceState(
-            // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-            {},
-            // Fornece o texto literal usado nesta operação.
-            "",
-            // Usa o valor de url na expressão em andamento.
-            url
-        // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-        );
     // Trata a falha da operação anterior.
     } catch (erro) {
         // Registra no console os detalhes da falha.
@@ -4061,27 +3782,14 @@ async function iniciarConversaDireta(
         // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
         );
 
-        // Verifica a condição antes de executar a ação ou o bloco seguinte.
-        if (
-            // Compõe a operação com a expressão botao &&.
-            botao &&
-            // Usa o valor de conteudoOriginal na expressão em andamento.
-            conteudoOriginal
-        // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-        ) {
-            // Consulta ou atualiza a marcação HTML do elemento.
-            botao.innerHTML =
-                // Usa o valor de conteudoOriginal na expressão em andamento.
-                conteudoOriginal;
-
-            // Define se o controle pode receber interação.
-            botao.disabled = false;
-        // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
-        }
     // Executa a finalização após sucesso ou falha.
     } finally {
         // Compõe a operação com a expressão iniciandoConversaDireta = false;.
         iniciandoConversaDireta = false;
+        if (botao?.isConnected) {
+            botao.innerHTML = conteudoOriginal;
+            botao.disabled = false;
+        }
     // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
     }
 // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
@@ -4165,7 +3873,10 @@ function inicializarBuscaContas() {
             }
 
             // Define termo com o valor ou expressão indicada.
-            const termo = input.value;
+            // Cancela a busca anterior já na digitação, durante o intervalo do debounce.
+            controleBuscaUsuarios?.abort();
+            controleBuscaUsuarios = null;
+            const termo = input.value.replace(/\s+/g, " ").trim();
 
             // Verifica a condição antes de executar a ação ou o bloco seguinte.
             if (
@@ -4173,8 +3884,6 @@ function inicializarBuscaContas() {
                 termo.trim().length < 2
             // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
             ) {
-                // Cancela a pesquisa ainda em andamento.
-                controleBuscaUsuarios?.abort();
                 // Executa estadoInicialBuscaContas para atualizar esta etapa da interface.
                 estadoInicialBuscaContas();
                 // Encerra esta execução da função sem retornar um valor.
@@ -4602,7 +4311,7 @@ function inicializarEventosInterface() {
                         // Fornece o texto literal usado nesta operação.
                         "Enter" &&
                     // Compõe a operação com a expressão !evento.shiftKey.
-                    !evento.shiftKey
+                    !evento.shiftKey && !evento.isComposing
                 // Fecha ou delimita a estrutura iniciada nas linhas anteriores.
                 ) {
                     // Impede a ação padrão do navegador para este evento.
@@ -4892,11 +4601,13 @@ document.addEventListener(
         inicializarBuscaContas();
         // Executa inicializarEventosInterface para atualizar esta etapa da interface.
         inicializarEventosInterface();
-        // Executa inicializarSocketPrivado para atualizar esta etapa da interface.
-        inicializarSocketPrivado();
 
         // Aguarda a conclusão da operação assíncrona indicada.
+        const aberturaInicial = versaoConversaAberta;
         await carregarConversas();
+        // A conexão também sincroniza o que chegou durante a carga inicial.
+        inicializarSocketPrivado();
+        if (aberturaInicial !== versaoConversaAberta) return;
 
         // Define parametros com o valor ou expressão indicada.
         const parametros =
